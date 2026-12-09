@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'audithub-pwa-v4';
+const CACHE_NAME = 'audithub-pwa-v5.3.1';
 const APP_SHELL = [
   './',
   './index.html',

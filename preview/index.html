@@ -679,11 +679,15 @@ function projectLatestStage(p){
   return cur?cur.name:(p?.status||'active');
 }
 
+const APP_VER={significant:5,major:3,minor:1};
+const APP_VERSION=`${APP_VER.significant}.${APP_VER.major}.${APP_VER.minor}`;
+const appVersionLabel=()=>`v${APP_VERSION}`;
+
 const S={
   project:null,projects:[],allTasks:[],tasks:[],allNodes:[],attCounts:{},binCount:0,
   module:'workspace',wsView:'all',wsStatus:'open',wsProj:'all',wsTag:'',wsSearch:'',itemSort:'dueDate',itemGroup:'due',collapsedGroups:new Set(),
   activeId:null,detailWidth:null,mobSideOpen:false,sideCollapsed:false,scCollapsed:false,tagsCollapsed:false,commentsOpen:false,setSection:'profile',
-  settings:{name:'User',avatar:'a1',avatarEmoji:'🧭',avatarBg:'#006A6A',theme:'light',version:'5.5.0',backupEveryDays:7,lastBackup:null,pinHash:'',pinSalt:'',onboarded:false,demoMode:false,shortcuts:[],defaultMilestoneStages:['Engagement','Planning','Fieldwork','Reporting']},
+  settings:{name:'User',avatar:'a1',avatarEmoji:'🧭',avatarBg:'#006A6A',theme:'light',version:APP_VERSION,backupEveryDays:7,lastBackup:null,pinHash:'',pinSalt:'',onboarded:false,demoMode:false,shortcuts:[],defaultMilestoneStages:['Engagement','Planning','Fieldwork','Reporting']},
   unlocked:false,diagrams:[],diagram:null,nodes:[],edges:[],layers:[],undo:[],redo:[],
   selected:null,selectedIds:new Set(),selectedEdge:null,snapshots:[],tags:[]
 };
@@ -895,21 +899,34 @@ async function showReminderPanel(force){
 }
 async function blobToDataUrl(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(blob)})}
 function dataUrlToBlob(dataUrl){const[head,b64str]=dataUrl.split(',');const mime=(head.match(/:(.*?);/)||[])[1]||'application/octet-stream';const bin=atob(b64str);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime})}
-async function buildBackupPayload(scope='all',projectId=null){
+async function buildBackupPayload(scope='all',targetId=null){
   await loadTags();
   const allAtts=await dbAll('attachments');
-  if(scope==='project'&&projectId){
-    const proj=S.projects.find(p=>p.id===projectId)||await dbGet('projects',projectId);
+  if(scope==='flow'&&targetId){
+    const diag=await dbGet('diagrams',targetId);
+    if(!diag)throw new Error('Flow not found');
+    const proj=S.projects.find(p=>p.id===diag.projectId)||await dbGet('projects',diag.projectId);
+    const nodes=(await dbAll('nodes')).filter(n=>n.diagramId===targetId);
+    const edges=(await dbAll('edges')).filter(e=>e.diagramId===targetId);
+    const layers=(await dbAll('layers')).filter(l=>l.diagramId===targetId);
+    const snapshots=(await dbAll('snapshots')).filter(s=>s.diagramId===targetId);
+    const linkedIds=new Set();
+    nodes.forEach(n=>{if(n.linkedNoteId)linkedIds.add(n.linkedNoteId);(n.todos||[]).forEach(td=>{if(td.taskId)linkedIds.add(td.taskId)})});
+    const tasks=(await dbAll('tasks')).filter(t=>t.diagramId===targetId||linkedIds.has(t.id));
+    return{version:6,scope:'flow',diagramId:diag.id,diagramTitle:diag.title,projectCode:proj?.code||'',exportedAt:now(),projects:proj?[proj]:[],tasks,diagrams:[diag],nodes,edges,layers,snapshots,attachments:[],tags:[]};
+  }
+  if(scope==='project'&&targetId){
+    const proj=S.projects.find(p=>p.id===targetId)||await dbGet('projects',targetId);
     if(!proj)throw new Error('Project not found');
-    const tasks=(await dbAll('tasks')).filter(t=>t.projectId===projectId);
+    const tasks=(await dbAll('tasks')).filter(t=>t.projectId===targetId);
     const taskIds=new Set(tasks.map(t=>t.id));
-    const diagrams=(await dbAll('diagrams')).filter(d=>d.projectId===projectId);
-    const nodes=(await dbAll('nodes')).filter(n=>n.projectId===projectId);
-    const edges=(await dbAll('edges')).filter(e=>e.projectId===projectId);
-    const layers=(await dbAll('layers')).filter(l=>l.projectId===projectId);
-    const snapshots=(await dbAll('snapshots')).filter(s=>s.projectId===projectId);
+    const diagrams=(await dbAll('diagrams')).filter(d=>d.projectId===targetId);
+    const nodes=(await dbAll('nodes')).filter(n=>n.projectId===targetId);
+    const edges=(await dbAll('edges')).filter(e=>e.projectId===targetId);
+    const layers=(await dbAll('layers')).filter(l=>l.projectId===targetId);
+    const snapshots=(await dbAll('snapshots')).filter(s=>s.projectId===targetId);
     const attachments=[];
-    for(const a of allAtts){if(a.projectId===projectId||taskIds.has(a.noteId))attachments.push({...a,blobData:a.blob?await blobToDataUrl(a.blob):a.data||null,blob:undefined})}
+    for(const a of allAtts){if(a.projectId===targetId||taskIds.has(a.noteId))attachments.push({...a,blobData:a.blob?await blobToDataUrl(a.blob):a.data||null,blob:undefined})}
     const usedTags=new Set();tasks.forEach(t=>(t.fields?.tags||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>usedTags.add(x)));
     const tags=(S.tags||[]).filter(t=>usedTags.has(t.name));
     return{version:6,scope:'project',projectCode:proj.code,projectTitle:proj.title,exportedAt:now(),projects:[proj],tasks,diagrams,nodes,edges,layers,snapshots,attachments,tags};
@@ -918,19 +935,27 @@ async function buildBackupPayload(scope='all',projectId=null){
   for(const a of allAtts)attachments.push({...a,blobData:a.blob?await blobToDataUrl(a.blob):a.data||null,blob:undefined});
   return{version:6,scope:'all',exportedAt:now(),projects:await dbAll('projects'),tasks:await dbAll('tasks'),diagrams:await dbAll('diagrams'),nodes:await dbAll('nodes'),edges:await dbAll('edges'),layers:await dbAll('layers'),snapshots:await dbAll('snapshots'),attachments,tags:S.tags,settings:S.settings};
 }
-function openBackupModal(defaultProjId=''){
+async function openBackupModal(defaultProjId='',defaultFlowId=''){
   if(S.settings.demoMode){toast('Disabled in Demo Mode');return}
+  const allDiags=await dbAll('diagrams');
+  const initScope=defaultFlowId?'flow':(defaultProjId?'project':'all');
   const projOpts=S.projects.map(p=>`<option value="${p.id}" ${p.id===defaultProjId?'selected':''}>${esc(p.code)} — ${esc(p.title)}</option>`).join('');
+  const flowOpts=allDiags.map(d=>{const p=S.projects.find(x=>x.id===d.projectId);return`<option value="${d.id}" ${d.id===defaultFlowId?'selected':''}>${esc(p?.code||'PRJ')} — ${esc(d.title||'Walkthrough')}</option>`}).join('');
   const{m}=openModal('Export Backup',`
     <div class="field"><label>Backup Scope</label>
       <select class="sel" id="bk-scope">
-        <option value="all" ${!defaultProjId?'selected':''}>All Workspace Data (Projects, Hubs, Flows, Settings)</option>
-        <option value="project" ${defaultProjId?'selected':''}>Individual Project Only</option>
+        <option value="all" ${initScope==='all'?'selected':''}>All Workspace Data (Projects, Hubs, Flows, Settings)</option>
+        <option value="project" ${initScope==='project'?'selected':''}>Individual Project Only</option>
+        <option value="flow" ${initScope==='flow'?'selected':''}>Individual Project Flow Only</option>
       </select>
     </div>
-    <div class="field" id="bk-proj-wrap" style="display:${defaultProjId?'block':'none'}">
+    <div class="field" id="bk-proj-wrap" style="display:${initScope==='project'?'block':'none'}">
       <label>Select Project</label>
       <select class="sel" id="bk-proj">${projOpts||'<option value="">No projects</option>'}</select>
+    </div>
+    <div class="field" id="bk-flow-wrap" style="display:${initScope==='flow'?'block':'none'}">
+      <label>Select Project Flow</label>
+      <select class="sel" id="bk-flow">${flowOpts||'<option value="">No flows</option>'}</select>
     </div>
     <div class="field"><label>Encryption &amp; Access</label>
       <label style="display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card2);cursor:pointer;font-weight:500">
@@ -945,7 +970,10 @@ function openBackupModal(defaultProjId=''){
   `,{saveLabel:'Download Backup',onSave:async(modal,cl)=>{
     const scope=modal.querySelector('#bk-scope').value;
     const pid=modal.querySelector('#bk-proj').value;
+    const fid=modal.querySelector('#bk-flow').value;
     if(scope==='project'&&!pid){toast('Select a project');return}
+    if(scope==='flow'&&!fid){toast('Select a flow');return}
+    const targetId=scope==='flow'?fid:(scope==='project'?pid:null);
     const enc=modal.querySelector('#bk-enc').checked;
     let pin='';
     if(enc){
@@ -955,16 +983,20 @@ function openBackupModal(defaultProjId=''){
       if(pin!==pin2){toast('Backup PINs do not match');return}
     }
     try{
-      const payload=await buildBackupPayload(scope,pid);
-      const out=enc?await encryptBackupPayload(payload,pin,{scope,projectCode:payload.projectCode||null}):payload;
-      const slug=scope==='project'&&payload.projectCode?payload.projectCode.replace(/[^a-zA-Z0-9_-]/g,'_'):'all';
+      const payload=await buildBackupPayload(scope,targetId);
+      const out=enc?await encryptBackupPayload(payload,pin,{scope,projectCode:payload.projectCode||null,diagramTitle:payload.diagramTitle||null}):payload;
+      const slug=scope==='flow'?(payload.diagramTitle||'flow').replace(/[^a-zA-Z0-9_-]/g,'_'):(scope==='project'&&payload.projectCode?payload.projectCode.replace(/[^a-zA-Z0-9_-]/g,'_'):'all');
       const fname=`AuditHub-${slug}-${enc?'enc-':''}${now().slice(0,10)}.json`;
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download=fname;a.click();
       S.settings.lastBackup=now();S.settings.backupDismissed=false;await saveSettings();
       cl();toast(enc?'Encrypted 256-bit backup downloaded':'Backup downloaded');
     }catch(err){toast('Backup failed: '+(err.message||err))}
   }});
-  m.querySelector('#bk-scope').onchange=e=>{m.querySelector('#bk-proj-wrap').style.display=e.target.value==='project'?'block':'none'};
+  m.querySelector('#bk-scope').onchange=e=>{
+    const v=e.target.value;
+    m.querySelector('#bk-proj-wrap').style.display=v==='project'?'block':'none';
+    m.querySelector('#bk-flow-wrap').style.display=v==='flow'?'block':'none';
+  };
   m.querySelector('#bk-enc').onchange=e=>{m.querySelector('#bk-pin-wrap').style.display=e.target.checked?'block':'none'};
 }
 async function exportBackupNow(){openBackupModal()}
@@ -972,16 +1004,16 @@ async function applyImportedData(data,{wipeBeforeImport=false}={}){
   if(wipeBeforeImport)await dbClearAll();
   for(const k of['projects','tasks','diagrams','nodes','edges','layers','notes','snapshots']){for(const row of data[k]||[])await dbPut(k,row)}
   for(const a of data.attachments||[]){await dbPut('attachments',{...a,blob:a.blobData?dataUrlToBlob(a.blobData):undefined,blobData:undefined})}
-  if(data.tags){
+  if(data.tags&&data.scope!=='flow'){
     if(data.scope==='project'){await loadTags();for(const tg of data.tags){if(!S.tags.some(x=>x.name===tg.name))S.tags.push(tg)}await saveTags()}
     else await dbPut('kv',{id:'tags',list:data.tags});
   }
-  if(data.settings&&data.scope!=='project')await dbPut('kv',{...data.settings,id:'settings',onboarded:true});
+  if(data.settings&&data.scope!=='project'&&data.scope!=='flow')await dbPut('kv',{...data.settings,id:'settings',onboarded:true});
   await migrateNotesToUnifiedTasks();
   await refreshProjects();await refreshWorkspaceData();await refreshFlow();await refreshSnapshots();await loadSettings();
   if(S.module==='settings')renderSettings();
   await render();
-  toast(data.scope==='project'?`Project ${data.projectCode||''} imported`:'Backup restored');
+  toast(data.scope==='flow'?`Flow "${data.diagramTitle||''}" imported`:(data.scope==='project'?`Project ${data.projectCode||''} imported`:'Backup restored'));
 }
 async function handleImportFile(f,opts={}){
   if(!f)return;
@@ -1027,7 +1059,7 @@ async function seedDemoData(profile={}){
   await dbPut('tasks',{id:'task_3',projectId:pid2,title:'Review privileged access list',author:'Demo User',richHtml:'<p>Verify quarterly admin access recertification.</p>',comments:[],fields:{owner:'IAM Team',priority:'high',status:'03. Review',dueDate:dayOff(-2),tags:'access,itgc',category:'Manual',notes:'Verify quarterly admin access recertification.',modified:now().replace('T',' ').slice(0,16)}});
   await dbPut('tasks',{id:'task_4',projectId:pid2,title:'Finalize Q2 test plan',author:'Demo User',isNote:true,richHtml:'<p>Draft sampling methodology for change management.</p>',comments:[],fields:{owner:'Audit Lead',priority:'low',status:'01. Todo',dueDate:dayOff(14),recurrence:'monthly',tags:'planning',category:'Note',notes:'Draft sampling methodology for change management.',modified:now().replace('T',' ').slice(0,16)}});
   await dbPut('tasks',{id:'task_5',projectId:pid,parentTaskId:'task_2',title:'Verify EMEA entity list',author:'Demo User',richHtml:'',comments:[],fields:{status:'01. Todo',dueDate:dayOff(2),tags:'scope',category:'Manual',notes:'',modified:now().replace('T',' ').slice(0,16)}});
-  await dbPut('kv',{id:'settings',name:profile.name||'Demo User',avatar:'a1',avatarEmoji:profile.avatarEmoji||'🧭',avatarBg:profile.avatarBg||'#2E8B8B',pinHash:'',pinSalt:'',version:'5.3.0',backupEveryDays:7,onboarded:true,demoMode:true,shortcuts:['task_2']});
+  await dbPut('kv',{id:'settings',name:profile.name||'Demo User',avatar:'a1',avatarEmoji:profile.avatarEmoji||'🧭',avatarBg:profile.avatarBg||'#2E8B8B',pinHash:'',pinSalt:'',version:APP_VERSION,backupEveryDays:7,onboarded:true,demoMode:true,shortcuts:['task_2']});
   await dbPut('kv',{id:'ui',activeProjectId:pid,module:'workspace',wsView:'all',itemGroup:'due'});
 }
 async function ensureSeed(){
@@ -1039,7 +1071,7 @@ async function ensureSeed(){
 }
 async function loadSettings(){
   const s=await dbGet('kv','settings');
-  if(s)S.settings={name:s.name||'User',avatar:s.avatar||'a1',avatarEmoji:s.avatarEmoji||'🧭',avatarBg:s.avatarBg||'#006A6A',theme:s.theme||'light',version:s.version||'5.5.0',pinHash:s.pinHash||'',pinSalt:s.pinSalt||'',backupEveryDays:s.backupEveryDays??7,lastBackup:s.lastBackup||null,backupDismissed:!!s.backupDismissed,onboarded:!!s.onboarded,demoMode:!!s.demoMode,shortcuts:Array.isArray(s.shortcuts)?s.shortcuts:[],defaultMilestoneStages:Array.isArray(s.defaultMilestoneStages)&&s.defaultMilestoneStages.length?s.defaultMilestoneStages:['Engagement','Planning','Fieldwork','Reporting']};
+  if(s)S.settings={name:s.name||'User',avatar:s.avatar||'a1',avatarEmoji:s.avatarEmoji||'🧭',avatarBg:s.avatarBg||'#006A6A',theme:s.theme||'light',version:APP_VERSION,pinHash:s.pinHash||'',pinSalt:s.pinSalt||'',backupEveryDays:s.backupEveryDays??7,lastBackup:s.lastBackup||null,backupDismissed:!!s.backupDismissed,onboarded:!!s.onboarded,demoMode:!!s.demoMode,shortcuts:Array.isArray(s.shortcuts)?s.shortcuts:[],defaultMilestoneStages:Array.isArray(s.defaultMilestoneStages)&&s.defaultMilestoneStages.length?s.defaultMilestoneStages:['Engagement','Planning','Fieldwork','Reporting']};
   applyTheme(S.settings.theme);
 }
 async function saveSettings(extra={}){const cur=await dbGet('kv','settings')||{id:'settings'};Object.assign(cur,S.settings,extra,{id:'settings'});await dbPut('kv',cur)}
@@ -2546,7 +2578,7 @@ function renderFlows(){
       <input type="file" id="fl-img-in" accept="image/*" hidden/>
     </nav>
     <div class="fl-zoom"><button type="button" class="btn btn-g" id="fl-fit" title="Fit to screen (0)">${ico('fit',14)}</button><button type="button" class="btn btn-g" id="fl-zout">−</button><button type="button" class="btn btn-g" id="fl-zreset">100%</button><button type="button" class="btn btn-g" id="fl-zin">+</button></div>
-    <div class="fl-tr"><button type="button" class="btn btn-g btn-sm" id="fl-layers">${ico('layers',13)} Layers</button><button type="button" class="btn btn-g btn-sm" id="fl-snap">Snapshots</button><button type="button" class="btn btn-g btn-sm" id="fl-print">Export</button></div>
+    <div class="fl-tr"><button type="button" class="btn btn-g btn-sm" id="fl-imp-md" title="Import Markdown to generate flow">${ico('upload',13)} Import MD</button><button type="button" class="btn btn-g btn-sm" id="fl-layers">${ico('layers',13)} Layers</button><button type="button" class="btn btn-g btn-sm" id="fl-snap">Snapshots</button><button type="button" class="btn btn-g btn-sm" id="fl-print">Export</button><input type="file" id="fl-imp-md-in" accept=".md,.markdown,text/markdown,text/plain" hidden/></div>
     <div class="fl-minimap" id="fl-minimap"></div>
     <div class="dock-stack" id="dock-layers" style="top:52px;right:12px"></div>
     <div class="dock-stack" id="dock-snaps" style="top:52px;right:12px"></div>
@@ -2570,6 +2602,8 @@ function renderFlows(){
     if(!b)return;let col='#E8F3F3';wireColorPicker(b,'#ann-color',c=>col=c);b.querySelectorAll('[data-kind]').forEach(x=>x.onclick=()=>addFlowEl(x.dataset.kind));b.querySelector('#ann-img')?.addEventListener('click',()=>root.querySelector('#fl-img-in').click());b.querySelectorAll('[data-sh]').forEach(x=>x.onclick=()=>{const sh=x.dataset.sh;const sz=sh==='square'||sh==='circle'?{w:100,h:100}:sh==='diamond'?{w:120,h:100}:{w:140,h:70};addFlowEl('shape',{shape:sh,color:col,...sz,label:x.textContent})});
   };
   root.querySelector('#fl-undo').onclick=undoFlow;root.querySelector('#fl-redo').onclick=redoFlow;root.querySelector('#fl-del').onclick=delSelected;
+  root.querySelector('#fl-imp-md').onclick=()=>root.querySelector('#fl-imp-md-in').click();
+  root.querySelector('#fl-imp-md-in').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;await importMarkdownToFlow(await f.text(),f.name);e.target.value=''};
   root.querySelector('#fl-layers').onclick=e=>{e.stopPropagation();openLayersDock()};root.querySelector('#fl-snap').onclick=e=>{e.stopPropagation();openSnapsDock()};root.querySelector('#fl-print').onclick=e=>{e.stopPropagation();openPrintDock()};
   root.querySelector('#fl-side-close').onclick=closeDrawer;
   root.querySelector('#fl-img-in').onchange=e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=async()=>{pushUndo();const layerId=S.layers.find(l=>l.visible!==false)?.id||S.layers[0]?.id;await dbPut('nodes',{id:uid('node'),diagramId:S.diagram.id,projectId:S.project.id,layerId,kind:'image',label:f.name,x:80,y:80,w:180,h:120,imageData:r.result,linked:[]});await refreshFlow();drawFlow();paintMinimap()};r.readAsDataURL(f);e.target.value=''};
@@ -2627,7 +2661,7 @@ function drawFlow(){
       const badges=(n.indicators||[]).map(i=>`<span class="pill ${i.type==='control'?'pill-g':i.type==='weakness'?'pill-r':i.type==='risk'?'pill-o':'pill-b'}" style="font-size:10px;padding:1px 6px">${esc(i.ref||i.type)}</span>`).join(' ');
       const todos=n.todos||[];const openTd=todos.filter(x=>!x.done).length;
       const tdPill=todos.length?`<span class="pill ${openTd?'pill-o':'pill-g'}" style="font-size:10px;padding:1px 6px">${todos.length-openTd}/${todos.length}</span>`:'';
-      fo.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml" class="ncard ${isSel?'sel':''}" style="${n.color?'background:'+esc(n.color):''}"><div>${badges}<div class="t" style="margin-top:3px">${esc(n.label||'Step')}</div></div><div class="f"><span>#${esc(String(n.order||'•'))} ${n.linkedNoteId?'· Note':''}</span><span>${tdPill}</span></div></div>`;g.appendChild(fo);
+      fo.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml" class="ncard ${isSel?'sel':''}" style="${n.color?'background:'+esc(n.color):''}"><div>${badges}<div class="t" style="margin-top:3px">${esc(n.label||'Step')}</div></div><div class="f"><span>#${esc(String(n.order||'•'))} ${n.linkedNoteId?'· Note':''} ${n.descriptionMd?'· MD':''}</span><span>${tdPill}</span></div></div>`;g.appendChild(fo);
     }
     if(n.kind!=='text'&&n.kind!=='line'&&n.kind!=='swimlane'){[['r',w,h/2],['l',0,h/2],['t',w/2,0],['b',w/2,h]].forEach(([side,px,py])=>{const port=document.createElementNS('http://www.w3.org/2000/svg','circle');port.setAttribute('cx',px);port.setAttribute('cy',py);port.setAttribute('r','6');port.setAttribute('fill','#2E8B8B');port.setAttribute('stroke','#fff');port.setAttribute('stroke-width','2');port.setAttribute('class','fl-port');port.style.cursor='crosshair';port.dataset.port=n.id;port.dataset.side=side;g.appendChild(port)})}
     if(isSel&&S.selectedIds.size<=1&&n.kind!=='text'&&n.kind!=='line'){const rh=document.createElementNS('http://www.w3.org/2000/svg','rect');rh.setAttribute('x',w-7);rh.setAttribute('y',h-7);rh.setAttribute('width',12);rh.setAttribute('height',12);rh.setAttribute('rx',3);rh.setAttribute('fill','#2E8B8B');rh.setAttribute('stroke','#fff');rh.setAttribute('stroke-width','1.5');rh.style.cursor='nwse-resize';rh.dataset.resize=n.id;g.appendChild(rh)}
@@ -2663,6 +2697,11 @@ function openNodeDrawer(node){
   if(!node)return;const linkedItem=S.allTasks.find(t=>t.id===node.linkedNoteId);const indicators=node.indicators||[];
   const body=openSideCol(`<span class="pill pill-b">${esc(node.kind||'step')}</span>`,`
     <div class="field"><label>Label</label><input class="inp" id="dn-l" value="${esc(node.label||'')}"/></div>
+    <div class="field">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px"><label style="margin:0">Markdown Description</label><button type="button" class="btn btn-g btn-sm" id="dn-desc-prev-btn" style="min-height:22px;font-size:11px">Preview</button></div>
+      <textarea class="ta" id="dn-desc" rows="4" placeholder="Write Markdown (**bold**, *italic*, - lists, \`code\`)…">${esc(node.descriptionMd||'')}</textarea>
+      <div id="dn-desc-prev" hidden style="padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card2);font-size:12px;line-height:1.5;max-height:160px;overflow:auto"></div>
+    </div>
     <div class="field"><label>Color</label>${colorPicker('dn-c',node.color||'#FFFFFF')}</div>
     <div class="field"><label>Linked Walkthrough Note</label>
       ${linkedItem?`<div class="layer-row"><span style="flex:1;font-size:12px">${ico('note',13)} ${esc(linkedItem.title)}</span><button type="button" class="btn btn-p btn-sm" id="dn-open-note">Open ↗</button><button type="button" class="btn btn-g btn-sm" id="dn-unlink-note">✕</button></div>`:
@@ -2675,8 +2714,15 @@ function openNodeDrawer(node){
     <div class="field"><label>Follow-up Actions (${(node.todos||[]).length})</label><div id="dn-todos"></div><button type="button" class="btn btn-s btn-sm" id="dn-add-todo" style="margin-top:6px">+ Follow-up</button></div>
     <div class="field"><label>Layer</label><select class="sel" id="dn-layer">${S.layers.map(l=>`<option value="${l.id}" ${l.id===node.layerId?'selected':''}>${esc(l.name)}</option>`).join('')}</select></div>`);
   if(!body)return;
-  const save=async()=>{node.label=body.querySelector('#dn-l').value;node.layerId=body.querySelector('#dn-layer').value;await dbPut('nodes',node);await refreshFlow();drawFlow()};
-  body.querySelector('#dn-l').onchange=save;body.querySelector('#dn-layer').onchange=save;
+  const save=async()=>{node.label=body.querySelector('#dn-l').value;node.descriptionMd=body.querySelector('#dn-desc').value;node.layerId=body.querySelector('#dn-layer').value;await dbPut('nodes',node);await refreshFlow();drawFlow()};
+  body.querySelector('#dn-l').onchange=save;body.querySelector('#dn-desc').onchange=save;body.querySelector('#dn-layer').onchange=save;
+  body.querySelector('#dn-desc-prev-btn').onclick=()=>{
+    const ta=body.querySelector('#dn-desc'),pv=body.querySelector('#dn-desc-prev'),btn=body.querySelector('#dn-desc-prev-btn');
+    const showPrev=pv.hidden;
+    pv.hidden=!showPrev;ta.hidden=showPrev;
+    btn.textContent=showPrev?'Edit':'Preview';
+    if(showPrev)pv.innerHTML=renderSimpleMd(ta.value)||'<span style="color:var(--text3)">No description</span>';
+  };
   wireColorPicker(body,'#dn-c',async c=>{node.color=c;await save()});
   body.querySelector('#dn-open-note')?.addEventListener('click',()=>jumpToAction(linkedItem));
   body.querySelector('#dn-unlink-note')?.addEventListener('click',async()=>{node.linkedNoteId=null;await save();openNodeDrawer(node)});
@@ -2700,7 +2746,158 @@ function openNodeDrawer(node){
 
 function openLayersDock(){const dock=document.getElementById('dock-layers');document.getElementById('dock-snaps')?.classList.remove('open');document.getElementById('dock-print')?.classList.remove('open');if(dock.classList.contains('open')){dock.classList.remove('open');return}dock.innerHTML=`<div class="dock-title">Layers</div>`+(S.layers||[]).map(l=>{const c=(S.nodes||[]).filter(n=>n.layerId===l.id).length;return`<div class="dock-item" data-lid="${l.id}"><div class="dock-thumb">${c}</div><div class="dock-meta"><strong>${esc(l.name)}</strong><span>${c} items${l.visible===false?' · hidden':''}</span></div><button type="button" class="dock-x" data-dl="${l.id}">✕</button></div>`}).join('')+`<div class="dock-item dock-add" id="dock-add-layer">+ Add layer</div>`;dock.classList.add('open');dock.querySelectorAll('[data-lid]').forEach(el=>el.onclick=async e=>{if(e.target.closest('[data-dl]'))return;const l=S.layers.find(x=>x.id===el.dataset.lid);if(!l)return;l.visible=l.visible===false;await dbPut('layers',l);await refreshFlow();drawFlow();openLayersDock()});dock.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async e=>{e.stopPropagation();await dbDel('layers',b.dataset.dl);await refreshFlow();drawFlow();openLayersDock()});dock.querySelector('#dock-add-layer').onclick=async()=>{const name=prompt('Layer name','Layer '+(S.layers.length+1));if(!name)return;await dbPut('layers',{id:uid('layer'),diagramId:S.diagram.id,projectId:S.project.id,name:name.trim(),visible:true,order:S.layers.length});await refreshFlow();openLayersDock()}}
 function openSnapsDock(){const dock=document.getElementById('dock-snaps');document.getElementById('dock-layers')?.classList.remove('open');document.getElementById('dock-print')?.classList.remove('open');if(dock.classList.contains('open')){dock.classList.remove('open');return}const list=[...(S.snapshots||[])].reverse();dock.innerHTML=`<div class="dock-title">Snapshots</div><div class="dock-item dock-save" id="dock-save-snap">+ Save snapshot</div>`+(list.length?list.map(s=>`<div class="dock-item" data-sid="${s.id}"><div class="dock-thumb">v</div><div class="dock-meta"><strong>${esc(s.label)}</strong><span>${esc((s.createdAt||'').slice(0,16))}</span></div></div>`).join(''):'<div style="padding:8px;font-size:12px;color:var(--text3)">No snapshots</div>');dock.classList.add('open');dock.querySelector('#dock-save-snap').onclick=async()=>{const l=prompt('Snapshot name','v'+(list.length+1));if(l===null)return;await dbPut('snapshots',{id:uid('snap'),diagramId:S.diagram.id,projectId:S.project.id,label:l||('v'+(list.length+1)),createdAt:now(),nodes:JSON.parse(JSON.stringify(S.nodes)),edges:JSON.parse(JSON.stringify(S.edges)),layers:JSON.parse(JSON.stringify(S.layers))});await refreshSnapshots();openSnapsDock();toast('Snapshot saved')};dock.querySelectorAll('[data-sid]').forEach(el=>el.onclick=async()=>{const s=S.snapshots.find(x=>x.id===el.dataset.sid);if(!s||!confirm('Restore "'+s.label+'"?'))return;pushUndo();for(const n of S.nodes)await hardDel('nodes',n.id);for(const e of S.edges)await hardDel('edges',e.id);for(const n of s.nodes)await dbPut('nodes',n);for(const e of s.edges)await dbPut('edges',e);await refreshFlow();drawFlow();paintMinimap();dock.classList.remove('open');toast('Restored')})}
-function openPrintDock(){const dock=document.getElementById('dock-print');document.getElementById('dock-layers')?.classList.remove('open');document.getElementById('dock-snaps')?.classList.remove('open');if(dock.classList.contains('open')){dock.classList.remove('open');return}dock.innerHTML=`<div class="dock-title">Export / Print</div><div class="dock-item" id="fl-exp-svg"><div class="dock-meta"><strong>Export SVG</strong><span>Vector diagram</span></div></div><div class="dock-item" id="fl-exp-png"><div class="dock-meta"><strong>Export PNG</strong><span>High-res image</span></div></div><div class="dock-title" style="margin-top:6px">Print / PDF</div>${[['A4L','A4 Landscape'],['A4','A4 Portrait'],['free','Fit Content']].map(([k,l])=>`<div class="dock-item" data-ps="${k}"><div class="dock-meta"><strong>${l}</strong><span>Save as PDF</span></div></div>`).join('')}`;dock.classList.add('open');dock.querySelector('#fl-exp-svg').onclick=()=>{const xml=new XMLSerializer().serializeToString(document.getElementById('fl-svg'));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}));a.download=(S.diagram?.title||'flow')+'.svg';a.click();dock.classList.remove('open')};dock.querySelector('#fl-exp-png').onclick=()=>{const svg=document.getElementById('fl-svg');const xml=new XMLSerializer().serializeToString(svg);const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=(svg.clientWidth||1200)*2;c.height=(svg.clientHeight||800)*2;const ctx=c.getContext('2d');ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(S.diagram?.title||'flow')+'.png';a.click()})};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);dock.classList.remove('open')};dock.querySelectorAll('[data-ps]').forEach(el=>el.onclick=()=>{dock.classList.remove('open');setTimeout(()=>window.print(),150)})}
+function renderSimpleMd(md){
+  if(!md)return'';
+  const lines=String(md).split(/\r?\n/);
+  return lines.map(raw=>{
+    let s=esc(raw);
+    s=s.replace(/`([^`]+)`/g,'<code style="background:var(--subtle);padding:1px 4px;border-radius:4px">$1</code>');
+    s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+    if(/^###\s+/.test(s))return`<div style="font-weight:700;font-size:12.5px;margin:4px 0">${s.replace(/^###\s+/,'')}</div>`;
+    if(/^##\s+/.test(s))return`<div style="font-weight:800;font-size:13px;margin:6px 0">${s.replace(/^##\s+/,'')}</div>`;
+    if(/^#\s+/.test(s))return`<div style="font-weight:800;font-size:14px;margin:6px 0">${s.replace(/^#\s+/,'')}</div>`;
+    if(/^[-*]\s+/.test(s))return`<div style="padding-left:12px">• ${s.replace(/^[-*]\s+/,'')}</div>`;
+    return s?`<div>${s}</div>`:'<div style="height:6px"></div>';
+  }).join('');
+}
+function exportFlowToMarkdown(){
+  if(!S.diagram){toast('No active flow');return}
+  const byLayer=new Map();
+  (S.layers||[]).forEach(l=>byLayer.set(l.id,{layer:l,nodes:[]}));
+  (S.nodes||[]).forEach(n=>{
+    const bucket=byLayer.get(n.layerId)||byLayer.values().next().value;
+    if(bucket)bucket.nodes.push(n);
+  });
+  let md=`# ${S.diagram.title||'Walkthrough Flow'}\n`;
+  if(S.project)md+=`Project: ${S.project.code} — ${S.project.title}\n`;
+  md+='\n';
+  for(const{layer,nodes}of byLayer.values()){
+    md+=`## Layer: ${layer.name||'Main process'}\n\n`;
+    const sorted=[...nodes].sort((a,b)=>(a.order||0)-(b.order||0));
+    for(const n of sorted){
+      md+=`### ${n.kind||'step'}: ${n.label||'Step'}\n`;
+      md+=`- Order: ${n.order||1}\n`;
+      md+=`- Position: ${Math.round(n.x||0)}, ${Math.round(n.y||0)}\n`;
+      if((n.indicators||[]).length)md+=`- Indicators: ${n.indicators.map(i=>`${i.type}:${i.ref||''}`).join(', ')}\n`;
+      for(const td of(n.todos||[]))md+=`- Todos: [${td.done?'x':' '}] ${td.text||''}${td.owner?' | '+td.owner:''}${td.due?' | '+td.due:''}\n`;
+      if(n.descriptionMd)md+=`\n${n.descriptionMd.trim()}\n`;
+      md+='\n';
+    }
+  }
+  if((S.edges||[]).length){
+    md+=`## Connections\n`;
+    const nodeMap=new Map((S.nodes||[]).map(n=>[n.id,n]));
+    for(const e of S.edges){
+      const fn=nodeMap.get(e.fromId),tn=nodeMap.get(e.toId);
+      if(fn&&tn)md+=`- ${fn.label||fn.id} -> ${tn.label||tn.id}${e.label?' : '+e.label:''}\n`;
+    }
+    md+='\n';
+  }
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));
+  a.download=(S.diagram.title||'flow').replace(/[^\w\-]+/g,'_')+'.md';
+  a.click();
+  toast('Flow exported as Markdown');
+}
+async function importMarkdownToFlow(mdText,fileName=''){
+  if(!S.project){toast('Select a project first');return}
+  const clean=String(mdText||'').replace(/```[\s\S]*?```/g,'');
+  const lines=clean.split(/\r?\n/);
+  let title=fileName.replace(/\.(md|markdown|txt)$/i,'')||'Imported Flow';
+  const diag={id:uid('flow'),projectId:S.project.id,title,viewport:{panX:40,panY:40,zoom:1}};
+  const layers=[];
+  let curLayer=null;
+  const ensureLayer=name=>{
+    const ex=layers.find(l=>l.name.toLowerCase()===name.toLowerCase());
+    if(ex)return ex;
+    const nl={id:uid('layer'),diagramId:diag.id,projectId:S.project.id,name:name||'Main process',visible:true,order:layers.length};
+    layers.push(nl);return nl;
+  };
+  curLayer=ensureLayer('Main process');
+  const nodes=[],conns=[];
+  let curNode=null,inConn=false;
+  const validKinds=new Set(['step','system','manual_op','manual_input','event','swimlane','database','disk','doc_tagged','doc_multi','manual_file','sticky','text','line','todo']);
+
+  for(const rawLine of lines){
+    const line=rawLine.trim();
+    if(/^#\s+/.test(line)&&!/^##/.test(line)){diag.title=line.replace(/^#\s+/,'').trim()||diag.title;continue}
+    if(/^##\s+/i.test(line)){
+      const h2=line.replace(/^##\s+/,'').trim();
+      curNode=null;
+      if(/^connections?$/i.test(h2)){inConn=true;continue}
+      inConn=false;
+      const lm=h2.match(/^layer\s*:\s*(.+)$/i);
+      curLayer=ensureLayer(lm?lm[1].trim():h2);
+      continue;
+    }
+    if(/^###\s+/.test(line)){
+      inConn=false;
+      const h3=line.replace(/^###\s+/,'').trim();
+      const km=h3.match(/^([a-z_]+)\s*:\s*(.+)$/i);
+      const kind=(km&&validKinds.has(km[1].toLowerCase()))?km[1].toLowerCase():'step';
+      const label=(km&&validKinds.has(km[1].toLowerCase()))?km[2].trim():h3;
+      const idx=nodes.length;
+      curNode={id:uid('node'),diagramId:diag.id,projectId:S.project.id,layerId:curLayer.id,kind,label,x:60+(idx%4)*260,y:100+Math.floor(idx/4)*150,w:200,h:90,linked:[],order:idx+1,indicators:[],todos:[],descriptionMd:''};
+      nodes.push(curNode);
+      continue;
+    }
+    const connMatch=line.match(/^(?:[-*]|\d+\.)?\s*(.+?)\s*->\s*(.+?)(?:\s*:\s*(.+))?$/);
+    if((inConn||(!curNode&&connMatch))&&connMatch){
+      conns.push({from:connMatch[1].trim(),to:connMatch[2].trim(),label:(connMatch[3]||'').trim()});
+      continue;
+    }
+    if(curNode){
+      const om=line.match(/^-\s*Order\s*:\s*(\d+)/i);
+      if(om){curNode.order=+om[1];continue}
+      const pm=line.match(/^-\s*Position\s*:\s*(-?\d+)\s*,\s*(-?\d+)/i);
+      if(pm){curNode.x=+pm[1];curNode.y=+pm[2];continue}
+      const im=line.match(/^-\s*Indicators\s*:\s*(.+)$/i);
+      if(im){curNode.indicators=im[1].split(',').map(x=>x.trim()).filter(Boolean).map(x=>{const[tp,rf]=x.split(':');return{type:(tp||'control').trim(),ref:(rf||'').trim()}});continue}
+      const tm=line.match(/^-\s*Todos\s*:\s*\[( |x)\]\s*([^|]+)(?:\|\s*([^|]*))?(?:\|\s*(.*))?$/i);
+      if(tm){curNode.todos.push({id:uid('td'),done:tm[1].toLowerCase()==='x',text:tm[2].trim(),owner:(tm[3]||'').trim(),due:(tm[4]||'').trim(),tags:[],taskId:null});continue}
+      if(line||curNode.descriptionMd)curNode.descriptionMd=(curNode.descriptionMd?curNode.descriptionMd+'\n':'')+rawLine;
+      continue;
+    }
+    const bm=line.match(/^(?:[-*]|\d+\.)\s+(.+)$/);
+    if(bm&&!connMatch){
+      const idx=nodes.length;
+      nodes.push({id:uid('node'),diagramId:diag.id,projectId:S.project.id,layerId:curLayer.id,kind:'step',label:bm[1].trim(),x:60+(idx%4)*260,y:100+Math.floor(idx/4)*150,w:200,h:90,linked:[],order:idx+1,indicators:[],todos:[],descriptionMd:''});
+    }
+  }
+  nodes.forEach(n=>{if(n.descriptionMd)n.descriptionMd=n.descriptionMd.trim()});
+  if(!nodes.length&&conns.length){
+    const seen=new Map();
+    const getOrAdd=lbl=>{
+      const k=lbl.toLowerCase();if(seen.has(k))return seen.get(k);
+      const idx=nodes.length;
+      const nd={id:uid('node'),diagramId:diag.id,projectId:S.project.id,layerId:curLayer.id,kind:'step',label:lbl,x:60+(idx%4)*260,y:100+Math.floor(idx/4)*150,w:200,h:90,linked:[],order:idx+1,indicators:[],todos:[],descriptionMd:''};
+      nodes.push(nd);seen.set(k,nd);return nd;
+    };
+    conns.forEach(c=>{getOrAdd(c.from);getOrAdd(c.to)});
+  }
+  if(!nodes.length){toast('No flow steps found in Markdown');return}
+
+  await dbPut('diagrams',diag);
+  for(const l of layers)await dbPut('layers',l);
+  for(const n of nodes)await dbPut('nodes',n);
+
+  const byLabel=new Map(nodes.map(n=>[n.label.toLowerCase(),n]));
+  const edges=[];
+  for(const c of conns){
+    const fn=byLabel.get(c.from.toLowerCase()),tn=byLabel.get(c.to.toLowerCase());
+    if(fn&&tn)edges.push({id:uid('edge'),diagramId:diag.id,projectId:S.project.id,layerId:fn.layerId,fromId:fn.id,toId:tn.id,label:c.label,routing:'curve'});
+  }
+  if(!edges.length&&nodes.length>1){
+    for(let i=0;i<nodes.length-1;i++){
+      edges.push({id:uid('edge'),diagramId:diag.id,projectId:S.project.id,layerId:nodes[i].layerId,fromId:nodes[i].id,toId:nodes[i+1].id,label:'',routing:'curve'});
+    }
+  }
+  for(const e of edges)await dbPut('edges',e);
+  await refreshFlow(diag.id);await refreshSnapshots();await saveUI();renderFlows();
+  toast(`Generated flow "${diag.title}" (${nodes.length} steps)`);
+}
+
+function openPrintDock(){const dock=document.getElementById('dock-print');document.getElementById('dock-layers')?.classList.remove('open');document.getElementById('dock-snaps')?.classList.remove('open');if(dock.classList.contains('open')){dock.classList.remove('open');return}dock.innerHTML=`<div class="dock-title">Export / Backup</div><div class="dock-item" id="fl-exp-md"><div class="dock-meta"><strong>Export Markdown (.md)</strong><span>Steps, descriptions &amp; links</span></div></div><div class="dock-item" id="fl-exp-imp-md"><div class="dock-meta"><strong>Import Markdown (.md)</strong><span>Generate flow from Markdown</span></div></div><div class="dock-item" id="fl-exp-bk"><div class="dock-meta"><strong>Backup This Flow (.json)</strong><span>256-bit encrypted or JSON</span></div></div><div class="dock-item" id="fl-exp-svg"><div class="dock-meta"><strong>Export SVG</strong><span>Vector diagram</span></div></div><div class="dock-item" id="fl-exp-png"><div class="dock-meta"><strong>Export PNG</strong><span>High-res image</span></div></div><div class="dock-title" style="margin-top:6px">Print / PDF</div>${[['A4L','A4 Landscape'],['A4','A4 Portrait'],['free','Fit Content']].map(([k,l])=>`<div class="dock-item" data-ps="${k}"><div class="dock-meta"><strong>${l}</strong><span>Save as PDF</span></div></div>`).join('')}`;dock.classList.add('open');dock.querySelector('#fl-exp-md').onclick=()=>{dock.classList.remove('open');exportFlowToMarkdown()};dock.querySelector('#fl-exp-imp-md').onclick=()=>{dock.classList.remove('open');document.getElementById('fl-imp-md-in')?.click()};dock.querySelector('#fl-exp-bk').onclick=()=>{dock.classList.remove('open');openBackupModal('',S.diagram?.id||'')};dock.querySelector('#fl-exp-svg').onclick=()=>{const xml=new XMLSerializer().serializeToString(document.getElementById('fl-svg'));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}));a.download=(S.diagram?.title||'flow')+'.svg';a.click();dock.classList.remove('open')};dock.querySelector('#fl-exp-png').onclick=()=>{const svg=document.getElementById('fl-svg');const xml=new XMLSerializer().serializeToString(svg);const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=(svg.clientWidth||1200)*2;c.height=(svg.clientHeight||800)*2;const ctx=c.getContext('2d');ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(S.diagram?.title||'flow')+'.png';a.click()})};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);dock.classList.remove('open')};dock.querySelectorAll('[data-ps]').forEach(el=>el.onclick=()=>{dock.classList.remove('open');setTimeout(()=>window.print(),150)})}
 function paintMinimap(){const host=document.getElementById('fl-minimap');if(!host)return;const nodes=S.nodes||[];if(!nodes.length){host.innerHTML='<div style="padding:8px;font-size:10px;color:var(--text3);text-align:center">Minimap</div>';return}let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;nodes.forEach(n=>{minX=Math.min(minX,n.x);minY=Math.min(minY,n.y);maxX=Math.max(maxX,n.x+nw(n));maxY=Math.max(maxY,n.y+nh(n))});minX-=40;minY-=40;maxX+=40;maxY+=40;const bw=Math.max(1,maxX-minX),bh=Math.max(1,maxY-minY),mw=156,mh=96,sc=Math.min(mw/bw,mh/bh),ox=(mw-bw*sc)/2,oy=(mh-bh*sc)/2,svg=document.getElementById('fl-svg'),cw=svg?.clientWidth||900,ch=svg?.clientHeight||600,vx=-flow.panX/flow.zoom,vy=-flow.panY/flow.zoom,vw=cw/flow.zoom,vh=ch/flow.zoom;host.innerHTML=`<svg viewBox="0 0 ${mw} ${mh}">${nodes.map(n=>`<rect x="${ox+(n.x-minX)*sc}" y="${oy+(n.y-minY)*sc}" width="${Math.max(2,nw(n)*sc)}" height="${Math.max(2,nh(n)*sc)}" rx="1" fill="#2E8B8B" opacity=".5"/>`).join('')}<rect class="mm-view" x="${ox+(vx-minX)*sc}" y="${oy+(vy-minY)*sc}" width="${vw*sc}" height="${vh*sc}"/></svg>`;host.onclick=e=>{const r=host.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width*mw,my=(e.clientY-r.top)/r.height*mh;flow.panX=cw/2-(minX+(mx-ox)/sc)*flow.zoom;flow.panY=ch/2-(minY+(my-oy)/sc)*flow.zoom;drawFlow();paintMinimap()}}
 
 /* ==================== APPLE-STYLE SETTINGS MAP ==================== */
@@ -2796,7 +2993,7 @@ function renderSettings(){
     detailHtml=`
       <div class="set-inset-group">
         <div class="set-inset-row" style="flex-direction:column;align-items:flex-start;gap:8px">
-          <div style="font-size:14px;font-weight:800">AuditHub — Hubs &amp; Flows (v${esc(S.settings.version||'5.3.0')})</div>
+          <div style="font-size:14px;font-weight:800">AuditHub — Hubs &amp; Flows (${esc(appVersionLabel())})</div>
           <div style="font-size:12.5px;color:var(--text2)">Copyright © 2026 AuditHub Developer. All rights reserved.</div>
           <div style="font-size:12px;color:var(--text2)">Permitted for personal and educational non-commercial use.</div>
         </div>
@@ -2824,7 +3021,7 @@ function renderSettings(){
   root.innerHTML=`<div style="overflow:auto;height:100%"><div class="set-wrap">
     <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
       <div><h2 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em">Settings</h2><p style="margin:2px 0 0;font-size:13px;color:var(--text2)">${demo?'Demo Mode: only Recycle Bin &amp; Reset are enabled in Settings.':'Apple-style preferences map · local-first &amp; offline ready'}</p></div>
-      <span class="pill pill-n">v${esc(S.settings.version||'5.3.0')}</span>
+      <span class="pill pill-n">${esc(appVersionLabel())}</span>
     </div>
     <div class="set-map ${S.setMobileDetail?'has-detail':''}">
       <nav class="set-map-nav" aria-label="Settings sections">
