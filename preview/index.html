@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+  AuditHub — Hubs & Flows
+  Copyright (c) 2026 AuditHub Developer. All rights reserved.
+  Provided "AS IS" without warranty of any kind. The developer shall not be liable
+  for any damages, data loss, or other liability arising from use of this application.
+-->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -19,19 +25,25 @@
   --md-primary-container:#CCE8E7;
   --md-on-primary-container:#002020;
   --md-secondary-container:#DCE5E4;
+  --md-on-secondary-container:#162929;
   --md-tertiary:#7C5800;
   --md-tertiary-container:#FFDEA6;
   --md-surface:#FAFDFC;
   --md-surface-low:#F2F6F5;
   --md-surface-med:#ECF0EF;
   --md-surface-high:#E6EBEB;
+  --md-inverse-surface:#2D3131;
+  --md-inverse-on-surface:#EFF1F0;
   --md-outline:#6F7979;
   --md-outline-variant:#BEC9C8;
+  --md-elev-1:0 1px 2px rgba(0,0,0,.07),0 1px 3px 1px rgba(0,0,0,.04);
+  --md-elev-2:0 2px 6px 2px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.06);
+  --md-elev-3:0 4px 12px 3px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.08);
   --bg:var(--md-surface-low);
   --card:#FFFFFF;
   --card2:var(--md-surface);
   --subtle:var(--md-surface-med);
-  --hover:rgba(0,106,106,.06);
+  --hover:rgba(0,106,106,.07);
   --text:#191C1C;
   --text2:#3F4948;
   --text3:#6F7979;
@@ -49,9 +61,10 @@
   --red-bg:#FFDAD6;
   --purple:#6750A4;
   --purple-bg:#EADDFF;
-  --shadow:0 1px 2px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.04);
-  --shadow2:0 6px 20px rgba(0,0,0,.11),0 2px 6px rgba(0,0,0,.06);
+  --shadow:var(--md-elev-1);
+  --shadow2:var(--md-elev-3);
   --touch:36px;
+  --ease:cubic-bezier(.2,0,0,1);
   --font:"Roboto",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Helvetica,Arial,sans-serif
 }
 html[data-theme="dark"]{
@@ -60,19 +73,25 @@ html[data-theme="dark"]{
   --md-primary-container:#004F4F;
   --md-on-primary-container:#CCE8E7;
   --md-secondary-container:#334B4A;
+  --md-on-secondary-container:#CCE8E7;
   --md-tertiary:#F5BF6C;
   --md-tertiary-container:#5C4000;
   --md-surface:#141818;
   --md-surface-low:#0F1212;
   --md-surface-med:#1D2222;
   --md-surface-high:#262C2C;
+  --md-inverse-surface:#E1E6E5;
+  --md-inverse-on-surface:#191C1C;
   --md-outline:#899392;
   --md-outline-variant:#3F4948;
+  --md-elev-1:0 1px 3px rgba(0,0,0,.35);
+  --md-elev-2:0 3px 8px rgba(0,0,0,.42);
+  --md-elev-3:0 8px 24px rgba(0,0,0,.52);
   --bg:var(--md-surface-low);
   --card:#191E1E;
   --card2:var(--md-surface);
   --subtle:var(--md-surface-med);
-  --hover:rgba(125,215,214,.08);
+  --hover:rgba(125,215,214,.09);
   --text:#E1E6E5;
   --text2:#B4BEBD;
   --text3:#899392;
@@ -90,8 +109,8 @@ html[data-theme="dark"]{
   --red-bg:rgba(255,180,171,.16);
   --purple:#D0BCFF;
   --purple-bg:rgba(208,188,255,.16);
-  --shadow:0 1px 3px rgba(0,0,0,.32);
-  --shadow2:0 10px 28px rgba(0,0,0,.48);
+  --shadow:var(--md-elev-1);
+  --shadow2:var(--md-elev-3);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font:14px/1.45 var(--font);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
@@ -108,34 +127,37 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 
 /* Material 3 Segmented Pill Navigation Bar */
 .float-nav{margin:0 auto;display:flex;align-items:center;gap:4px;padding:4px;background:var(--md-surface-med);border:1px solid var(--line);border-radius:9999px;flex-shrink:0}
-.float-nav button{min-height:32px;padding:0 14px;border-radius:9999px;font-size:12.5px;font-weight:600;color:var(--text2);display:inline-flex;align-items:center;gap:6px;transition:all .16s;white-space:nowrap}
+.float-nav button{min-height:32px;padding:0 14px;border-radius:9999px;font-size:12.5px;font-weight:600;color:var(--text2);display:inline-flex;align-items:center;gap:6px;transition:all .16s var(--ease);white-space:nowrap}
 .float-nav button.ico-only{padding:0 10px}
 .float-nav button:hover{color:var(--text);background:var(--hover)}
-.float-nav button.on{background:var(--md-primary-container);color:var(--md-on-primary-container);box-shadow:var(--shadow)}
+.float-nav button.on{background:var(--md-secondary-container);color:var(--md-on-secondary-container);box-shadow:var(--md-elev-1)}
 .float-nav .sep{width:1px;height:18px;background:var(--line);margin:0 2px}
 
 .workspace{flex:1;min-height:0;overflow:hidden;position:relative}
 .pane{display:none;height:100%;min-height:0;overflow:hidden;flex-direction:column}.pane.on{display:flex}
-.bnav{display:none;height:calc(58px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border-top:1px solid var(--line);background:var(--md-surface);z-index:35}
-.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--text3)}.bnav button.on{color:var(--accent)}
+.bnav{display:none;height:calc(64px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border-top:1px solid var(--line);background:var(--md-surface);z-index:35}
+.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--text3);position:relative;transition:color .14s var(--ease)}
+.bnav button svg{padding:4px 16px;width:50px;height:28px;border-radius:9999px;transition:background .16s var(--ease)}
+.bnav button.on{color:var(--md-on-secondary-container);font-weight:700}
+.bnav button.on svg{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
 .mob-menu-btn{display:inline-flex}
 @media(max-width:860px){.float-nav{display:none}.bnav{display:flex}.hide-sm{display:none!important}}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--touch);padding:0 14px;border-radius:9999px;font-weight:600;font-size:13px;transition:transform .08s,background .14s,box-shadow .14s}.btn:active{transform:scale(.97)}
-.btn-p{background:var(--md-primary);color:var(--md-on-primary);box-shadow:var(--shadow)}.btn-p:hover{background:var(--accent-h)}
-.btn-s{background:var(--md-surface-med);color:var(--md-on-primary-container);border:1px solid var(--line)}.btn-s:hover{background:var(--md-primary-container)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--touch);padding:0 16px;border-radius:9999px;font-weight:600;font-size:13px;transition:transform .12s var(--ease),background .16s var(--ease),box-shadow .16s var(--ease)}.btn:active{transform:scale(.97)}
+.btn-p{background:var(--md-primary);color:var(--md-on-primary);box-shadow:var(--md-elev-1)}.btn-p:hover{background:var(--accent-h);box-shadow:var(--md-elev-2)}
+.btn-s{background:var(--md-secondary-container);color:var(--md-on-secondary-container);border:1px solid transparent}.btn-s:hover{background:var(--md-primary-container);color:var(--md-on-primary-container)}
 .btn-g{color:var(--text2)}.btn-g:hover{background:var(--hover);color:var(--text)}
-.btn-d{background:var(--red-bg);color:var(--red);border-color:transparent}.btn-d:hover{background:var(--red);color:#fff}.btn-sm{min-height:30px;padding:0 11px;font-size:12px}.btn-ico{width:34px;height:34px;padding:0}
+.btn-d{background:var(--red-bg);color:var(--red);border-color:transparent}.btn-d:hover{background:var(--red);color:#fff}.btn-sm{min-height:30px;padding:0 12px;font-size:12px}.btn-ico{width:34px;height:34px;padding:0}
 [data-rm-tg],[data-rm-own],[data-att-rm],[data-sc-rm],[data-rmt],[data-dl],[data-rmi],[data-rmtag],[data-rm-cmt]{color:var(--red)!important;opacity:1!important}
 [data-rm-tg]:hover,[data-rm-own]:hover,[data-att-rm]:hover,[data-sc-rm]:hover,[data-rmt]:hover,[data-dl]:hover,[data-rmi]:hover,[data-rmtag]:hover,[data-rm-cmt]:hover{background:var(--red-bg)!important;border-radius:4px}
 .field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px}
-.inp,.sel,.ta{width:100%;min-height:var(--touch);padding:7px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.inp,.sel,.ta{width:100%;min-height:var(--touch);padding:7px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);transition:border-color .14s var(--ease),box-shadow .14s var(--ease)}
 .inp:focus,.sel:focus,.ta:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-s)}.ta{min-height:76px;resize:vertical}
-.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:9999px;font-size:11px;font-weight:600;white-space:nowrap}
 .pill-g{background:var(--green-bg);color:var(--green-t)}.pill-o{background:var(--orange-bg);color:#B8531E}.pill-r{background:var(--red-bg);color:var(--red)}.pill-b{background:var(--accent-s);color:var(--accent)}.pill-p{background:var(--purple-bg);color:var(--purple)}.pill-n{background:var(--subtle);color:var(--text2)}
 .kbd{display:inline-block;padding:1px 5px;border-radius:4px;background:var(--subtle);border:1px solid var(--border);font-size:10px;font-weight:700;color:var(--text2);font-family:ui-monospace,monospace}
 .toast-h{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:260;display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.toast{background:var(--text);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:500;box-shadow:var(--shadow2);transition:opacity .2s}
+.toast{background:var(--md-inverse-surface);color:var(--md-inverse-on-surface);padding:11px 18px;border-radius:12px;font-size:13px;font-weight:500;box-shadow:var(--md-elev-3);transition:opacity .2s var(--ease)}
 .backdrop{position:fixed;inset:0;background:rgba(34,37,42,.28);backdrop-filter:blur(4px);z-index:120;display:flex;align-items:stretch;justify-content:flex-end}.backdrop[hidden]{display:none!important}
 .sheet{width:min(440px,100vw);height:100%;background:var(--card);box-shadow:var(--shadow2);display:flex;flex-direction:column;overflow:hidden}
 .sheet-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}.sheet-h h3{margin:0;font-size:16px;font-weight:700}
@@ -164,11 +186,11 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .sl-side.collapsed .sc-empty,.sl-side.collapsed .sl-side-meta{display:none}
 .sl-side-backdrop{display:none}
 .sl-sec{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;padding:12px 10px 5px;display:flex;align-items:center;justify-content:space-between;width:100%}
-.sl-nav-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:9999px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;margin-bottom:2px;transition:background .14s}
+.sl-nav-item{display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 14px;border-radius:9999px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;margin-bottom:2px;transition:background .15s var(--ease),color .15s var(--ease)}
 .sl-nav-item:hover{background:var(--hover);color:var(--text)}
-.sl-nav-item.on{background:var(--md-primary-container);color:var(--md-on-primary-container);font-weight:700}
-.sl-nav-item .cnt{margin-left:auto;font-size:11px;font-weight:700;color:var(--text3);padding:1px 7px;border-radius:999px;background:var(--subtle)}
-.sl-nav-item.on .cnt{background:rgba(0,32,32,.1);color:var(--md-on-primary-container)}
+.sl-nav-item.on{background:var(--md-secondary-container);color:var(--md-on-secondary-container);font-weight:700}
+.sl-nav-item .cnt{margin-left:auto;font-size:11px;font-weight:700;color:var(--text3);padding:1px 7px;border-radius:9999px;background:var(--subtle)}
+.sl-nav-item.on .cnt{background:rgba(0,32,32,.1);color:var(--md-on-secondary-container)}
 .sl-nav-item .cnt.hot{background:var(--orange-bg);color:#B8531E}
 
 .sl-list-pane{flex:1 1 240px;min-width:200px;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--card);overflow:hidden}
@@ -180,13 +202,14 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .sl-list-tools .sl-search-wrap{flex:1 1 100%;position:relative;display:flex;align-items:center}
 .sl-list-tools .sel{flex:1 1 90px;min-width:0}
 .sl-list-body{flex:1;overflow:auto;padding:12px 14px 32px}
-.sl-add-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px dashed var(--border);border-radius:16px;margin-bottom:10px;cursor:text;color:var(--text3);background:var(--card2)}
+.sl-add-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px dashed var(--border);border-radius:16px;margin-bottom:10px;cursor:text;color:var(--text3);background:var(--card2);transition:border-color .14s var(--ease),background .14s var(--ease)}
 .sl-add-bar:focus-within{border-style:solid;border-color:var(--accent);background:var(--card)}
 .sl-add-bar input{flex:1;border:none;outline:none;background:transparent;font-size:13px;color:var(--text)}
 
-.sl-row{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card2);box-shadow:var(--shadow);cursor:pointer;margin-bottom:8px;transition:transform .1s,border-color .14s,background .14s}
-.sl-row:hover{border-color:var(--accent);background:var(--card)}
-.sl-row.on{background:var(--md-primary-container);border-color:var(--accent);color:var(--md-on-primary-container)}
+.sl-row{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card2);box-shadow:var(--md-elev-1);cursor:pointer;margin-bottom:8px;transition:transform .12s var(--ease),border-color .15s var(--ease),background .15s var(--ease),box-shadow .15s var(--ease)}
+.sl-row:hover{border-color:var(--accent);background:var(--card);box-shadow:var(--md-elev-2)}
+.sl-row:active{transform:scale(.99)}
+.sl-row.on{background:var(--md-primary-container);border-color:var(--accent);color:var(--md-on-primary-container);box-shadow:var(--md-elev-2)}
 .sl-row.is-sub{margin-left:22px;padding:10px 12px;border-left:3px solid var(--accent);border-radius:14px}
 .sl-chk{width:19px;height:19px;border-radius:50%;border:1.8px solid var(--border);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;transition:.12s;background:var(--card)}
 .sl-chk:hover{border-color:var(--accent)}.sl-chk.done{background:var(--green);border-color:var(--green)}
@@ -409,17 +432,19 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .user-menu-item:hover{background:var(--hover);color:var(--text)}
 .backdrop.center{align-items:center;justify-content:center;padding:20px}
 .backdrop.center .sheet{height:auto;max-height:88vh;width:min(480px,96vw);border-radius:28px;border:1px solid var(--line)}
-.hub-fab-wrap{position:absolute;left:14px;bottom:14px;z-index:55;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.hub-fab{width:48px;height:48px;border-radius:16px;background:var(--md-primary-container);color:var(--md-on-primary-container);box-shadow:0 4px 14px rgba(0,106,106,.22);display:flex;align-items:center;justify-content:center;transition:transform .15s,box-shadow .15s}
-.hub-fab:hover{transform:scale(1.05);box-shadow:0 6px 18px rgba(0,106,106,.28)}
-.fab-stack{display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--md-surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow2);transform-origin:bottom left;animation:fabIn .14s ease}
+.hub-fab-wrap{position:absolute;left:16px;bottom:16px;z-index:55;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.hub-fab{width:56px;height:56px;border-radius:16px;background:var(--md-primary-container);color:var(--md-on-primary-container);box-shadow:var(--md-elev-3);display:flex;align-items:center;justify-content:center;transition:transform .16s var(--ease),box-shadow .16s var(--ease),background .16s var(--ease)}
+.hub-fab:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,106,106,.26);background:var(--md-primary);color:var(--md-on-primary)}
+.hub-fab:active{transform:scale(.95)}
+.fab-stack{display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--md-surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--md-elev-3);transform-origin:bottom left;animation:fabIn .14s var(--ease)}
 .fab-stack[hidden]{display:none!important}
 @keyframes fabIn{from{opacity:0;transform:translateY(8px) scale(.95)}to{opacity:1;transform:none}}
-.fab-stack-item{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:9999px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--text);white-space:nowrap;box-shadow:var(--shadow);transition:transform .1s,background .12s}
-.fab-stack-item:hover{background:var(--md-primary-container);color:var(--md-on-primary-container);transform:translateX(2px)}
-.seg-sw{display:inline-flex;padding:3px;border-radius:9999px;background:var(--md-surface-med);border:1px solid var(--line);gap:2px}
-.seg-sw button{padding:5px 12px;border-radius:9999px;font-size:12px;font-weight:600;color:var(--text2);transition:all .14s}
-.seg-sw button.on{background:var(--md-primary-container);color:var(--md-on-primary-container);box-shadow:var(--shadow)}
+.fab-stack-item{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:9999px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--text);white-space:nowrap;box-shadow:var(--md-elev-1);transition:transform .12s var(--ease),background .14s var(--ease)}
+.fab-stack-item:hover{background:var(--md-secondary-container);color:var(--md-on-secondary-container);transform:translateX(2px)}
+.seg-sw{display:inline-flex;padding:2px;border-radius:9999px;background:var(--md-surface);border:1px solid var(--md-outline-variant);gap:2px}
+.seg-sw button{padding:6px 14px;border-radius:9999px;font-size:12px;font-weight:600;color:var(--text2);transition:all .15s var(--ease)}
+.seg-sw button:hover{background:var(--hover);color:var(--text)}
+.seg-sw button.on{background:var(--md-secondary-container);color:var(--md-on-secondary-container);box-shadow:var(--md-elev-1)}
 
 /* Tag Cloud */
 .tag-cloud{display:flex;flex-wrap:wrap;gap:5px;padding:4px 6px}
@@ -989,6 +1014,7 @@ async function seedDemoData(profile={}){
   await dbClearAll();
   const pid='proj_demo';await dbPut('projects',{id:pid,code:'2026-AC-H2',title:'AC H2 Project',status:'active',targetDate:dayOff(45),milestones:[{id:'m1',name:'Engagement',date:dayOff(-20),done:true},{id:'m2',name:'Planning',date:dayOff(-5),done:true},{id:'m3',name:'Fieldwork',date:dayOff(20),done:false},{id:'m4',name:'Reporting',date:dayOff(45),done:false}]});
   const pid2='proj_demo2';await dbPut('projects',{id:pid2,code:'2026-IT-01',title:'IT General Controls',status:'active',targetDate:dayOff(60),milestones:[{id:'m5',name:'Engagement',date:dayOff(-10),done:true},{id:'m6',name:'Planning',date:dayOff(10),done:false},{id:'m7',name:'Fieldwork',date:dayOff(35),done:false},{id:'m8',name:'Reporting',date:dayOff(60),done:false}]});
+  const pid3='proj_demo3';await dbPut('projects',{id:pid3,code:'2026-OPS-03',title:'Vendor Risk Assessment',status:'not-started',targetDate:dayOff(90),milestones:[{id:'m9',name:'Engagement',date:dayOff(15),done:false},{id:'m10',name:'Planning',date:dayOff(35),done:false},{id:'m11',name:'Fieldwork',date:dayOff(65),done:false},{id:'m12',name:'Reporting',date:dayOff(90),done:false}]});
   const did='flow_1';await dbPut('diagrams',{id:did,projectId:pid,title:'Order-to-Cash Walkthrough',viewport:{panX:40,panY:40,zoom:1}});
   await dbPut('layers',{id:'layer_main',diagramId:did,projectId:pid,name:'Main process',visible:true,order:0});
   await dbPut('nodes',{id:'n1',diagramId:did,projectId:pid,layerId:'layer_main',kind:'step',label:'Gather data',x:60,y:120,w:200,h:90,linked:[],order:1});
@@ -997,9 +1023,10 @@ async function seedDemoData(profile={}){
   await dbPut('edges',{id:'e1',diagramId:did,projectId:pid,layerId:'layer_main',fromId:'n1',toId:'n2',label:'Validated',routing:'curve'});
   await dbPut('edges',{id:'e2',diagramId:did,projectId:pid,layerId:'layer_main',fromId:'n2',toId:'n3',label:'Signed off',routing:'curve'});
   await dbPut('tasks',{id:'task_1',projectId:pid,title:'Request Q4 approval log',author:'Demo User',walkthroughNodeId:'n2',diagramId:did,walkthroughTodoId:'td_demo',richHtml:'<p>Need signed export from ERP admin for Q4 sample population.</p>',comments:[],fields:{owner:'IT Ops; Security',priority:'high',status:'02. In progress',dueDate:now().slice(0,10),tags:'evidence',category:'Flow Action',notes:'Need signed export from ERP admin for Q4 sample population.',modified:now().replace('T',' ').slice(0,16)}});
-  await dbPut('tasks',{id:'task_2',projectId:pid,title:'Walkthrough Kickoff Notes',author:'Demo User',isNote:true,richHtml:'<p>Reviewed <mark class="note-cmt-ref" data-cid="cmt_demo1">initial process scope</mark> with stakeholders.</p><div class="note-task" data-tid="nt_1" contenteditable="false"><input type="checkbox"/><span class="nt-text" contenteditable="true">Confirm system owner list</span></div><table data-sticky-hd="1"><thead><tr><th>Control Area</th><th>Owner</th><th>Status</th></tr></thead><tbody><tr style="background-color:#E6F4EC"><td>User Access Review</td><td>IT Ops</td><td>Completed</td></tr><tr><td>Change Management</td><td>DevOps</td><td>In Progress</td></tr><tr><td style="background-color:#FDF6D8">Backup &amp; Recovery</td><td>Infra</td><td>Pending</td></tr></tbody></table>',comments:[{id:'cmt_demo1',quote:'initial process scope',text:'Verify if EMEA entities are included in Q4 scope.',author:'Demo User',createdAt:now().slice(0,16),replies:[{id:'rep_1',text:'Confirmed with Finance controller — EMEA is in scope.',author:'Demo User',createdAt:now().slice(0,16)}]}],fields:{owner:'SM(IA)',priority:'med',status:'01. Todo',dueDate:dayOff(3),tags:'audit',category:'Note',notes:'Reviewed initial process scope with stakeholders.',modified:now().replace('T',' ').slice(0,16)}});
-  await dbPut('tasks',{id:'task_3',projectId:pid2,title:'Review privileged access list',author:'Demo User',richHtml:'<p>Verify quarterly admin access recertification.</p>',comments:[],fields:{owner:'IAM Team',priority:'high',status:'03. Review',dueDate:dayOff(-2),tags:'access,itgc',category:'Manual',modified:now().replace('T',' ').slice(0,16)}});
-  await dbPut('tasks',{id:'task_4',projectId:pid2,title:'Finalize Q2 test plan',author:'Demo User',isNote:true,richHtml:'<p>Draft sampling methodology for change management.</p>',comments:[],fields:{owner:'Audit Lead',priority:'low',status:'01. Todo',dueDate:dayOff(14),tags:'planning',category:'Note',modified:now().replace('T',' ').slice(0,16)}});
+  await dbPut('tasks',{id:'task_2',projectId:pid,title:'Walkthrough Kickoff Notes',author:'Demo User',isNote:true,versions:[{id:'ver_demo1',label:'Initial Scope v1',savedAt:now(),html:'<p>Initial walkthrough scope draft prior to EMEA confirmation.</p>'}],richHtml:'<p>Reviewed <mark class="note-cmt-ref" data-cid="cmt_demo1">initial process scope</mark> with stakeholders. Linked plan: <span class="note-link-ref" contenteditable="false" data-note-id="task_4" title="Open note">📝 Finalize Q2 test plan</span>&nbsp;</p><div class="note-task" data-tid="nt_1" contenteditable="false"><input type="checkbox"/><span class="nt-text" contenteditable="true">Confirm system owner list</span></div><table data-sticky-hd="1"><thead><tr><th>Control Area</th><th>Owner</th><th>Status</th></tr></thead><tbody><tr style="background-color:#E6F4EC"><td>User Access Review</td><td>IT Ops</td><td>Completed</td></tr><tr><td>Change Management</td><td>DevOps</td><td>In Progress</td></tr><tr><td style="background-color:#FDF6D8">Backup &amp; Recovery</td><td>Infra</td><td>Pending</td></tr></tbody></table>',comments:[{id:'cmt_demo1',quote:'initial process scope',text:'Verify if EMEA entities are included in Q4 scope.',author:'Demo User',createdAt:now().slice(0,16),replies:[{id:'rep_1',text:'Confirmed with Finance controller — EMEA is in scope.',author:'Demo User',createdAt:now().slice(0,16)}]}],fields:{owner:'SM(IA)',priority:'med',status:'01. Todo',dueDate:dayOff(3),recurrence:'weekly',tags:'audit',category:'Note',notes:'Reviewed initial process scope with stakeholders. Linked plan: Finalize Q2 test plan.',modified:now().replace('T',' ').slice(0,16)}});
+  await dbPut('tasks',{id:'task_3',projectId:pid2,title:'Review privileged access list',author:'Demo User',richHtml:'<p>Verify quarterly admin access recertification.</p>',comments:[],fields:{owner:'IAM Team',priority:'high',status:'03. Review',dueDate:dayOff(-2),tags:'access,itgc',category:'Manual',notes:'Verify quarterly admin access recertification.',modified:now().replace('T',' ').slice(0,16)}});
+  await dbPut('tasks',{id:'task_4',projectId:pid2,title:'Finalize Q2 test plan',author:'Demo User',isNote:true,richHtml:'<p>Draft sampling methodology for change management.</p>',comments:[],fields:{owner:'Audit Lead',priority:'low',status:'01. Todo',dueDate:dayOff(14),recurrence:'monthly',tags:'planning',category:'Note',notes:'Draft sampling methodology for change management.',modified:now().replace('T',' ').slice(0,16)}});
+  await dbPut('tasks',{id:'task_5',projectId:pid,parentTaskId:'task_2',title:'Verify EMEA entity list',author:'Demo User',richHtml:'',comments:[],fields:{status:'01. Todo',dueDate:dayOff(2),tags:'scope',category:'Manual',notes:'',modified:now().replace('T',' ').slice(0,16)}});
   await dbPut('kv',{id:'settings',name:profile.name||'Demo User',avatar:'a1',avatarEmoji:profile.avatarEmoji||'🧭',avatarBg:profile.avatarBg||'#2E8B8B',pinHash:'',pinSalt:'',version:'5.3.0',backupEveryDays:7,onboarded:true,demoMode:true,shortcuts:['task_2']});
   await dbPut('kv',{id:'ui',activeProjectId:pid,module:'workspace',wsView:'all',itemGroup:'due'});
 }
@@ -2684,14 +2711,15 @@ function renderSettings(){
   const avEmoji=S.settings.avatarEmoji||'🧭';
   const sec=(S.setSection==='projects'||!S.setSection)?'profile':S.setSection;
   const isDark=(S.settings.theme==='dark');
-  const locked=demo&&sec!=='data';
+  const locked=demo&&sec!=='data'&&sec!=='legal';
 
   const navItems=[
     {id:'milestones',label:'Milestone Stages',sub:`${(S.settings.defaultMilestoneStages||['Engagement','Planning','Fieldwork','Reporting']).length} stages`,icoName:'flag',bg:'#B8531E',grp:1},
     {id:'tags',label:'Shared Tags',sub:`${(S.tags||[]).length} tags`,icoName:'tag',bg:'#2A7B56',grp:1},
     {id:'security',label:'Security & PIN',sub:S.settings.pinHash?'PIN enabled':'No PIN',icoName:'lock',bg:'#D94B38',grp:2},
     {id:'backup',label:'Backup & Restore',sub:'AES-256-GCM',icoName:'download',bg:'#6750A4',grp:2},
-    {id:'data',label:'Recycle Bin & Reset',sub:`${S.binCount} in bin`,icoName:'trash',bg:'#585C65',grp:2}
+    {id:'data',label:'Recycle Bin & Reset',sub:`${S.binCount} in bin`,icoName:'trash',bg:'#585C65',grp:2},
+    {id:'legal',label:'About & Legal',sub:'Copyright & Disclaimer',icoName:'note',bg:'#006A6A',grp:2}
   ];
 
   const renderNavRow=it=>`<button type="button" class="set-map-row ${sec===it.id?'on':''}" data-set-sec="${it.id}">
@@ -2762,6 +2790,20 @@ function renderSettings(){
         <div class="set-inset-row">
           <div style="flex:1"><div style="font-size:13.5px;font-weight:600">Encrypted Workspace or Project Backup</div><div style="font-size:12px;color:var(--text2)">AES-256-GCM encrypted JSON with optional PIN</div></div>
           <button type="button" class="btn btn-p btn-sm" id="set-bk-now">${ico('download',13)} Export Backup</button>
+        </div>
+      </div>`;
+  }else if(sec==='legal'){
+    detailHtml=`
+      <div class="set-inset-group">
+        <div class="set-inset-row" style="flex-direction:column;align-items:flex-start;gap:8px">
+          <div style="font-size:14px;font-weight:800">AuditHub — Hubs &amp; Flows (v${esc(S.settings.version||'5.3.0')})</div>
+          <div style="font-size:12.5px;color:var(--text2)">Copyright © 2026 AuditHub Developer. All rights reserved.</div>
+          <div style="font-size:12px;color:var(--text2)">Permitted for personal and educational non-commercial use.</div>
+        </div>
+        <div class="set-inset-row" style="flex-direction:column;align-items:flex-start;gap:8px">
+          <div style="font-size:12px;font-weight:700;color:var(--text2)">DISCLAIMER OF WARRANTY &amp; LIMITATION OF LIABILITY</div>
+          <p style="margin:0;font-size:12px;line-height:1.55;color:var(--text2)">THIS SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE DEVELOPER OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, DATA LOSS, BUSINESS INTERRUPTION, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+          <p style="margin:0;font-size:11.5px;color:var(--text3)">Local-First Notice: All data is stored locally in your browser&rsquo;s IndexedDB. You are solely responsible for maintaining regular encrypted backups.</p>
         </div>
       </div>`;
   }else{
@@ -2897,14 +2939,14 @@ function toggleUserMenu(force){
       <div style="color:var(--text3);font-size:11px">${S.settings.demoMode?'Demo Mode':'Local Workspace'}</div>
     </div>
     <button type="button" class="user-menu-item" id="um-settings">${ico('settings',14)} Settings</button>
-    <button type="button" class="user-menu-item" id="um-theme">${S.settings.theme==='dark'?ico('sun',14)+' Day Mode':ico('moon',14)+' Night Mode'}</button>
     <button type="button" class="user-menu-item" id="um-backup">${ico('download',14)} Export Backup</button>
+    <button type="button" class="user-menu-item" id="um-legal">${ico('note',14)} About &amp; Legal</button>
     ${S.settings.pinHash?`<button type="button" class="user-menu-item" id="um-lock">${ico('lock',14)} Lock App</button>`:''}
   `;
   um.hidden=false;
   um.querySelector('#um-settings').onclick=async()=>{um.hidden=true;S.module='settings';S.mobSideOpen=false;await saveUI();render()};
-  um.querySelector('#um-theme').onclick=async()=>{um.hidden=true;S.settings.theme=S.settings.theme==='dark'?'light':'dark';applyTheme(S.settings.theme);await saveSettings();syncChrome();if(S.module==='settings')renderSettings()};
   um.querySelector('#um-backup').onclick=()=>{um.hidden=true;openBackupModal()};
+  um.querySelector('#um-legal').onclick=async()=>{um.hidden=true;S.module='settings';S.setSection='legal';S.setMobileDetail=true;S.mobSideOpen=false;await saveUI();render()};
   um.querySelector('#um-lock')?.addEventListener('click',()=>{um.hidden=true;S.unlocked=false;showLock('enter')});
 }
 document.addEventListener('click',e=>{
