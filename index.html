@@ -371,13 +371,13 @@ html[data-theme="dark"] .note-toolbar{background:rgba(25,30,30,.92)}
 .fl-dock .sep{width:1px;height:18px;background:var(--line);margin:0 2px;flex-shrink:0}
 .fl-align{position:absolute;top:56px;left:50%;transform:translateX(-50%);z-index:26;display:none;gap:4px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:999px;padding:4px 10px;box-shadow:var(--shadow2);align-items:center}.fl-align.show{display:flex}
 .fl-tr{position:absolute;top:12px;right:12px;z-index:25;display:flex;gap:4px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:999px;padding:4px 6px;box-shadow:var(--shadow)}.fl-tr .btn{min-height:28px;border-radius:999px}
-.fl-zoom{position:absolute;right:12px;bottom:14px;z-index:25;display:flex;gap:3px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}.fl-zoom .btn{min-width:30px;min-height:30px;padding:0 7px;border-radius:999px;font-weight:700;font-size:12px}
-.fl-minimap{position:absolute;left:14px;bottom:14px;width:156px;height:96px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);z-index:20;overflow:hidden;cursor:crosshair}
+.fl-zoom{position:absolute;left:14px;bottom:14px;z-index:25;display:flex;gap:3px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}.fl-zoom .btn{min-width:30px;min-height:30px;padding:0 7px;border-radius:999px;font-weight:700;font-size:12px}
+.fl-minimap{position:absolute;left:14px;bottom:58px;width:156px;height:96px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);z-index:20;overflow:hidden;cursor:crosshair}
 .fl-minimap svg{width:100%;height:100%;display:block}.fl-minimap .mm-view{fill:rgba(46,139,139,.15);stroke:var(--accent);stroke-width:1}
 .fl-side{width:0;min-width:0;overflow:hidden;background:var(--md-surface);border-left:0 solid var(--line);display:flex;flex-direction:column;flex-shrink:0;transition:width .2s var(--ease)}.fl-side.open{width:min(360px,92vw);border-left-width:1px}
 .global-side-sheet{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);z-index:250;background:var(--md-surface);border-left:1px solid var(--line);border-radius:24px 0 0 24px;box-shadow:var(--md-elev-3);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .22s var(--ease)}.global-side-sheet.open{transform:translateX(0)}
-.fl-sub-float-btn{position:absolute;right:12px;bottom:58px;z-index:25;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9999px;background:var(--md-primary-container);color:var(--md-on-primary-container);border:1px solid var(--accent);box-shadow:var(--md-elev-2);font-size:12px;font-weight:700;cursor:pointer;transition:transform .14s var(--ease)}.fl-sub-float-btn:hover{transform:translateY(-2px);background:var(--md-primary);color:var(--md-on-primary)}
-.fl-sub-float-pop{position:absolute;right:12px;bottom:102px;z-index:26;width:min(340px,88vw);max-height:300px;overflow:auto;background:var(--md-surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--md-elev-3);padding:12px}
+.fl-sub-float-btn{position:absolute;right:12px;bottom:14px;z-index:25;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9999px;background:var(--md-primary-container);color:var(--md-on-primary-container);border:1px solid var(--accent);box-shadow:var(--md-elev-2);font-size:12px;font-weight:700;cursor:pointer;transition:transform .14s var(--ease)}.fl-sub-float-btn:hover{transform:translateY(-2px);background:var(--md-primary);color:var(--md-on-primary)}
+.fl-sub-float-pop{position:absolute;right:12px;bottom:58px;z-index:26;width:min(340px,88vw);max-height:300px;overflow:auto;background:var(--md-surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--md-elev-3);padding:12px}
 .fl-chrome-hidden .fl-tl,.fl-chrome-hidden .fl-tr,.fl-chrome-hidden .fl-dock,.fl-chrome-hidden .fl-zoom,.fl-chrome-hidden .fl-align,.fl-chrome-hidden .fl-minimap,.fl-chrome-hidden .fl-sub-float-btn,.fl-chrome-hidden .fl-sub-float-pop,.fl-chrome-hidden .fl-fab-menu{display:none!important}
 .fl-show-ui{position:absolute;top:12px;right:12px;z-index:28;box-shadow:var(--shadow2)}
 .side-sheet-bd{position:fixed;inset:56px 0 0 0;background:rgba(19,28,28,.22);z-index:68;backdrop-filter:blur(1px)}.side-sheet-bd[hidden]{display:none!important}
@@ -772,7 +772,7 @@ function projectLatestStage(p){
   return cur?cur.name:(p?.status||'active');
 }
 
-const APP_VER={significant:5,major:5,minor:4,build:'20261210.7'};
+const APP_VER={significant:5,major:5,minor:5,build:'20261210.8'};
 const APP_VERSION=`${APP_VER.significant}.${APP_VER.major}.${APP_VER.minor}`;
 const APP_BUILD=APP_VER.build;
 const appVersionLabel=()=>`v${APP_VERSION}`;
@@ -1853,7 +1853,7 @@ async function renderWorkspace(){
             <button type="button" data-ps="all" class="${S.wsProj==='all'&&ps==='all'?'on':''}" title="All Projects" aria-label="All Projects" style="padding:6px 10px">${ico('layers',14)}</button>
             <button type="button" data-ps="active" class="${S.wsProj==='all'&&ps==='active'?'on':''}" title="Active Projects" aria-label="Active Projects" style="padding:6px 10px">${ico('flag',14)}</button>
             <button type="button" data-ps="not-started" class="${S.wsProj==='all'&&ps==='not-started'?'on':''}" title="Not Started Projects" aria-label="Not Started Projects" style="padding:6px 10px">${ico('clock',14)}</button>
-            <button type="button" data-ps="closed" class="${S.wsProj==='all'&&ps==='closed'?'on':''}" title="Closed Projects" aria-label="Closed Projects" style="padding:6px 10px">${ico('checkSq',14)}</button>
+            <button type="button" data-ps="closed" class="${S.wsProj==='all'&&ps==='closed'?'on':''}" title="Completed Projects" aria-label="Completed Projects" style="padding:6px 10px">${ico('checkSq',14)}</button>
           </div>
         </div>
         <div class="sl-list-tools">
@@ -1894,28 +1894,17 @@ async function renderWorkspace(){
     <div class="side-sheet-bd" id="cc-bd" ${S.commentsOpen?'':'hidden'}></div>
     <aside class="comments-col" id="comments-col" ${S.commentsOpen?'':'hidden'}></aside>
 
-    <div class="hub-fab-wrap" id="hub-fab-wrap">
-      <div class="fab-stack" id="fab-stack" hidden>
-        <button type="button" class="fab-stack-item" id="fab-new-proj">${ico('folder',15)}<span>New Project</span></button>
-        <button type="button" class="fab-stack-item" id="fab-new-note">${ico('note',15)}<span>New Card Note</span></button>
-      </div>
-      <button type="button" class="hub-fab" id="hub-fab" title="Create Project or Card Note" aria-label="Create Project or Card Note">${ico('plus',22)}</button>
-    </div>
-  </div>`;
+    </div>`;
 
   const rowsHost=root.querySelector('#sl-rows-host');
   paintHubListRows(rowsHost);
 
-  const fabBtn=root.querySelector('#hub-fab'),fabStack=root.querySelector('#fab-stack');
-  fabBtn.onclick=e=>{e.stopPropagation();const open=fabStack.hidden;fabStack.hidden=!open;fabBtn.classList.toggle('open',open)};
-  root.querySelector('#fab-new-proj').onclick=()=>{fabStack.hidden=true;fabBtn.classList.remove('open');openNewProjectCenterModal()};
   const createNewNote=async()=>{
     const pid=(S.wsProj!=='all'?S.wsProj:S.project?.id)||S.projects[0]?.id;
     if(!pid){toast('Add a project first');openNewProjectCenterModal();return}
     const t={id:uid('task'),projectId:pid,title:'Untitled Card Note',author:S.settings.name||'User',isNote:true,richHtml:'',comments:[],fields:{status:'01. Todo',priority:'',dueDate:S.wsView==='today'?now().slice(0,10):'',owner:'',tags:'',category:'Note',modified:now().replace('T',' ').slice(0,16)}};
     await dbPut('tasks',t);await refreshWorkspaceData();S.activeId=t.id;renderWorkspace();
   };
-  root.querySelector('#fab-new-note').onclick=async()=>{fabStack.hidden=true;fabBtn.classList.remove('open');await createNewNote()};
   root.querySelector('#sl-all-add').onclick=e=>{
     e.stopPropagation();
     const pop=document.getElementById('inapp-pop');
@@ -2465,6 +2454,15 @@ async function renderDetailPane(host){
     </div>
     <div class="sl-det-foot"><span id="dt-wc">0 words</span><span>By ${esc(task.author||S.settings.name||'User')} · ${(task.updatedAt||now()).slice(0,16).replace('T',' ')}</span></div>`;
 
+  const isFs=host.id==='dt-popout-host';
+  const fsSlot=isFs?document.getElementById('dt-fs-title-slot'):null;
+  if(fsSlot){
+    fsSlot.innerHTML='';
+    const tr=host.querySelector('.sl-det-title-row');
+    if(tr){tr.style.marginBottom='0';tr.style.flex='1';tr.style.minWidth='0';fsSlot.appendChild(tr)}
+  }
+  const q=s=>host.querySelector(s)||(fsSlot?fsSlot.querySelector(s):null);
+
   const ed=host.querySelector('#dt-ed');ed.innerHTML=task.richHtml||(task.fields?.notes?`<p>${esc(task.fields.notes)}</p>`:'');
   const updWc=()=>{const txt=(ed.innerText||'').trim();host.querySelector('#dt-wc').textContent=(txt?txt.split(/\s+/).length:0)+' words'};updWc();
   S.noteHist=S.noteHist||{};
@@ -2472,11 +2470,11 @@ async function renderDetailPane(host){
   const nHist=S.noteHist[task.id];
   const pushNoteHist=()=>{const snap=serializeNoteEditor(ed);if(nHist.undo[nHist.undo.length-1]!==snap){nHist.undo.push(snap);if(nHist.undo.length>50)nHist.undo.shift();nHist.redo=[]}};
   const saveTask=async(rerender=false)=>{
-    task.title=host.querySelector('#dt-title').value.trim()||task.title;task.projectId=host.querySelector('#dt-proj').value;task.richHtml=serializeNoteEditor(ed);
+    task.title=q('#dt-title').value.trim()||task.title;task.projectId=host.querySelector('#dt-proj').value;task.richHtml=serializeNoteEditor(ed);
     const tmp=document.createElement('div');tmp.innerHTML=task.richHtml;
     task.fields={...task.fields,priority:task.fields?.priority||'',status:host.querySelector('#dt-status').value,recurrence:task.fields?.recurrence||'',notes:tmp.innerText.trim(),modified:now().replace('T',' ').slice(0,16)};
     await dbPut('tasks',task);await syncTaskToWalkTodos(task);await refreshWorkspaceData();
-    if(rerender)renderWorkspace();else paintHubListRows(document.querySelector('#sl-rows-host'));
+    if(rerender){renderWorkspace();if(isFs&&document.body.contains(host))renderDetailPane(host)}else paintHubListRows(document.querySelector('#sl-rows-host'));
   };
   let tm=null;const sched=()=>{pushNoteHist();updWc();clearTimeout(tm);tm=setTimeout(()=>saveTask(false),400)};
   const wireInline=()=>{
@@ -2657,19 +2655,21 @@ async function renderDetailPane(host){
     pop.querySelector('#dm-print').onclick=()=>{pop.hidden=true;window.print()};
   };
   host.querySelector('#dt-popout')?.addEventListener('click',()=>{
-    const{m,close}=openModal(task.title||'Note Editor',`<div id="dt-popout-host" style="height:calc(100vh - 108px);display:flex;flex-direction:column;overflow:hidden"></div>`,{hideSave:true,center:true});
+    const{m,close}=openModal(task.title||'Note Editor',`<div id="dt-popout-host" style="height:calc(100vh - 64px);display:flex;flex-direction:column;overflow:hidden"></div>`,{hideSave:true,center:true});
     m.style.padding='0';
     const sh=m.querySelector('.sheet');if(sh){sh.style.width='100vw';sh.style.maxWidth='100vw';sh.style.height='100vh';sh.style.maxHeight='100vh';sh.style.borderRadius='0'}
+    const shH=m.querySelector('.sheet-h h3');
+    if(shH){const slot=document.createElement('div');slot.id='dt-fs-title-slot';slot.style.cssText='flex:1;min-width:0;display:flex;align-items:center;gap:8px';shH.replaceWith(slot)}
+    const sf=m.querySelector('.sheet-f');if(sf)sf.style.display='none';
     const sb=m.querySelector('.sheet-b');if(sb){sb.style.padding='0';sb.style.overflow='hidden'}
     const popHost=m.querySelector('#dt-popout-host');
     renderDetailPane(popHost);
     m.querySelector('#mx').onclick=()=>{m.style.padding='';close();renderWorkspace()};
-    m.querySelector('#mc').onclick=()=>{m.style.padding='';close();renderWorkspace()};
   });
   host.querySelector('#dt-dup').onclick=async()=>{const copy={...JSON.parse(JSON.stringify(task)),id:uid('task'),title:task.title+' (Copy)',walkthroughNodeId:null,walkthroughTodoId:null,updatedAt:now(),createdAt:now()};await dbPut('tasks',copy);await refreshWorkspaceData();S.activeId=copy.id;renderWorkspace();toast('Duplicated')};
-  host.querySelector('#dt-del').onclick=()=>confirmAction('Move to Recycle Bin',`Move <b>${esc(task.title||'this item')}</b> to Recycle Bin?`,async()=>{await dbDel('tasks',task.id);S.activeId=null;await refreshWorkspaceData();renderWorkspace();toast('Moved to Recycle Bin')},'Move to Bin');
+  q('#dt-del').onclick=()=>confirmAction('Move to Recycle Bin',`Move <b>${esc(task.title||'this item')}</b> to Recycle Bin?`,async()=>{await dbDel('tasks',task.id);S.activeId=null;await refreshWorkspaceData();if(isFs)document.querySelector('#dt-fs-title-slot')?.closest('.modal')?.querySelector('#mx')?.click();else renderWorkspace();toast('Moved to Recycle Bin')},'Move to Bin');
 
-  host.querySelector('#dt-emoji-btn').onclick=e=>{
+  q('#dt-emoji-btn').onclick=e=>{
     e.stopPropagation();
     const pop=document.getElementById('inapp-pop');
     const noteEmojis=['📝','📌','💡','✅','⚠️','🔍','📊','📁','🚀','🔒','⭐','🗓️',...AVATAR_EMOJIS.filter(x=>!['📝','📌','💡','✅','⚠️','🔍','📊','📁','🚀','🔒','⭐','🗓️'].includes(x))];
@@ -2681,12 +2681,12 @@ async function renderDetailPane(host){
     pop.style.left=Math.min(window.innerWidth-260,Math.max(8,r.left))+'px';
     pop.style.top=Math.min(window.innerHeight-240,r.bottom+6)+'px';
     pop.hidden=false;
-    const applyEm=async em=>{pop.hidden=true;task.emoji=em||'';await dbPut('tasks',task);await refreshWorkspaceData();renderWorkspace()};
+    const applyEm=async em=>{pop.hidden=true;task.emoji=em||'';await dbPut('tasks',task);await refreshWorkspaceData();renderWorkspace();if(isFs&&document.body.contains(host))renderDetailPane(host)};
     pop.querySelectorAll('[data-nem]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();applyEm(b.dataset.nem)});
     pop.querySelector('#nem-set').onclick=ev=>{ev.stopPropagation();applyEm(pop.querySelector('#nem-in').value.trim())};
     pop.querySelector('#nem-clr')?.addEventListener('click',ev=>{ev.stopPropagation();applyEm('')});
   };
-  host.querySelector('#dt-title').onchange=()=>saveTask(true);host.querySelector('#dt-proj').onchange=()=>saveTask(true);
+  q('#dt-title').onchange=()=>saveTask(true);host.querySelector('#dt-proj').onchange=()=>saveTask(true);
   host.querySelector('#dt-status').onchange=()=>saveTask(true);
   host.querySelector('#dt-rec-btn').onclick=e=>{
     e.stopPropagation();
@@ -2704,7 +2704,7 @@ async function renderDetailPane(host){
       await saveTask(true);toast(b.dataset.recV?`Repeats ${b.dataset.recV}`:'Recurrence cleared');
     });
   };
-  host.querySelector('#dt-chk').onclick=async()=>{await toggleTaskComplete(task.id,!done);renderWorkspace()};
+  q('#dt-chk').onclick=async()=>{await toggleTaskComplete(task.id,!done);renderWorkspace();if(isFs&&document.body.contains(host))renderDetailPane(host)};
   const addSub=async v=>{if(!v)return;await dbPut('tasks',{id:uid('task'),projectId:task.projectId,title:v,parentTaskId:task.id,fields:{status:'01. Todo',dueDate:'',tags:'',modified:now().replace('T',' ').slice(0,16)}});await refreshWorkspaceData();renderWorkspace()};
   host.querySelector('#dt-sub-float-add')?.addEventListener('keydown',async e=>{if(e.key==='Enter')await addSub(e.target.value.trim())});
   const subFloatBtn=host.querySelector('#dt-sub-float-btn'),subFloatPop=host.querySelector('#dt-sub-float-pop');
