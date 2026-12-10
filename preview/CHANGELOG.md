@@ -1,13 +1,13 @@
 # Changelog
 
-All notable changes to **AuditHub — Hubs & Flows** are documented in this file.
+All notable changes to **PocketScope — Hubs & Flows** are documented in this file.
 
 ---
 
 ## [5.3.1] — 2026-12-09
 
 ### Added
-- **Version Control (`v[significant].[major].[minor]`)**: Standardized build versioning (`APP_VER` / `APP_VERSION` = `v5.3.1`) across Settings, About & Legal, Demo Data, and Service Worker cache (`audithub-pwa-v5.3.1`).
+- **Version Control (`v[significant].[major].[minor]`)**: Standardized build versioning (`APP_VER` / `APP_VERSION` = `v5.3.1`) across Settings, About & Legal, Demo Data, and Service Worker cache (`pocketscope-pwa-v5.3.1`).
 - **Flows Markdown Import & Export**: Added `Import MD` (`importMarkdownToFlow`) and `Export Markdown (.md)` (`exportFlowToMarkdown`), plus `flow-example.md` sample walkthrough.
 - **Flow Element Markdown Descriptions**: Added `Markdown Description` editor and live preview (`#dn-desc` / `#dn-desc-prev`) in the node inspector drawer, with `· MD` card indicator.
 - **Individual Flow Backup**: Added `Individual Project Flow Only` backup/restore scope (`scope: 'flow'`) with optional AES-256-GCM encryption.
@@ -34,7 +34,7 @@ All notable changes to **AuditHub — Hubs & Flows** are documented in this file
 - **Redesigned Hub Project Windows**: Upgraded `Manage Projects` (`#sl-proj-mgr`) to a Material 3 modal with status filters (`All`, `Active`, `Not Started`, `Closed`), inline editing, Stages, Backup, Open in Hub, and Delete; added `Not Started` to `New Project`.
 - **Hub Sidebar & Cards**: Made Shortcuts and Tags collapsible, replaced "Top N" wording with a **Tag Cloud**, and applied Material 3 card styling to action rows.
 - **Consistent Theme Red Delete/Remove Buttons**: Standardized `.btn-d`, `.fn-btn.danger`, and all inline remove/delete buttons to use `var(--red)`.
-- **Service Worker**: Bumped cache version to `audithub-pwa-v3`.
+- **Service Worker**: Bumped cache version to `pocketscope-pwa-v3`.
 
 ### Removed
 - Removed redundant inline checkbox button (`[data-act="task"]`) from the note toolbar (replaced by `/task` slash command and the Sub-tasks box).

@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'audithub-pwa-v5.5.1';
+const CACHE_NAME = 'pocketscope-pwa-v5.5.3';
 const APP_SHELL = [
   './',
   './index.html',

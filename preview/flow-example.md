@@ -2,7 +2,7 @@
 
 Project: 2026-AC-H2 — AC H2 Project
 
-> **How to use this sample:** In AuditHub **Flows**, click **Import MD** (top-right or inside **Export**) and select this `.md` file to generate the complete multi-layer walkthrough diagram with element descriptions, controls/risks, follow-up actions, and connections.
+> **How to use this sample:** In PocketScope **Flows**, click **Import MD** (top-right or inside **Export**) and select this `.md` file to generate the complete multi-layer walkthrough diagram with element descriptions, controls/risks, follow-up actions, and connections.
 
 ---
 

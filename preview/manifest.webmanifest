@@ -1,6 +1,6 @@
 {
-  "name": "AuditHub — Hubs & Flows",
-  "short_name": "AuditHub",
+  "name": "PocketScope — Hubs & Flows",
+  "short_name": "PocketScope",
   "description": "Offline-first local workspace for actions, rich notes, and process walkthrough flows.",
   "start_url": "./index.html",
   "scope": "./",

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
-  AuditHub — Hubs & Flows
-  Copyright (c) 2026 AuditHub Developer. All rights reserved.
+  PocketScope — Hubs & Flows
+  Copyright (c) 2026 PocketScope Developer. All rights reserved.
   Provided "AS IS" without warranty of any kind. The developer shall not be liable
   for any damages, data loss, or other liability arising from use of this application.
 -->
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#2E8B8B" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="AuditHub" />
+<meta name="apple-mobile-web-app-title" content="PocketScope" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" sizes="167x167" href="./icons/icon-167.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
-<title>AuditHub — Hubs &amp; Flows</title>
+<title>PocketScope — Hubs &amp; Flows</title>
 <style>
 /* Material 3 (Material You) Design System Tokens */
 :root{
@@ -255,8 +255,10 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .sl-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--subtle);border:1px solid var(--line);font-size:12px;font-weight:500;color:var(--text2);cursor:pointer}
 .sl-chip:hover{background:#E6E2D8}.sl-chip select,.sl-chip input{border:none;background:transparent;font-size:12px;font-weight:500;color:inherit;outline:none;padding:0;max-width:135px;cursor:pointer}
 .sl-chip.od{background:var(--orange-bg);color:#B8531E;border-color:rgba(238,130,73,.35)}
-.owner-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:var(--accent-s);color:var(--accent);font-size:12px;font-weight:600}
-.owner-chip button{font-size:11px;opacity:.7;margin-left:2px}
+.owner-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;min-height:22px;border-radius:9999px;background:var(--accent-s);color:var(--accent);font-size:11px;font-weight:600;white-space:nowrap}
+.owner-chip button{font-size:10px;opacity:.75;margin-left:2px;color:inherit}
+.sl-meta-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 10px;border-radius:14px;background:var(--md-surface);border:1px solid var(--line);margin-bottom:10px}
+.sl-meta-group .pill,.sl-meta-group .owner-chip{min-height:24px;padding:2px 9px;font-size:11px}
 .quick-dates{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}
 .quick-dates button{padding:3px 9px;border-radius:6px;background:var(--subtle);font-size:11px;font-weight:600;color:var(--text2)}.quick-dates button:hover{background:var(--accent-s);color:var(--accent)}
 
@@ -370,12 +372,12 @@ html[data-theme="dark"] .note-toolbar{background:rgba(25,30,30,.92)}
 .fl-align{position:absolute;top:56px;left:50%;transform:translateX(-50%);z-index:26;display:none;gap:4px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:999px;padding:4px 10px;box-shadow:var(--shadow2);align-items:center}.fl-align.show{display:flex}
 .fl-tr{position:absolute;top:12px;right:12px;z-index:25;display:flex;gap:4px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:999px;padding:4px 6px;box-shadow:var(--shadow)}.fl-tr .btn{min-height:28px;border-radius:999px}
 .fl-zoom{position:absolute;right:12px;bottom:14px;z-index:25;display:flex;gap:3px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}.fl-zoom .btn{min-width:30px;min-height:30px;padding:0 7px;border-radius:999px;font-weight:700;font-size:12px}
-.fl-minimap{position:absolute;right:12px;bottom:58px;width:156px;height:96px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);z-index:20;overflow:hidden;cursor:crosshair}
+.fl-minimap{position:absolute;left:14px;bottom:14px;width:156px;height:96px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);z-index:20;overflow:hidden;cursor:crosshair}
 .fl-minimap svg{width:100%;height:100%;display:block}.fl-minimap .mm-view{fill:rgba(46,139,139,.15);stroke:var(--accent);stroke-width:1}
 .fl-side{width:0;min-width:0;overflow:hidden;background:var(--md-surface);border-left:0 solid var(--line);display:flex;flex-direction:column;flex-shrink:0;transition:width .2s var(--ease)}.fl-side.open{width:min(360px,92vw);border-left-width:1px}
 .global-side-sheet{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);z-index:250;background:var(--md-surface);border-left:1px solid var(--line);border-radius:24px 0 0 24px;box-shadow:var(--md-elev-3);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .22s var(--ease)}.global-side-sheet.open{transform:translateX(0)}
-.fl-sub-float-btn{position:absolute;left:14px;bottom:14px;z-index:25;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9999px;background:var(--md-primary-container);color:var(--md-on-primary-container);border:1px solid var(--accent);box-shadow:var(--md-elev-2);font-size:12px;font-weight:700;cursor:pointer;transition:transform .14s var(--ease)}.fl-sub-float-btn:hover{transform:translateY(-2px);background:var(--md-primary);color:var(--md-on-primary)}
-.fl-sub-float-pop{position:absolute;left:14px;bottom:58px;z-index:26;width:min(340px,88vw);max-height:300px;overflow:auto;background:var(--md-surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--md-elev-3);padding:12px}
+.fl-sub-float-btn{position:absolute;right:12px;bottom:58px;z-index:25;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9999px;background:var(--md-primary-container);color:var(--md-on-primary-container);border:1px solid var(--accent);box-shadow:var(--md-elev-2);font-size:12px;font-weight:700;cursor:pointer;transition:transform .14s var(--ease)}.fl-sub-float-btn:hover{transform:translateY(-2px);background:var(--md-primary);color:var(--md-on-primary)}
+.fl-sub-float-pop{position:absolute;right:12px;bottom:102px;z-index:26;width:min(340px,88vw);max-height:300px;overflow:auto;background:var(--md-surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--md-elev-3);padding:12px}
 .fl-chrome-hidden .fl-tl,.fl-chrome-hidden .fl-tr,.fl-chrome-hidden .fl-dock,.fl-chrome-hidden .fl-zoom,.fl-chrome-hidden .fl-align,.fl-chrome-hidden .fl-minimap,.fl-chrome-hidden .fl-sub-float-btn,.fl-chrome-hidden .fl-sub-float-pop,.fl-chrome-hidden .fl-fab-menu{display:none!important}
 .fl-show-ui{position:absolute;top:12px;right:12px;z-index:28;box-shadow:var(--shadow2)}
 .side-sheet-bd{position:fixed;inset:56px 0 0 0;background:rgba(19,28,28,.22);z-index:68;backdrop-filter:blur(1px)}.side-sheet-bd[hidden]{display:none!important}
@@ -385,8 +387,8 @@ html[data-theme="dark"] .note-toolbar{background:rgba(25,30,30,.92)}
   .fl-tl select{max-width:125px}
   .fl-tr{top:88px;right:8px;left:auto}
   .fl-dock{bottom:58px;left:50%;transform:translateX(-50%);max-width:96vw;width:max-content;flex-wrap:wrap;justify-content:center;border-radius:16px;padding:6px 8px}
-  .fl-sub-float-btn{bottom:112px;left:8px}
-  .fl-sub-float-pop{bottom:156px;left:8px}
+  .fl-sub-float-btn{bottom:112px;right:8px}
+  .fl-sub-float-pop{bottom:156px;right:8px}
   .fl-minimap{display:none}
 }
 .drawer-h{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;font-weight:700}.drawer-b{flex:1;overflow:auto;padding:14px 16px}
@@ -575,7 +577,7 @@ html[data-theme="dark"] .note-toolbar{background:rgba(25,30,30,.92)}
 <div class="app" id="app">
 <header class="topbar">
   <button type="button" class="btn btn-g btn-ico mob-menu-btn" id="btn-mob-menu" title="Navigation Drawer" aria-label="Toggle navigation drawer"></button>
-  <div class="brand"><div class="brand-mark" id="brand-mark"></div><span>AuditHub</span></div>
+  <div class="brand"><div class="brand-mark" id="brand-mark"></div><span>PocketScope</span></div>
   <nav class="float-nav" id="float-nav" aria-label="Main navigation">
     <button type="button" data-mod="workspace" class="on"></button>
     <button type="button" data-mod="flows"></button>
@@ -585,7 +587,7 @@ html[data-theme="dark"] .note-toolbar{background:rgba(25,30,30,.92)}
     <button type="button" id="nav-reminders" class="ico-only" title="Reminders" aria-label="Reminders"></button>
   </nav>
   <div class="top-act">
-    <button type="button" class="btn btn-p btn-sm" id="btn-install" hidden title="Install AuditHub App">Install App</button>
+    <button type="button" class="btn btn-p btn-sm" id="btn-install" hidden title="Install PocketScope App">Install App</button>
     <input id="input-import" type="file" accept=".json,application/json" hidden />
     <button type="button" class="btn btn-s btn-ico hide-sm" id="btn-shortcuts" title="Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts" style="border-radius:9999px;background:var(--md-secondary-container);color:var(--md-on-secondary-container)"></button>
     <button type="button" class="btn btn-g btn-ico" id="btn-theme" title="Toggle Day / Night mode" aria-label="Toggle Day or Night mode"></button>
@@ -770,7 +772,7 @@ function projectLatestStage(p){
   return cur?cur.name:(p?.status||'active');
 }
 
-const APP_VER={significant:5,major:5,minor:1,build:'20261210.4'};
+const APP_VER={significant:5,major:5,minor:3,build:'20261210.6'};
 const APP_VERSION=`${APP_VER.significant}.${APP_VER.major}.${APP_VER.minor}`;
 const APP_BUILD=APP_VER.build;
 const appVersionLabel=()=>`v${APP_VERSION}`;
@@ -996,7 +998,7 @@ async function showReminderPanel(force){
   bar.querySelector('#rem-notify')?.addEventListener('click',async()=>{
     if(typeof Notification==='undefined')return;
     const perm=Notification.permission==='granted'?'granted':await Notification.requestPermission();
-    if(perm==='granted'){new Notification('AuditHub Reminders',{body:items.length?`${items.length} action(s) due or overdue`:'No upcoming due actions'});toast('Reminder alert sent')}
+    if(perm==='granted'){new Notification('PocketScope Reminders',{body:items.length?`${items.length} action(s) due or overdue`:'No upcoming due actions'});toast('Reminder alert sent')}
     else toast('Notification permission denied');
   });
   bar.querySelector('#rem-backup')?.addEventListener('click',()=>{bar.classList.remove('show');exportBackupNow()});
@@ -1094,7 +1096,7 @@ async function openBackupModal(defaultProjId='',defaultFlowId=''){
       const payload=await buildBackupPayload(scope,targetId);
       const out=enc?await encryptBackupPayload(payload,pin,{scope,projectCode:payload.projectCode||null,diagramTitle:payload.diagramTitle||null}):payload;
       const slug=scope==='flow'?(payload.diagramTitle||'flow').replace(/[^a-zA-Z0-9_-]/g,'_'):(scope==='project'&&payload.projectCode?payload.projectCode.replace(/[^a-zA-Z0-9_-]/g,'_'):'all');
-      const fname=`AuditHub-${slug}-${enc?'enc-':''}${now().slice(0,10)}.json`;
+      const fname=`PocketScope-${slug}-${enc?'enc-':''}${now().slice(0,10)}.json`;
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download=fname;a.click();
       S.settings.lastBackup=now();S.settings.backupDismissed=false;await saveSettings();
       cl();toast(enc?'Encrypted 256-bit backup downloaded':'Backup downloaded');
@@ -1268,7 +1270,7 @@ function showLock(mode='enter',onVerified=null){
   const canCancel=mode==='setup'||mode==='verify-change'||mode==='verify-remove';
   el.innerHTML=`<div class="lock-box">
     <div style="display:flex;justify-content:center;margin-bottom:10px">${appLogoSvg(40)}</div>
-    <h1>AuditHub</h1><p>${titles[mode]||titles.enter}</p>
+    <h1>PocketScope</h1><p>${titles[mode]||titles.enter}</p>
     <div class="pin-row">${[0,1,2,3,4,5].map(i=>`<input type="password" inputmode="numeric" maxlength="1" data-i="${i}" />`).join('')}</div>
     <div id="pin-err" style="color:var(--red);font-size:13px;min-height:20px;margin-bottom:6px"></div>
     <button type="button" class="btn btn-p" style="width:100%" id="pin-go">${btnLbl[mode]||'Unlock'}</button>
@@ -1281,13 +1283,13 @@ function showLock(mode='enter',onVerified=null){
   el.querySelector('#pin-cancel')?.addEventListener('click',()=>{el.hidden=true});
   el.querySelector('#pin-forgot')?.addEventListener('click',()=>{
     openModal('Forgot PIN — Reset Data',`
-      <p style="margin:0 0 12px;font-size:13px;color:var(--text2)">For your security, AuditHub cannot recover a forgotten PIN. You can <strong>erase all local data</strong> to start fresh or restore from a backup file.</p>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--text2)">For your security, PocketScope cannot recover a forgotten PIN. You can <strong>erase all local data</strong> to start fresh or restore from a backup file.</p>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
         <label class="btn btn-p" style="cursor:pointer">${ico('upload',14)} Reset Data &amp; Restore Backup<input type="file" id="fp-restore" accept=".json,application/json" hidden /></label>
         <button type="button" class="btn btn-d" id="fp-wipe">${ico('trash',14)} Erase All Local Data &amp; Start Fresh</button>
       </div>
     `,{hideSave:true});
-    document.getElementById('fp-wipe').onclick=()=>confirmAction('Erase All Local Data','Erase ALL local data and reset AuditHub? This cannot be undone.',async()=>{await dbClearAll();location.reload()},'Erase All');
+    document.getElementById('fp-wipe').onclick=()=>confirmAction('Erase All Local Data','Erase ALL local data and reset PocketScope? This cannot be undone.',async()=>{await dbClearAll();location.reload()},'Erase All');
     document.getElementById('fp-restore').onchange=e=>{
       const f=e.target.files?.[0];if(!f)return;
       confirmAction('Reset & Restore Backup','Erase locked local data and restore from this backup file?',async()=>{
@@ -1317,7 +1319,7 @@ function showOnboardingWizard(){
       ${step===1?`
         <div style="text-align:center;margin-bottom:20px">
           <div style="display:inline-flex;margin-bottom:12px">${appLogoSvg(52)}</div>
-          <h2 style="margin:0 0 6px;font-size:22px;font-weight:800">Welcome to AuditHub</h2>
+          <h2 style="margin:0 0 6px;font-size:22px;font-weight:800">Welcome to PocketScope</h2>
           <p style="margin:0;font-size:13.5px;color:var(--text2)">Your all-in-one local workspace for actions, notes, and walkthrough flows.</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px">
@@ -1352,7 +1354,7 @@ function showOnboardingWizard(){
         <div class="field"><label>6-Digit PIN (optional)</label><input type="password" inputmode="numeric" maxlength="6" class="inp" id="onb-pin" value="${esc(pin)}" placeholder="Leave blank to skip"/></div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px">
           <button type="button" class="btn btn-g" id="onb-back">Back</button>
-          <button type="button" class="btn btn-p" id="onb-finish">Launch AuditHub</button>
+          <button type="button" class="btn btn-p" id="onb-finish">Launch PocketScope</button>
         </div>
       `}
     </div>`;
@@ -1868,15 +1870,15 @@ async function renderWorkspace(){
       </div>
       <div class="sl-list-body">
         ${projSummaryHtml}
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
-          <div class="sl-add-bar" id="sl-add-bar" style="flex:1;min-width:120px;margin-bottom:0">
-            <span style="color:var(--accent)">${ico('plus',16)}</span>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:nowrap;width:100%">
+          <div class="sl-add-bar" id="sl-add-bar" style="flex:1 1 0%;min-width:0;overflow:hidden;margin-bottom:0">
+            <span style="color:var(--accent);flex-shrink:0">${ico('plus',16)}</span>
             <input id="sl-quick-add" placeholder="New action or note (N / Enter)…"/>
           </div>
           ${S.wsView!=='today'&&S.wsView!=='overdue'?`
-            <div class="seg-sw" id="sl-oc-sw" title="Switch between Open and Completed">
-              <button type="button" data-oc="open" class="${S.wsStatus==='open'?'on':''}" title="Open" aria-label="Open" style="padding:6px 10px">${ico('openCircle',14)}</button>
-              <button type="button" data-oc="done" class="${S.wsStatus==='done'?'on':''}" title="Completed" aria-label="Completed" style="padding:6px 10px">${ico('checkSq',14)}</button>
+            <div class="seg-sw" id="sl-oc-sw" style="display:flex;flex-shrink:0" title="Switch between Open and Completed">
+              <button type="button" data-oc="open" class="${S.wsStatus==='open'?'on':''}" title="Open" aria-label="Open" style="width:34px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center">${ico('openCircle',14)}</button>
+              <button type="button" data-oc="done" class="${S.wsStatus==='done'?'on':''}" title="Completed" aria-label="Completed" style="width:34px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center">${ico('checkSq',14)}</button>
             </div>`:''}
         </div>
         <div id="sl-rows-host"></div>
@@ -2414,15 +2416,20 @@ async function renderDetailPane(host){
         </div>
         <div class="sl-chips">
           <label class="sl-chip">${ico('folder',13)} <select id="dt-proj">${[['active','Active'],['not-started','Not Started'],['on-hold','On Hold'],['closed','Closed']].map(([st,lbl])=>{const grp=S.projects.filter(p=>(p.status||'active')===st||(st==='closed'&&p.status==='completed'));return grp.length?`<optgroup label="${lbl}">${grp.map(p=>`<option value="${p.id}" ${p.id===task.projectId?'selected':''}>${esc(p.code)}</option>`).join('')}</optgroup>`:''}).join('')}</select></label>
-          <button type="button" class="sl-chip ${od?'od':''}" id="dt-due-btn">${ico('cal',13)} <span>${esc(task.fields?.dueDate||'Due date')}</span></button>
-          <label class="sl-chip" title="Recurrence">↻ <select id="dt-rec">${[['','No repeat'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']].map(([v,l])=>`<option value="${v}" ${(task.fields?.recurrence||'')===v?'selected':''}>${l}</option>`).join('')}</select></label>
-          <label class="sl-chip">● <select id="dt-status">${getNoteStatuses().map(s=>`<option value="${esc(s.v)}" ${(task.fields?.status||'01. Todo')===s.v?'selected':''}>${esc(s.v)}</option>`).join('')}</select></label>
+          <span class="m3-split" id="dt-date-split" style="margin:0;min-height:28px;border-radius:9999px">
+            <button type="button" class="m3-split-main ${od?'on':''}" id="dt-due-btn" style="padding:3px 10px;font-size:12px" title="Set due date">${ico('cal',13)} <span>${esc(task.fields?.dueDate||'Due date')}</span></button>
+            <span class="m3-split-sep"></span>
+            <button type="button" class="m3-split-more" id="dt-rec-btn" style="padding:3px 9px;font-size:11.5px" title="Recurrence (${esc(task.fields?.recurrence||'None')})">↻${task.fields?.recurrence?' '+esc(task.fields.recurrence):''} ▾</button>
+          </span>
         </div>
-        <div class="sl-chips" id="dt-people-tags" style="margin-top:-4px">
-          ${owners.map((o,i)=>`<span class="owner-chip">${ico('user',11)} ${esc(o)}<button type="button" data-rm-own="${i}" title="Remove">✕</button></span>`).join('')}
-          <input class="sl-chip" id="dt-own-in" placeholder="+ owner (A; B)" style="width:112px;outline:none" title="Separate multiple owners with ;"/>
+        <div class="sl-meta-group" id="dt-people-tags">
+          <label class="sl-chip" style="padding:2px 8px;min-height:24px;font-size:11px">● <select id="dt-status" style="font-size:11px">${getNoteStatuses().map(s=>`<option value="${esc(s.v)}" ${(task.fields?.status||'01. Todo')===s.v?'selected':''}>${esc(s.v)}</option>`).join('')}</select></label>
+          <span style="width:1px;height:16px;background:var(--line)"></span>
+          ${owners.map((o,i)=>`<span class="owner-chip">${ico('user',10)} ${esc(o)}<button type="button" data-rm-own="${i}" title="Remove">✕</button></span>`).join('')}
+          <input class="sl-chip" id="dt-own-in" placeholder="+ owner (A; B)" style="width:106px;min-height:24px;padding:2px 8px;font-size:11px;outline:none" title="Separate multiple owners with ;"/>
+          <span style="width:1px;height:16px;background:var(--line)"></span>
           ${tags.map((tg,i)=>{const c=getTagColor(tg);return`<span class="pill" style="background:${c}22;color:${c}">#${esc(tg)} <button type="button" data-rm-tg="${i}" style="font-size:10px;opacity:.75;color:inherit">✕</button></span>`}).join('')}
-          <input class="sl-chip" id="dt-tag-in" placeholder="+ tag" style="width:74px;outline:none"/>
+          <input class="sl-chip" id="dt-tag-in" placeholder="+ tag" style="width:68px;min-height:24px;padding:2px 8px;font-size:11px;outline:none"/>
         </div>
         ${noteToolbarHtml()}
         ${atts.length?`<div class="att-bar">${atts.map(a=>`<div class="att-chip">${ico('clip',12)} <span>${esc(a.name)}</span><button type="button" data-att-open="${a.id}">↗</button><button type="button" data-att-rm="${a.id}">✕</button></div>`).join('')}</div>`:''}
@@ -2447,7 +2454,7 @@ async function renderDetailPane(host){
   const saveTask=async(rerender=false)=>{
     task.title=host.querySelector('#dt-title').value.trim()||task.title;task.projectId=host.querySelector('#dt-proj').value;task.richHtml=serializeNoteEditor(ed);
     const tmp=document.createElement('div');tmp.innerHTML=task.richHtml;
-    task.fields={...task.fields,priority:task.fields?.priority||'',status:host.querySelector('#dt-status').value,recurrence:host.querySelector('#dt-rec').value,notes:tmp.innerText.trim(),modified:now().replace('T',' ').slice(0,16)};
+    task.fields={...task.fields,priority:task.fields?.priority||'',status:host.querySelector('#dt-status').value,recurrence:task.fields?.recurrence||'',notes:tmp.innerText.trim(),modified:now().replace('T',' ').slice(0,16)};
     await dbPut('tasks',task);await syncTaskToWalkTodos(task);await refreshWorkspaceData();
     if(rerender)renderWorkspace();else paintHubListRows(document.querySelector('#sl-rows-host'));
   };
@@ -2660,7 +2667,22 @@ async function renderDetailPane(host){
   };
   host.querySelector('#dt-title').onchange=()=>saveTask(true);host.querySelector('#dt-proj').onchange=()=>saveTask(true);
   host.querySelector('#dt-status').onchange=()=>saveTask(true);
-  host.querySelector('#dt-rec').onchange=()=>saveTask(true);
+  host.querySelector('#dt-rec-btn').onclick=e=>{
+    e.stopPropagation();
+    const pop=document.getElementById('inapp-pop');
+    const cur=task.fields?.recurrence||'';
+    const opts=[['','No repeat'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']];
+    pop.innerHTML=`<div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:4px">Repeat</div><div style="display:grid;gap:3px;min-width:140px">${opts.map(([v,l])=>`<button type="button" class="user-menu-item ${v===cur?'on':''}" data-rec-v="${v}" style="${v===cur?'background:var(--md-secondary-container);color:var(--md-on-secondary-container)':''}">${v===cur?'✓ ':'  '}${l}</button>`).join('')}</div>`;
+    const r=e.currentTarget.getBoundingClientRect();
+    pop.hidden=false;
+    pop.style.left=Math.min(window.innerWidth-170,Math.max(8,r.left))+'px';
+    pop.style.top=Math.min(window.innerHeight-180,r.bottom+6)+'px';
+    pop.querySelectorAll('[data-rec-v]').forEach(b=>b.onclick=async ev=>{
+      ev.stopPropagation();pop.hidden=true;
+      task.fields={...task.fields,recurrence:b.dataset.recV};
+      await saveTask(true);toast(b.dataset.recV?`Repeats ${b.dataset.recV}`:'Recurrence cleared');
+    });
+  };
   host.querySelector('#dt-chk').onclick=async()=>{await toggleTaskComplete(task.id,!done);renderWorkspace()};
   const addSub=async v=>{if(!v)return;await dbPut('tasks',{id:uid('task'),projectId:task.projectId,title:v,parentTaskId:task.id,fields:{status:'01. Todo',dueDate:'',tags:'',modified:now().replace('T',' ').slice(0,16)}});await refreshWorkspaceData();renderWorkspace()};
   host.querySelector('#dt-sub-float-add')?.addEventListener('keydown',async e=>{if(e.key==='Enter')await addSub(e.target.value.trim())});
@@ -3859,7 +3881,7 @@ function exportFlowToDrawio(){
     const st=`edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;${ls==='dashed'?'dashed=1;':ls==='dotted'?'dashed=1;dashPattern=1 3;':''}${mode==='two'?'startArrow=classic;endArrow=classic;':mode==='none'?'endArrow=none;':'endArrow=classic;'}`;
     cells.push(`<mxCell id="${cid++}" value="${_xmlEsc(e.label||'')}" style="${st}" edge="1" parent="1" source="${s}" target="${t}"><mxGeometry relative="1" as="geometry"/></mxCell>`);
   }
-  const xml=`<?xml version="1.0" encoding="UTF-8"?><mxfile host="AuditHub"><diagram name="${_xmlEsc(S.diagram.title||'Flow')}"><mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827"><root><mxCell id="0"/><mxCell id="1" parent="0"/>${cells.join('')}</root></mxGraphModel></diagram></mxfile>`;
+  const xml=`<?xml version="1.0" encoding="UTF-8"?><mxfile host="PocketScope"><diagram name="${_xmlEsc(S.diagram.title||'Flow')}"><mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827"><root><mxCell id="0"/><mxCell id="1" parent="0"/>${cells.join('')}</root></mxGraphModel></diagram></mxfile>`;
   const u=URL.createObjectURL(new Blob([xml],{type:'application/xml'}));
   const a=document.createElement('a');a.href=u;a.download=(S.diagram.title||'flow').replace(/[^\w\-]+/g,'_')+'.drawio';a.click();
   setTimeout(()=>URL.revokeObjectURL(u),1000);toast('draw.io exported');
@@ -4010,7 +4032,7 @@ function renderSettings(){
         <div class="set-inset-row">
           <div style="flex:1">
             <div style="font-size:14px;font-weight:800">${esc(appVersionFull())}</div>
-            <div style="font-size:12px;color:var(--text2)">Format: v[Significant].[Major].[Minor] · Offline Cache: audithub-pwa-${esc(appVersionLabel())}</div>
+            <div style="font-size:12px;color:var(--text2)">Format: v[Significant].[Major].[Minor] · Offline Cache: pocketscope-pwa-${esc(appVersionLabel())}</div>
           </div>
           <button type="button" class="btn btn-p btn-sm" id="set-chk-upd">${ico('refresh',13)} Check for Updates</button>
         </div>
@@ -4032,8 +4054,8 @@ function renderSettings(){
     detailHtml=`
       <div class="set-inset-group">
         <div class="set-inset-row" style="flex-direction:column;align-items:flex-start;gap:8px">
-          <div style="font-size:14px;font-weight:800">AuditHub — Hubs &amp; Flows (${esc(appVersionLabel())})</div>
-          <div style="font-size:12.5px;color:var(--text2)">Copyright © 2026 AuditHub Developer. All rights reserved.</div>
+          <div style="font-size:14px;font-weight:800">PocketScope — Hubs &amp; Flows (${esc(appVersionLabel())})</div>
+          <div style="font-size:12.5px;color:var(--text2)">Copyright © 2026 PocketScope Developer. All rights reserved.</div>
           <div style="font-size:12px;color:var(--text2)">Permitted for personal and educational non-commercial use.</div>
         </div>
         <div class="set-inset-row" style="flex-direction:column;align-items:flex-start;gap:8px">
@@ -4044,6 +4066,18 @@ function renderSettings(){
       </div>`;
   }else{
     detailHtml=`
+      <div class="set-inset-group" id="set-storage-card">
+        <div class="set-inset-row" style="flex-direction:column;align-items:stretch;gap:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <div style="font-size:13.5px;font-weight:700">Device Storage</div>
+            <span class="pill pill-b" id="set-st-pct">Calculating…</span>
+          </div>
+          <div style="height:8px;border-radius:9999px;background:var(--subtle);overflow:hidden;border:1px solid var(--line)">
+            <div id="set-st-bar" style="height:100%;width:0%;background:var(--accent);transition:width .25s var(--ease)"></div>
+          </div>
+          <div id="set-st-meta" style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--text2)">Checking browser storage quota…</div>
+        </div>
+      </div>
       <div class="set-inset-group">
         <div class="set-inset-row">
           <div style="flex:1"><div style="font-size:13.5px;font-weight:600">Recycle Bin</div><div style="font-size:12px;color:var(--text2)">Restore deleted projects, actions, notes, and flow elements (${S.binCount} items)</div></div>
@@ -4167,6 +4201,19 @@ function renderSettings(){
     });
   }
   if(sec==='data'){
+    const fmtBytes=b=>{if(!b||b<=0)return'0 B';const u=['B','KB','MB','GB','TB'];const i=Math.min(u.length-1,Math.floor(Math.log(b)/Math.log(1024)));return(b/Math.pow(1024,i)).toFixed(i>1?2:1)+' '+u[i]};
+    if(navigator.storage?.estimate){
+      navigator.storage.estimate().then(est=>{
+        const usage=est.usage||0,quota=est.quota||0,rem=Math.max(0,quota-usage);
+        const pct=quota>0?Math.min(100,(usage/quota)*100):0;
+        const pctEl=root.querySelector('#set-st-pct'),barEl=root.querySelector('#set-st-bar'),metaEl=root.querySelector('#set-st-meta');
+        if(pctEl)pctEl.textContent=`${pct.toFixed(2)}% used`;
+        if(barEl)barEl.style.width=Math.max(pct>0?1:0,pct).toFixed(2)+'%';
+        if(metaEl)metaEl.innerHTML=`<span><strong>Data Used:</strong> ${esc(fmtBytes(usage))}</span><span><strong>Remaining:</strong> ${esc(fmtBytes(rem))}</span><span><strong>Total Quota:</strong> ${esc(fmtBytes(quota))}</span>`;
+      }).catch(()=>{const m=root.querySelector('#set-st-meta');if(m)m.textContent='Storage estimate unavailable in this browser.'});
+    }else{
+      const m=root.querySelector('#set-st-meta');if(m)m.textContent='StorageManager API not supported in this browser.';
+    }
     root.querySelector('#set-bin').onclick=openRecycleBinModal;
     root.querySelector('#set-empty-bin').onclick=()=>confirmAction('Empty Recycle Bin','Permanently delete everything in the Recycle Bin? This cannot be undone.',async()=>{await emptyBin();await refreshWorkspaceData();renderSettings();toast('Emptied')},'Empty Bin');
     root.querySelector('#set-reset').onclick=()=>confirmAction('Reset All Data','Erase ALL local data and restart Onboarding? This cannot be undone.',async()=>{await dbClearAll();location.reload()},'Reset Everything');
@@ -4246,7 +4293,7 @@ function syncChrome(){
   if(db)db.hidden=!S.settings.demoMode;
 }
 function openTutorialModal(){
-  openModal('AuditHub Tutorial',`
+  openModal('PocketScope Tutorial',`
     <div style="display:grid;gap:12px;font-size:13px;line-height:1.55;color:var(--text2)">
       <div class="set-card" style="padding:12px 14px">
         <div style="font-weight:800;color:var(--text);margin-bottom:4px">1. Hubs, Projects &amp; Action Cards</div>
@@ -4335,7 +4382,7 @@ const isStandalonePwa=()=>window.matchMedia?.('(display-mode: standalone)').matc
 let _deferredPrompt=null;
 if(isStandalonePwa()){const bi=document.getElementById('btn-install');if(bi)bi.hidden=true}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(isStandalonePwa())return;_deferredPrompt=e;const bi=document.getElementById('btn-install');if(bi)bi.hidden=false});
-window.addEventListener('appinstalled',()=>{_deferredPrompt=null;const bi=document.getElementById('btn-install');if(bi)bi.hidden=true;toast('AuditHub installed')});
+window.addEventListener('appinstalled',()=>{_deferredPrompt=null;const bi=document.getElementById('btn-install');if(bi)bi.hidden=true;toast('PocketScope installed')});
 document.getElementById('btn-install')?.addEventListener('click',async()=>{if(!_deferredPrompt)return;_deferredPrompt.prompt();const ch=await _deferredPrompt.userChoice;_deferredPrompt=null;if(ch?.outcome==='accepted'){const bi=document.getElementById('btn-install');if(bi)bi.hidden=true}});
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
   let _swReloading=false;

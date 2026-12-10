@@ -1,6 +1,6 @@
-# AuditHub — Hubs & Flows (v5.3.0)
+# PocketScope — Hubs & Flows (v5.3.0)
 
-**AuditHub** is a local-first, offline-ready **Progressive Web App (PWA)** built with zero external or commercial libraries. It unifies **Actions & Notes (Hubs)**, **Process Walkthrough Diagrams (Flows)**, **IndexedDB storage**, and **AES-256-GCM encrypted backups** into a single Material 3 workspace.
+**PocketScope** is a local-first, offline-ready **Progressive Web App (PWA)** built with zero external or commercial libraries. It unifies **Actions & Notes (Hubs)**, **Process Walkthrough Diagrams (Flows)**, **IndexedDB storage**, and **AES-256-GCM encrypted backups** into a single Material 3 workspace.
 
 ---
 
