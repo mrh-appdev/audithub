@@ -772,7 +772,7 @@ function projectLatestStage(p){
   return cur?cur.name:(p?.status||'active');
 }
 
-const APP_VER={significant:5,major:5,minor:5,build:'20261210.8'};
+const APP_VER={significant:5,major:5,minor:6,build:'20261210.9'};
 const APP_VERSION=`${APP_VER.significant}.${APP_VER.major}.${APP_VER.minor}`;
 const APP_BUILD=APP_VER.build;
 const appVersionLabel=()=>`v${APP_VERSION}`;
@@ -2298,9 +2298,10 @@ function wireInlineShortcuts(ed,onTagAdded,sched,onCheckbox,onSubTaskAdded){
     }
     if(mode==='task'){
       if(!it.title)return;
-      edInsertHtml(ed,`<div class="note-task" data-tid="${uid('nt')}" contenteditable="false"><input type="checkbox"/><span class="nt-text" contenteditable="true">${esc(it.title)}</span></div>&nbsp;`);
-      if(onCheckbox)onCheckbox();
+      range.deleteContents();
+      pop.hidden=true;activeMatch=null;
       if(onSubTaskAdded)await onSubTaskAdded(it.title);
+      return;
     }else if(mode==='timeline'){
       edInsertHtml(ed,buildNoteTimelineHtml(it.labels)+'<p></p>');wireNoteTimelines(ed,sched);
     }else if(mode==='tag'){
