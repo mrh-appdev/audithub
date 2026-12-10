@@ -12,19 +12,10 @@
 <meta name="theme-color" content="#2E8B8B" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="AuditHub" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
-<link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-<link rel="shortcut icon" href="./icons/icon-32.png" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-<link rel="apple-touch-icon" sizes="120x120" href="./icons/icon-120.png" />
-<link rel="apple-touch-icon" sizes="152x152" href="./icons/icon-152.png" />
-<link rel="apple-touch-icon" sizes="167x167" href="./icons/icon-167.png" />
-<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
-<link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
 <title>AuditHub — Hubs &amp; Flows</title>
 <style>
 /* Material 3 (Material You) Design System Tokens */
@@ -122,7 +113,6 @@ html[data-theme="dark"]{
   --shadow2:var(--md-elev-3);
 }
 *{box-sizing:border-box}
-[hidden]{display:none!important}
 html,body{margin:0;height:100%;font:14px/1.45 var(--font);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:none;background:none;padding:0}
@@ -233,9 +223,9 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .sl-resizer{width:5px;cursor:col-resize;background:transparent;flex-shrink:0;transition:background .15s}.sl-resizer:hover,.sl-resizer.drag{background:var(--accent)}
 .sl-detail{width:45vw;min-width:340px;max-width:52vw;display:flex;flex-direction:column;background:var(--card);flex-shrink:1;overflow:hidden}
 .sl-detail.empty{align-items:center;justify-content:center;color:var(--text3);font-size:13px;padding:24px;text-align:center}
-.sl-det-top{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;flex-shrink:0;background:var(--card2);flex-wrap:nowrap;overflow-x:auto}
-.fn-group{display:inline-flex;align-items:center;gap:1px;background:var(--subtle);padding:2px;border-radius:9px;border:1px solid var(--line);flex-wrap:nowrap;flex-shrink:0}
-.fn-btn{min-height:28px;padding:0 6px;border-radius:7px;font-size:11.5px;font-weight:600;color:var(--text2);display:inline-flex;align-items:center;gap:3px;white-space:nowrap;flex-shrink:0;transition:background .1s}.fn-btn:hover{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+.sl-det-top{padding:8px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;flex-shrink:0;background:var(--card2);flex-wrap:wrap}
+.fn-group{display:inline-flex;align-items:center;gap:2px;background:var(--subtle);padding:3px;border-radius:9px;border:1px solid var(--line);flex-wrap:wrap;max-width:100%}
+.fn-btn{min-height:28px;padding:0 8px;border-radius:7px;font-size:12px;font-weight:600;color:var(--text2);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transition:background .1s}.fn-btn:hover{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
 .fn-btn.danger{color:var(--red)}.fn-btn.danger:hover{background:var(--red-bg);color:var(--red)}
 .sl-det-back{display:none}
 .sl-det-body{flex:1;overflow:auto;padding:0;position:relative}
@@ -253,28 +243,8 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .quick-dates button{padding:3px 9px;border-radius:6px;background:var(--subtle);font-size:11px;font-weight:600;color:var(--text2)}.quick-dates button:hover{background:var(--accent-s);color:var(--accent)}
 
 .note-cover-wrap{position:relative;width:100%;height:150px;overflow:hidden;border-bottom:1px solid var(--line);background:var(--subtle)}
-.note-cover-wrap img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
-.note-cover-wrap.repositioning{cursor:ns-resize;outline:2px solid var(--accent);outline-offset:-2px}
-.note-cover-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(19,60,66,.82);color:#fff;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;pointer-events:none;box-shadow:var(--shadow)}
+.note-cover-wrap img{width:100%;height:100%;object-fit:cover;display:block}
 .note-cover-actions{position:absolute;right:12px;bottom:10px;display:flex;gap:6px;opacity:.92}
-.fn-sep{width:1px;height:18px;background:var(--border);margin:0 3px;align-self:center;display:inline-block}
-.fl-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;pointer-events:auto;z-index:2}
-
-.note-editor hr.note-hr{border:none;border-top:2px solid var(--border);margin:14px 0}
-.note-editor hr.note-hr.dashed{border-top-style:dashed}
-.note-timeline{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--md-surface);user-select:none}
-.note-tl-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;font-size:11px;font-weight:700;color:var(--text3)}
-.note-tl-steps{display:flex;align-items:flex-start;gap:4px;overflow-x:auto;padding:4px 0}
-.note-tl-step{flex:1;min-width:72px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;cursor:pointer}
-.note-tl-step::before{content:'';position:absolute;top:10px;left:-50%;right:50%;height:2px;background:var(--border);z-index:0}
-.note-tl-step:first-child::before{display:none}
-.note-tl-step.done::before{background:var(--accent)}
-.note-tl-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;z-index:1;color:var(--text3)}
-.note-tl-step.done .note-tl-dot{background:var(--accent);border-color:var(--accent);color:#fff}
-.note-tl-lbl{font-size:11px;font-weight:600;margin-top:4px;color:var(--text2);word-break:break-word}
-.mini-tl{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:9999px;background:var(--md-surface-med);border:1px solid var(--line);font-size:10px;font-weight:600;color:var(--text2);max-width:160px;overflow:hidden;white-space:nowrap}
-.mini-tl-dot{width:7px;height:7px;border-radius:50%;background:var(--border);flex-shrink:0}
-.mini-tl-dot.done{background:var(--accent)}
 
 /* 1.25x Bigger Note Toolbar */
 .note-toolbar{display:flex;gap:5px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;flex-wrap:wrap;align-items:center;background:var(--card2);margin-bottom:12px}
@@ -610,7 +580,6 @@ const ICONS={
   search:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
   undo:'<polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>',
   redo:'<polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/>',
-  refresh:'<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
   hand:'<path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M6 14v-1a2 2 0 0 0-4 0v4a7 7 0 0 0 7 7h3a7 7 0 0 0 7-7v-5a2 2 0 0 0-4 0"/>',
   boxSel:'<path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M14 3h1"/><path d="M9 21h1"/><path d="M14 21h1"/><path d="M3 9v1"/><path d="M3 14v1"/><path d="M21 9v1"/><path d="M21 14v1"/>',
   fit:'<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>',
@@ -638,11 +607,7 @@ const initials=n=>{const p=String(n||'').trim().split(/\s+/);if(!p[0])return'?';
 const isMobile=()=>window.innerWidth<=760;
 const parseOwners=s=>String(s||'').split(/[;,]+/).map(x=>x.trim()).filter(Boolean);
 
-const DEFAULT_NOTE_STATUSES=['01. Todo','02. In progress','03. Review','04. Blocked','05. Done'];
-function getNoteStatuses(){
-  const list=S?.settings?.noteStatuses?.length?S.settings.noteStatuses:DEFAULT_NOTE_STATUSES;
-  return list.map((v,i)=>({v,c:(i===list.length-1||/\b(done|complete|completed|closed)\b/i.test(v))?'pill-g':(/\b(block|hold|fail)\b/i.test(v)?'pill-r':(/\b(progress|doing|active)\b/i.test(v)?'pill-o':(/\b(review|check)\b/i.test(v)?'pill-b':'pill-n')))}));
-}
+const STATUS=[{v:'01. Todo',c:'pill-n'},{v:'02. In progress',c:'pill-o'},{v:'03. Review',c:'pill-b'},{v:'04. Blocked',c:'pill-r'},{v:'05. Done',c:'pill-g'}];
 const PRIO=[{v:'',l:'No priority',cls:''},{v:'high',l:'High',cls:'prio-high'},{v:'med',l:'Medium',cls:'prio-med'},{v:'low',l:'Low',cls:'prio-low'}];
 const AVATARS=[{id:'a1',bg:'#2E8B8B'},{id:'a2',bg:'#7CC4A4'},{id:'a3',bg:'#EE8249'},{id:'a4',bg:'#7C6AA6'},{id:'a5',bg:'#D94F45'},{id:'a6',bg:'#4A7C9B'}];
 const AVATAR_EMOJIS=['🧭','🦊','🦉','🍵','🎋','📌','⚡','🛡️','📝','🌿','🔍','🚀'];
@@ -714,11 +679,9 @@ function projectLatestStage(p){
   return cur?cur.name:(p?.status||'active');
 }
 
-const APP_VER={significant:5,major:3,minor:1,build:'20261209.1'};
+const APP_VER={significant:5,major:3,minor:1};
 const APP_VERSION=`${APP_VER.significant}.${APP_VER.major}.${APP_VER.minor}`;
-const APP_BUILD=APP_VER.build;
 const appVersionLabel=()=>`v${APP_VERSION}`;
-const appVersionFull=()=>`v${APP_VERSION} (Build ${APP_BUILD})`;
 
 const S={
   project:null,projects:[],allTasks:[],tasks:[],allNodes:[],attCounts:{},binCount:0,
@@ -802,15 +765,13 @@ function openTagPickerPopover(anchorEl,currentTags,onPick){
 async function loadTags(){const rec=await dbGet('kv','tags');S.tags=rec?.list||[{id:'t1',name:'audit',color:'#2E8B8B'},{id:'t2',name:'risk',color:'#D94F45'},{id:'t3',name:'follow-up',color:'#EE8249'},{id:'t4',name:'evidence',color:'#7CC4A4'}];return S.tags}
 async function saveTags(){await dbPut('kv',{id:'tags',list:S.tags||[]})}
 function tagChip(name,color,onX){const c=color||'#2E8B8B';return`<span class="tag-chip" style="background:${c}22;color:${c}">#${esc(name)}${onX?`<button type="button" data-rmtag="${esc(name)}">✕</button>`:''}</span>`}
-const TAG_PALETTE=['#2E8B8B','#7CC4A4','#EE8249','#D94F45','#7C6AA6','#4A7C9B','#B8531E'];
-function getTagColor(name){const n=String(name||'').replace(/^#/,'').trim().toLowerCase();const f=(S.tags||[]).find(t=>t.name.toLowerCase()===n);if(f?.color)return f.color;let h=0;for(let i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return TAG_PALETTE[h%TAG_PALETTE.length]}
 async function ensureTag(name){await loadTags();const n=name.replace(/^#/,'').trim().toLowerCase().replace(/\s+/g,'_');if(!n)return null;if(!(S.tags||[]).some(t=>t.name===n)){const colors=['#2E8B8B','#7CC4A4','#EE8249','#D94F45','#7C6AA6'];S.tags.push({id:uid('tag'),name:n,color:colors[S.tags.length%colors.length]});await saveTags()}return S.tags.find(t=>t.name===n)}
 
 function taskSource(t){if(t.walkthroughNodeId||t.walkthroughTodoId)return'flows';if(t.isNote||t.fields?.category==='Note')return'notes';return'manual'}
-function isTaskDone(t){const st=t.fields?.status||'';const list=getNoteStatuses();const last=list[list.length-1]?.v;return st==='05. Done'||st===last||/\b(done|completed|closed)\b/i.test(st)}
+function isTaskDone(t){return(t.fields?.status||'')==='05. Done'}
 function isTaskOverdue(t){if(isTaskDone(t))return false;const d=(t.fields?.dueDate||'').slice(0,10);return d&&d<now().slice(0,10)}
 function isTaskTodayOrOver(t){if(isTaskDone(t))return false;const d=(t.fields?.dueDate||'').slice(0,10);return d&&d<=now().slice(0,10)}
-function statusPill(v){const list=getNoteStatuses();const p=list.find(s=>s.v===v);return`<span class="pill ${p?p.c:'pill-n'}">${esc(v||list[0]?.v||'01. Todo')}</span>`}
+function statusPill(v){const p=STATUS.find(s=>s.v===v);return`<span class="pill ${p?p.c:'pill-n'}">${esc(v||'01. Todo')}</span>`}
 
 /* One-time migration: merge legacy 'notes' store into unified 'tasks' store */
 async function migrateNotesToUnifiedTasks(){
@@ -1110,30 +1071,13 @@ async function ensureSeed(){
 }
 async function loadSettings(){
   const s=await dbGet('kv','settings');
-  if(s)S.settings={name:s.name||'User',avatar:s.avatar||'a1',avatarEmoji:s.avatarEmoji||'🧭',avatarBg:s.avatarBg||'#006A6A',theme:s.theme||'light',version:APP_VERSION,pinHash:s.pinHash||'',pinSalt:s.pinSalt||'',backupEveryDays:s.backupEveryDays??7,lastBackup:s.lastBackup||null,backupDismissed:!!s.backupDismissed,onboarded:!!s.onboarded,demoMode:!!s.demoMode,shortcuts:Array.isArray(s.shortcuts)?s.shortcuts:[],defaultMilestoneStages:Array.isArray(s.defaultMilestoneStages)&&s.defaultMilestoneStages.length?s.defaultMilestoneStages:['Engagement','Planning','Fieldwork','Reporting'],noteStatuses:Array.isArray(s.noteStatuses)&&s.noteStatuses.length?s.noteStatuses:[...DEFAULT_NOTE_STATUSES]};
+  if(s)S.settings={name:s.name||'User',avatar:s.avatar||'a1',avatarEmoji:s.avatarEmoji||'🧭',avatarBg:s.avatarBg||'#006A6A',theme:s.theme||'light',version:APP_VERSION,pinHash:s.pinHash||'',pinSalt:s.pinSalt||'',backupEveryDays:s.backupEveryDays??7,lastBackup:s.lastBackup||null,backupDismissed:!!s.backupDismissed,onboarded:!!s.onboarded,demoMode:!!s.demoMode,shortcuts:Array.isArray(s.shortcuts)?s.shortcuts:[],defaultMilestoneStages:Array.isArray(s.defaultMilestoneStages)&&s.defaultMilestoneStages.length?s.defaultMilestoneStages:['Engagement','Planning','Fieldwork','Reporting']};
   applyTheme(S.settings.theme);
 }
 async function saveSettings(extra={}){const cur=await dbGet('kv','settings')||{id:'settings'};Object.assign(cur,S.settings,extra,{id:'settings'});await dbPut('kv',cur)}
 async function loadUI(){const ui=await dbGet('kv','ui');if(ui){S.module=ui.module==='tasks'||ui.module==='notes'||ui.module==='dashboard'?'workspace':(ui.module||'workspace');S.wsView=ui.wsView==='notes'?'all':(ui.wsView||'all');S.activeDiagramId=ui.activeDiagramId||null;S.detailWidth=ui.detailWidth||null;S.itemSort=ui.itemSort||'dueDate';S.itemGroup=ui.itemGroup||'due';S.sideCollapsed=!!ui.sideCollapsed;S.scCollapsed=!!ui.scCollapsed;S.tagsCollapsed=!!ui.tagsCollapsed}}
 async function saveUI(){await dbPut('kv',{id:'ui',activeProjectId:S.project?.id||null,module:S.module,wsView:S.wsView,activeDiagramId:S.diagram?.id||null,detailWidth:S.detailWidth,itemSort:S.itemSort,itemGroup:S.itemGroup,sideCollapsed:!!S.sideCollapsed,scCollapsed:!!S.scCollapsed,tagsCollapsed:!!S.tagsCollapsed})}
-function projectModTs(p){
-  let max=String(p?.updatedAt||p?.createdAt||'');
-  for(const t of (S.allTasks||[])){
-    if(t.projectId===p.id){
-      const ts=String(t.updatedAt||t.createdAt||t.fields?.modified||'');
-      if(ts>max)max=ts;
-    }
-  }
-  return max;
-}
-async function refreshProjects(){
-  const projs=await dbAll('projects');
-  projs.sort((a,b)=>projectModTs(b).localeCompare(projectModTs(a)));
-  S.projects=projs;
-  const ui=await dbGet('kv','ui');
-  S.project=S.projects.find(p=>p.id===ui?.activeProjectId)||S.projects[0]||null;
-  if(S.wsProj!=='all'&&!S.projects.some(p=>p.id===S.wsProj))S.wsProj='all';
-}
+async function refreshProjects(){S.projects=await dbAll('projects');const ui=await dbGet('kv','ui');S.project=S.projects.find(p=>p.id===ui?.activeProjectId)||S.projects[0]||null;if(S.wsProj!=='all'&&!S.projects.some(p=>p.id===S.wsProj))S.wsProj='all'}
 async function refreshWorkspaceData(){
   S.allTasks=await dbAll('tasks');S.allNodes=await dbAll('nodes');
   const atts=await dbAll('attachments');const cnts={};for(const a of atts){cnts[a.noteId]=(cnts[a.noteId]||0)+1}S.attCounts=cnts;
@@ -1143,10 +1087,9 @@ async function refreshWorkspaceData(){
 async function refreshSnapshots(){if(!S.diagram){S.snapshots=[];return}S.snapshots=(await dbBy('snapshots','diagramId',S.diagram.id)).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)))}
 async function refreshFlow(targetDiagId){
   if(!S.project){S.diagrams=[];S.diagram=null;S.nodes=[];S.edges=[];S.layers=[];return}
-  const diags=await dbBy('diagrams','projectId',S.project.id);
-  S.diagrams=diags;
-  if(!diags.length){S.diagram=null;S.activeDiagramId=null;S.nodes=[];S.edges=[];S.layers=[];return}
-  const wantId=targetDiagId||S.diagram?.id||S.activeDiagramId;
+  let diags=await dbBy('diagrams','projectId',S.project.id);
+  if(!diags.length){const d={id:uid('flow'),projectId:S.project.id,title:S.project.title+' Walkthrough',viewport:{panX:40,panY:40,zoom:1}};await dbPut('diagrams',d);await dbPut('layers',{id:uid('layer'),diagramId:d.id,projectId:S.project.id,name:'Main process',visible:true,order:0});diags=[d]}
+  S.diagrams=diags;const wantId=targetDiagId||S.diagram?.id||S.activeDiagramId;
   S.diagram=diags.find(d=>d.id===wantId&&d.projectId===S.project.id)||diags[0];S.activeDiagramId=S.diagram.id;
   S.nodes=await dbBy('nodes','diagramId',S.diagram.id);S.edges=await dbBy('edges','diagramId',S.diagram.id);
   S.layers=(await dbBy('layers','diagramId',S.diagram.id)).sort((a,b)=>(a.order||0)-(b.order||0));
@@ -1159,15 +1102,6 @@ function openModal(title,body,{onSave,saveLabel='Save',hideSave=false,center=fal
   m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-h"><h3>${esc(title)}</h3><button type="button" class="btn btn-g btn-ico" id="mx" aria-label="Close">✕</button></div><div class="sheet-b">${body}</div><div class="sheet-f"><button type="button" class="btn btn-s" id="mc">Cancel</button>${hideSave?'':`<button type="button" class="btn btn-p" id="ms">${esc(saveLabel)}</button>`}</div></div>`;
   m.hidden=false;const close=()=>{m.hidden=true;m.classList.remove('center');m.innerHTML=''};m.querySelector('#mx').onclick=close;m.querySelector('#mc').onclick=close;m.onclick=e=>{if(e.target===m)close()};
   if(!hideSave)m.querySelector('#ms').onclick=async()=>{if(onSave)await onSave(m,close);else close()};return{m,close};
-}
-function confirmAction(title,message,onConfirm,saveLabel='Delete'){
-  const{m}=openModal(title,`<p style="font-size:13px;color:var(--text2);line-height:1.5">${message}</p>`,{
-    saveLabel,
-    center:true,
-    onSave:async(_,close)=>{close();await onConfirm()}
-  });
-  const btn=m.querySelector('#ms');
-  if(btn){btn.classList.remove('btn-p');btn.classList.add('btn-d')}
 }
 function openNewProjectCenterModal(){
   const stages=S.settings.defaultMilestoneStages?.length?S.settings.defaultMilestoneStages:['Engagement','Planning','Fieldwork','Reporting'];
@@ -1186,7 +1120,9 @@ function openNewProjectCenterModal(){
     const status=modal.querySelector('#cp-status').value;
     const p={id:uid('proj'),code,title,status,targetDate,milestones:defaultMilestones()};
     await dbPut('projects',p);
-    await refreshProjects();S.project=p;S.wsProj=p.id;await saveUI();await refreshWorkspaceData();await refreshFlow();cl();render();toast('Project created');
+    const d={id:uid('flow'),projectId:p.id,title:title+' Walkthrough',viewport:{panX:40,panY:40,zoom:1}};await dbPut('diagrams',d);
+    await dbPut('layers',{id:uid('layer'),diagramId:d.id,projectId:p.id,name:'Main process',visible:true,order:0});
+    await refreshProjects();S.project=p;S.wsProj=p.id;await saveUI();await refreshWorkspaceData();await refreshFlow(d.id);cl();render();toast('Project created');
   }});
 }
 function showLock(mode='enter',onVerified=null){
@@ -1215,12 +1151,11 @@ function showLock(mode='enter',onVerified=null){
         <button type="button" class="btn btn-d" id="fp-wipe">${ico('trash',14)} Erase All Local Data &amp; Start Fresh</button>
       </div>
     `,{hideSave:true});
-    document.getElementById('fp-wipe').onclick=()=>confirmAction('Erase All Local Data','Erase ALL local data and reset AuditHub? This cannot be undone.',async()=>{await dbClearAll();location.reload()},'Erase All');
-    document.getElementById('fp-restore').onchange=e=>{
+    document.getElementById('fp-wipe').onclick=async()=>{if(confirm('Erase ALL local data and reset AuditHub?')){await dbClearAll();location.reload()}};
+    document.getElementById('fp-restore').onchange=async e=>{
       const f=e.target.files?.[0];if(!f)return;
-      confirmAction('Reset & Restore Backup','Erase locked local data and restore from this backup file?',async()=>{
-        await handleImportFile(f,{wipeBeforeImport:true,onDone:()=>{el.hidden=true;S.unlocked=true;bootApp()}});
-      },'Restore');
+      if(!confirm('Erase locked local data and restore from this backup file?'))return;
+      await handleImportFile(f,{wipeBeforeImport:true,onDone:()=>{el.hidden=true;S.unlocked=true;bootApp()}});
     };
   });
   el.querySelector('#pin-go').onclick=async()=>{
@@ -1331,9 +1266,9 @@ function showShortcutsModal(){
 async function openRecycleBinModal(){
   const items=(await dbAll('bin')).sort((a,b)=>(b.deletedAt||'').localeCompare(a.deletedAt||''));
   const{m}=openModal(`Recycle Bin (${items.length})`,items.length?`<div style="margin-bottom:10px"><button type="button" class="btn btn-d btn-sm" id="rb-empty">Empty Bin</button></div>`+items.map(b=>`<div class="bin-row"><div class="meta"><strong>${esc(b.label||b.kind)}</strong><span>${esc(b.kind)} · ${esc((b.deletedAt||'').slice(0,16))}</span></div><button type="button" class="btn btn-s btn-sm" data-restore="${b.id}">Restore</button><button type="button" class="btn btn-d btn-sm" data-purge="${b.id}">Delete</button></div>`).join(''):'<p style="color:var(--text3);text-align:center;padding:24px">Recycle Bin is empty</p>',{hideSave:true});
-  m.querySelector('#rb-empty')?.addEventListener('click',()=>confirmAction('Empty Recycle Bin','Permanently delete everything in the Recycle Bin? This cannot be undone.',async()=>{await emptyBin();await refreshWorkspaceData();render();toast('Recycle Bin emptied')},'Empty Bin'));
+  m.querySelector('#rb-empty')?.addEventListener('click',async()=>{if(!confirm('Permanently delete everything in Recycle Bin?'))return;await emptyBin();document.getElementById('modal').hidden=true;await refreshWorkspaceData();render();toast('Recycle Bin emptied')});
   m.querySelectorAll('[data-restore]').forEach(b=>b.onclick=async()=>{await restoreBin(b.dataset.restore);document.getElementById('modal').hidden=true;await refreshProjects();await refreshWorkspaceData();await refreshFlow();render();toast('Restored')});
-  m.querySelectorAll('[data-purge]').forEach(b=>b.onclick=()=>{const id=b.dataset.purge;const item=items.find(x=>x.id===id);confirmAction('Delete Permanently',`Permanently delete <b>${esc(item?.label||item?.kind||'item')}</b>? This cannot be undone.`,async()=>{await hardDel('bin',id);await refreshWorkspaceData();if(S.module==='workspace')renderWorkspace();openRecycleBinModal();toast('Permanently deleted')})});
+  m.querySelectorAll('[data-purge]').forEach(b=>b.onclick=async()=>{await hardDel('bin',b.dataset.purge);b.closest('.bin-row').remove();await refreshWorkspaceData();if(S.module==='workspace')renderWorkspace();toast('Permanently deleted')});
 }
 
 async function openQuickJump(){
@@ -1378,20 +1313,7 @@ function openProjectManager(){
       </div>
       <button type="button" class="btn btn-p btn-sm" id="pm-new">${ico('plus',13)} New Project</button>
     </div>
-    <div id="pm-add-box" class="set-inset-group" hidden style="padding:12px;margin-bottom:12px;background:var(--md-surface)">
-      <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px">Add New Project</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-        <input class="inp" id="pm-add-code" placeholder="Code (e.g. 2026-FIN-01)" style="width:140px;min-height:34px"/>
-        <input class="inp" id="pm-add-title" placeholder="Project Title" style="flex:1;min-width:160px;min-height:34px"/>
-        <input type="date" class="inp" id="pm-add-target" value="${dayOff(30)}" style="width:136px;min-height:34px"/>
-        <select class="sel" id="pm-add-st" style="width:120px;min-height:34px"><option value="active">Active</option><option value="not-started">Not Started</option><option value="on-hold">On hold</option><option value="closed">Closed</option></select>
-      </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button type="button" class="btn btn-g btn-sm" id="pm-add-cancel">Cancel</button>
-        <button type="button" class="btn btn-p btn-sm" id="pm-add-save">Create Project</button>
-      </div>
-    </div>
-    <div id="pm-list" style="display:flex;flex-direction:column;gap:8px;max-height:54vh;overflow:auto"></div>
+    <div id="pm-list" style="display:flex;flex-direction:column;gap:8px;max-height:58vh;overflow:auto"></div>
   `,{center:true,hideSave:true});
 
   const paint=()=>{
@@ -1441,22 +1363,10 @@ function openProjectManager(){
     m.querySelectorAll('[data-pm-open]').forEach(b=>b.onclick=()=>{S.wsProj=b.dataset.pmOpen;S.project=S.projects.find(p=>p.id===S.wsProj)||S.project;S.activeId=null;close();refreshFlow();renderWorkspace()});
     m.querySelectorAll('[data-pm-ms]').forEach(b=>b.onclick=()=>{const p=S.projects.find(x=>x.id===b.dataset.pmMs);if(p){close();openMilestonesModal(p)}});
     m.querySelectorAll('[data-pm-bk]').forEach(b=>b.onclick=()=>{close();openBackupModal(b.dataset.pmBk)});
-    m.querySelectorAll('[data-pm-del]').forEach(b=>b.onclick=()=>{const p=S.projects.find(x=>x.id===b.dataset.pmDel);confirmAction('Delete Project',`Move project <b>${esc(p?.code||'')} ${esc(p?.title||'')}</b> and all its items and flows to Recycle Bin?`,async()=>{await deleteProjectCascade(b.dataset.pmDel);openProjectManager();render();toast('Project moved to Recycle Bin')})});
+    m.querySelectorAll('[data-pm-del]').forEach(b=>b.onclick=async()=>{const p=S.projects.find(x=>x.id===b.dataset.pmDel);if(!confirm(`Delete project "${p?.code||''} ${p?.title||''}" and all its items and flows?`))return;await deleteProjectCascade(b.dataset.pmDel);paint();render();toast('Project moved to Recycle Bin')});
   };
   m.querySelectorAll('[data-pmf]').forEach(b=>b.onclick=()=>{filter=b.dataset.pmf;m.querySelectorAll('[data-pmf]').forEach(x=>x.classList.toggle('on',x===b));paint()});
-  const addBox=m.querySelector('#pm-add-box');
-  m.querySelector('#pm-new').onclick=()=>{addBox.hidden=!addBox.hidden;if(!addBox.hidden)m.querySelector('#pm-add-code').focus()};
-  m.querySelector('#pm-add-cancel').onclick=()=>{addBox.hidden=true};
-  m.querySelector('#pm-add-save').onclick=async()=>{
-    const code=m.querySelector('#pm-add-code').value.trim(),title=m.querySelector('#pm-add-title').value.trim();
-    if(!code||!title){toast('Project code and title required');return}
-    const targetDate=m.querySelector('#pm-add-target').value,status=m.querySelector('#pm-add-st').value;
-    const p={id:uid('proj'),code,title,status,targetDate,milestones:defaultMilestones()};
-    await dbPut('projects',p);
-    await refreshProjects();await refreshWorkspaceData();
-    m.querySelector('#pm-add-code').value='';m.querySelector('#pm-add-title').value='';
-    addBox.hidden=true;paint();if(S.module==='workspace')renderWorkspace();toast('Project added');
-  };
+  m.querySelector('#pm-new').onclick=()=>{close();openNewProjectCenterModal()};
   paint();
 }
 
@@ -1480,7 +1390,7 @@ function openAllProjectsModal(){
     <div id="ap-list"></div>
   `,{center:true,hideSave:true});
   const paint=()=>{
-    const list=S.projects.filter(matchFilter).sort((a,b)=>projectModTs(b).localeCompare(projectModTs(a)));
+    const list=S.projects.filter(matchFilter);
     m.querySelector('#ap-list').innerHTML=list.length?list.map(p=>`
       <div class="proj-card" data-ap-pick="${p.id}" style="display:flex;align-items:center;gap:10px">
         <div style="flex:1;min-width:0">
@@ -1561,9 +1471,8 @@ function getGroupInfo(t,mode){
     return{key:'later',label:'Future — Next Year+',order:7,cls:''};
   }
   if(mode==='status'){
-    const list=getNoteStatuses();
-    const st=t.fields?.status||list[0]?.v||'01. Todo';
-    const idx=list.findIndex(x=>x.v===st);
+    const st=t.fields?.status||'01. Todo';
+    const idx=STATUS.findIndex(x=>x.v===st);
     return{key:st,label:st,order:idx<0?99:idx,cls:''};
   }
   if(mode==='priority'){
@@ -1578,25 +1487,13 @@ function getGroupInfo(t,mode){
   return{key:'all',label:'',order:0,cls:''};
 }
 
-function extractNoteTimelineSteps(richHtml){
-  if(!richHtml||!richHtml.includes('note-timeline'))return[];
-  const tmp=document.createElement('div');tmp.innerHTML=richHtml;
-  const steps=[];
-  tmp.querySelectorAll('.note-timeline .note-tl-step').forEach(el=>{
-    steps.push({label:el.querySelector('.note-tl-lbl')?.textContent?.trim()||'',done:el.classList.contains('done')});
-  });
-  return steps;
-}
 function renderHubRowHtml(t,depth){
   const on=S.activeId===t.id;const done=isTaskDone(t);const od=isTaskOverdue(t);const src=taskSource(t);
   const p=S.projects.find(x=>x.id===t.projectId);const subs=S.allTasks.filter(s=>s.parentTaskId===t.id);
   const hasRich=!!(t.richHtml||t.fields?.notes||t.coverImage);const pr=PRIO.find(x=>x.v===(t.fields?.priority||''));
   const attN=S.attCounts[t.id]||0;
   const tags=(t.fields?.tags||'').split(',').map(s=>s.trim()).filter(Boolean);
-  const shownTags=tags.slice(0,2);
   const owners=parseOwners(t.fields?.owner);
-  const tlSteps=extractNoteTimelineSteps(t.richHtml);
-  const miniTlHtml=tlSteps.length?`<div class="mini-tl" title="${esc(tlSteps.map(s=>(s.done?'✓ ':'○ ')+s.label).join(' → '))}">${tlSteps.map(s=>`<span class="mini-tl-dot ${s.done?'done':''}"></span>`).join('')}<span>${tlSteps.filter(s=>s.done).length}/${tlSteps.length}</span></div>`:'';
   return`<div class="sl-row ${on?'on':''} ${done?'done':''} ${depth?'is-sub':''}" data-open-task="${t.id}">
     <div class="sl-chk ${done?'done':''}" data-chk-task="${t.id}">${done?ico('check',12):''}</div>
     <div class="sl-row-main">
@@ -1610,11 +1507,10 @@ function renderHubRowHtml(t,depth){
         ${owners.map(o=>`<span class="pill pill-b">${ico('user',10)} ${esc(o)}</span>`).join('')}
         ${src!=='manual'?`<span class="pill ${src==='flows'?'pill-p':'pill-g'}">${src==='flows'?ico('flow',11)+' Flow':ico('note',11)+' Note'}</span>`:''}
         ${attN?`<span title="${attN} attachment(s)">${ico('clip',11)} ${attN}</span>`:''}
-        ${shownTags.map(tg=>{const c=getTagColor(tg);return`<span class="pill" style="background:${c}22;color:${c}">#${esc(tg)}</span>`}).join('')}
-        ${tags.length>2?`<span class="pill pill-n" title="${esc(tags.slice(2).join(', '))}">...</span>`:''}
+        ${tags.map(tg=>`<span class="pill pill-n">#${esc(tg)}</span>`).join('')}
       </div>
     </div>
-    <div class="sl-row-right">${miniTlHtml}${t.coverImage?ico('image',13):''}${hasRich?ico('note',13):''}</div>
+    <div class="sl-row-right">${t.coverImage?ico('image',13):''}${hasRich?ico('note',13):''}</div>
   </div>`;
 }
 
@@ -1666,12 +1562,12 @@ async function renderWorkspace(){
   const activeProj=S.wsProj!=='all'?S.projects.find(p=>p.id===S.wsProj):null;
   const scIds=(S.settings.shortcuts||[]).filter(id=>S.allTasks.some(t=>t.id===id)).slice(0,10);
   const scTasks=scIds.map(id=>S.allTasks.find(t=>t.id===id)).filter(Boolean);
-  let projSummaryHtml='',pDiags=[];
+  let projSummaryHtml='';
   if(activeProj){
     const ms=activeProj.milestones?.length?activeProj.milestones:defaultMilestones();
     const curIdx=ms.findIndex(m=>!m.done);
     const pTasks=S.allTasks.filter(t=>t.projectId===activeProj.id);
-    pDiags=await dbBy('diagrams','projectId',activeProj.id);
+    const pDiags=await dbBy('diagrams','projectId',activeProj.id);
     projSummaryHtml=`<div class="proj-summary" id="proj-summary-card">
       <div class="proj-sum-hd">
         <div style="flex:1;min-width:160px">
@@ -1691,16 +1587,19 @@ async function renderWorkspace(){
       </div>
       <div class="proj-sum-links">
         <span style="font-size:11px;font-weight:700;color:var(--text3)">FLOWS (${pDiags.length}):</span>
-        ${pDiags.map(d=>`<span style="display:inline-flex;align-items:center;gap:2px;background:var(--md-secondary-container);border-radius:9999px;padding-right:4px"><button type="button" class="btn btn-s btn-sm" data-ps-flow="${d.id}" style="min-height:24px;font-size:11px;border:none;background:transparent">${ico('flow',11)} ${esc(d.title)}</button><button type="button" data-ps-flow-del="${d.id}" title="Remove flow" style="color:var(--red);font-size:11px;padding:0 5px;line-height:20px;border-radius:9999px">✕</button></span>`).join('')||'<span style="font-size:11px;color:var(--text3)">None</span>'}
+        ${pDiags.map(d=>`<button type="button" class="btn btn-s btn-sm" data-ps-flow="${d.id}" style="min-height:24px;font-size:11px">${ico('flow',11)} ${esc(d.title)}</button>`).join('')||'<span style="font-size:11px;color:var(--text3)">None</span>'}
         <span style="margin-left:auto;font-size:11px;color:var(--text2)"><b>${pTasks.filter(t=>!isTaskDone(t)).length}</b> open · <b>${pTasks.filter(isTaskDone).length}</b> done</span>
       </div>
     </div>`;
   }
 
-  const recentActiveProjs=[...S.projects].filter(p=>(p.status||'active')==='active').sort((a,b)=>projectModTs(b).localeCompare(projectModTs(a))).slice(0,5);
+  const recentActiveProjs=[...S.projects].filter(p=>(p.status||'active')==='active').sort((a,b)=>String(b.updatedAt||b.createdAt||'').localeCompare(String(a.updatedAt||a.createdAt||''))).slice(0,5);
   const tagCounts=new Map();
   for(const t of S.allTasks){for(const tg of (t.fields?.tags||'').split(',').map(x=>x.trim()).filter(Boolean)){tagCounts.set(tg,(tagCounts.get(tg)||0)+1)}}
   const topTags=[...tagCounts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,10);
+
+  const lastEditTs=[...S.allTasks,...S.projects].map(x=>x.updatedAt||x.createdAt||x.fields?.modified||'').filter(Boolean).sort().pop()||'';
+  const lastEditLabel=lastEditTs?lastEditTs.slice(0,16).replace('T',' '):'—';
 
   root.innerHTML=`<div class="sl-shell">
     <div class="sl-side-backdrop ${S.mobSideOpen?'show':''}" id="sl-side-bd"></div>
@@ -1726,6 +1625,10 @@ async function renderWorkspace(){
       ${S.tagsCollapsed?'':(topTags.length?`<div class="tag-cloud">${topTags.map(([tg,cnt])=>{const sz=Math.min(14,11+Math.floor(cnt/2));return`<button type="button" class="tag-cloud-item ${S.wsTag===tg?'on':''}" data-ws-tag="${esc(tg)}" style="font-size:${sz}px" title="#${esc(tg)} (${cnt})">#${esc(tg)}</button>`}).join('')}</div>`:'<div class="sc-empty" style="padding:4px 10px;font-size:11px;color:var(--text3)">No tags yet</div>')}
       <div class="sl-sec"><span>System</span></div>
       <div class="sl-nav-item" id="sl-bin-btn" title="Recycle Bin">${ico('trash',15)}<span>Recycle Bin</span><span class="cnt">${S.binCount}</span></div>
+      <div class="sl-side-meta" id="sl-last-edit" style="margin-top:auto;padding:10px 10px 12px;font-size:11px;color:var(--text3);border-top:1px solid var(--line)">
+        <div>Last data edit</div>
+        <div style="font-weight:600;color:var(--text2);margin-top:2px">${esc(lastEditLabel)}</div>
+      </div>
     </aside>
 
     <section class="sl-list-pane">
@@ -1808,7 +1711,7 @@ async function renderWorkspace(){
   root.querySelectorAll('[data-wsv]').forEach(el=>el.onclick=async()=>{S.wsView=el.dataset.wsv;S.activeId=null;S.mobSideOpen=false;await saveUI();renderWorkspace()});
   root.querySelectorAll('[data-wsp]').forEach(el=>el.onclick=()=>{S.wsProj=el.dataset.wsp;S.mobSideOpen=false;if(S.wsProj!=='all'){S.project=S.projects.find(p=>p.id===S.wsProj)||S.project;refreshFlow()}S.activeId=null;renderWorkspace()});
   root.querySelectorAll('[data-sc-open]').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-sc-rm]'))return;S.activeId=el.dataset.scOpen;S.mobSideOpen=false;renderWorkspace()});
-  root.querySelectorAll('[data-sc-rm]').forEach(b=>b.onclick=e=>{e.stopPropagation();confirmAction('Remove Shortcut','Remove this card note from Shortcuts?',async()=>{S.settings.shortcuts=(S.settings.shortcuts||[]).filter(id=>id!==b.dataset.scRm);await saveSettings();renderWorkspace();toast('Shortcut removed')},'Remove')});
+  root.querySelectorAll('[data-sc-rm]').forEach(b=>b.onclick=async e=>{e.stopPropagation();S.settings.shortcuts=(S.settings.shortcuts||[]).filter(id=>id!==b.dataset.scRm);await saveSettings();renderWorkspace();toast('Shortcut removed')});
   if(activeProj){
     root.querySelectorAll('[data-tl-ms]').forEach(el=>el.onclick=async()=>{
       const ms=activeProj.milestones?.length?[...activeProj.milestones]:defaultMilestones();
@@ -1817,25 +1720,6 @@ async function renderWorkspace(){
     });
     root.querySelector('#ps-edit-ms')?.addEventListener('click',()=>openMilestonesModal(activeProj));
     root.querySelectorAll('[data-ps-flow]').forEach(b=>b.onclick=async()=>{S.project=activeProj;S.module='flows';await saveUI();await refreshFlow(b.dataset.psFlow);render()});
-    root.querySelectorAll('[data-ps-flow-del]').forEach(b=>b.onclick=e=>{
-      e.stopPropagation();
-      const diag=pDiags.find(d=>d.id===b.dataset.psFlowDel);
-      if(!diag)return;
-      openModal('Remove Flow',`<p style="font-size:13px;color:var(--text2);line-height:1.5">Remove flow <b>${esc(diag.title||'Walkthrough')}</b> and move it to the Recycle Bin?</p>`,{
-        saveLabel:'Remove',
-        center:true,
-        onSave:async()=>{
-          document.getElementById('modal').hidden=true;
-          for(const n of await dbBy('nodes','diagramId',diag.id))await dbDel('nodes',n.id);
-          for(const ed of await dbBy('edges','diagramId',diag.id))await dbDel('edges',ed.id);
-          for(const l of await dbBy('layers','diagramId',diag.id))await dbDel('layers',l.id);
-          for(const s of await dbBy('snapshots','diagramId',diag.id))await hardDel('snapshots',s.id);
-          await dbDel('diagrams',diag.id);
-          if(S.diagram?.id===diag.id)S.diagram=null;
-          await refreshFlow();await refreshWorkspaceData();renderWorkspace();toast('Flow moved to Recycle Bin');
-        }
-      });
-    });
   }
   root.querySelector('#sl-oc-sw')?.addEventListener('change',e=>{S.wsStatus=e.target.checked?'done':'open';renderWorkspace()});
   root.querySelector('#sl-proj-mgr').onclick=()=>{S.mobSideOpen=false;openProjectManager()};
@@ -1889,7 +1773,6 @@ function noteToolbarHtml(){
     <button type="button" class="tb-btn" data-cmd="bold" title="Bold"><b>B</b></button>
     <button type="button" class="tb-btn" data-cmd="italic" title="Italic"><i>I</i></button>
     <button type="button" class="tb-btn" data-cmd="underline" title="Underline"><u>U</u></button>
-    <button type="button" class="tb-btn" data-act="copyfmt" title="Copy Format (Format Painter)">🖌️</button>
     <button type="button" class="tb-btn" data-act="clear" title="Clear formatting">${ico('clearFmt',16)}</button>
     <span class="sep"></span>
     <span style="display:inline-flex;align-items:center;gap:4px" title="Font Color">
@@ -2010,35 +1893,6 @@ function wireNoteToolbar(host,ed,sched,{onFlow,onAtt,onTask,onUndo,onRedo}){
   });
   host.querySelectorAll('[data-fmt]').forEach(b=>b.onclick=()=>{edFormatBlock(ed,b.dataset.fmt);ed.focus();sched()});
   host.querySelector('[data-act="clear"]')?.addEventListener('click',()=>{edClearFormat(ed);ed.focus();sched()});
-  const copyFmtBtn=host.querySelector('[data-act="copyfmt"]');
-  let copiedFmt=null;
-  copyFmtBtn?.addEventListener('click',()=>{
-    if(copiedFmt){copiedFmt=null;copyFmtBtn.classList.remove('on');toast('Format painter off');return}
-    const sel=window.getSelection();
-    if(!sel||!sel.rangeCount||!ed.contains(sel.anchorNode)){toast('Place cursor in formatted text first');return}
-    const el=sel.anchorNode.nodeType===3?sel.anchorNode.parentElement:sel.anchorNode;
-    const cs=getComputedStyle(el);
-    copiedFmt={
-      fontWeight:cs.fontWeight,
-      fontStyle:cs.fontStyle,
-      textDecoration:cs.textDecorationLine&&cs.textDecorationLine!=='none'?cs.textDecorationLine:'',
-      color:cs.color,
-      backgroundColor:(cs.backgroundColor&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&cs.backgroundColor!=='transparent')?cs.backgroundColor:'',
-      fontSize:cs.fontSize
-    };
-    copyFmtBtn.classList.add('on');
-    toast('Format copied — select text to apply');
-  });
-  ed.addEventListener('mouseup',()=>{
-    if(!copiedFmt)return;
-    const sel=window.getSelection();
-    if(!sel||!sel.rangeCount||sel.isCollapsed||!ed.contains(sel.anchorNode))return;
-    const st={};
-    for(const[k,v]of Object.entries(copiedFmt)){if(v)st[k]=v}
-    edWrapInline(ed,'span',st);
-    copiedFmt=null;copyFmtBtn?.classList.remove('on');
-    sched();toast('Format applied');
-  });
   host.querySelector('[data-act="tbl"]')?.addEventListener('click',()=>{ed.focus();edInsertHtml(ed,'<table data-sticky-hd="1"><thead><tr><th>Item</th><th>Owner</th><th>Status</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table><p></p>');enhanceNoteTables(ed,sched);sched()});
   host.querySelector('[data-act="callout"]')?.addEventListener('click',()=>{ed.focus();edInsertHtml(ed,'<div class="note-callout">Key observation…</div><p></p>');sched()});
   host.querySelector('[data-act="flow"]')?.addEventListener('click',()=>onFlow&&onFlow());
@@ -2052,77 +1906,28 @@ function wireNoteToolbar(host,ed,sched,{onFlow,onAtt,onTask,onUndo,onRedo}){
   host.querySelector('[data-hl-pop]')?.addEventListener('click',e=>{e.stopPropagation();openColorPopover(e.currentTarget,'#FDF6D8',setHl)});
 }
 
-/* Unified Slash Command Droplist */
-function buildNoteTimelineHtml(labels=['Start','In Progress','Done']){
-  const clean=labels.map(x=>x.trim()).filter(Boolean);
-  const steps=(clean.length?clean:['Start','In Progress','Done']).map((lbl,i)=>`<div class="note-tl-step" data-ntl-step="${i}"><div class="note-tl-dot">${i+1}</div><div class="note-tl-lbl">${esc(lbl)}</div></div>`).join('');
-  return`<div class="note-timeline" contenteditable="false"><div class="note-tl-hd"><span>Timeline</span><button type="button" class="btn btn-g btn-xs" data-ntl-edit style="min-height:20px;font-size:10.5px;padding:0 6px">Edit</button></div><div class="note-tl-steps">${steps}</div></div>`;
-}
-function wireNoteTimelines(ed,sched){
-  ed.querySelectorAll('.note-timeline').forEach(tl=>{
-    tl.querySelectorAll('.note-tl-step').forEach((st,idx)=>{
-      if(st._w)return;st._w=true;
-      st.onclick=e=>{
-        e.stopPropagation();
-        st.classList.toggle('done');
-        const dot=st.querySelector('.note-tl-dot');
-        if(dot)dot.textContent=st.classList.contains('done')?'✓':String(idx+1);
-        sched();
-      };
-    });
-    const edBtn=tl.querySelector('[data-ntl-edit]');
-    if(edBtn&&!edBtn._w){
-      edBtn._w=true;
-      edBtn.onclick=e=>{
-        e.stopPropagation();
-        const cur=[...tl.querySelectorAll('.note-tl-step')].map(x=>x.querySelector('.note-tl-lbl')?.textContent?.trim()||'').filter(Boolean);
-        openModal('Edit Note Timeline',`<div class="field"><label>Timeline Labels (comma or | separated)</label><input class="inp" id="ntl-in" value="${esc(cur.join(' | '))}" placeholder="e.g. Planning | Fieldwork | Review | Done"/></div>`,{center:true,onSave:(modal,cl)=>{
-          const raw=modal.querySelector('#ntl-in').value;
-          const labels=raw.split(/[|,]+/).map(x=>x.trim()).filter(Boolean);
-          if(!labels.length){toast('Enter at least 1 label');return}
-          const doneSet=new Set([...tl.querySelectorAll('.note-tl-step.done')].map(x=>x.querySelector('.note-tl-lbl')?.textContent?.trim()));
-          const stepsHtml=labels.map((lbl,i)=>{const d=doneSet.has(lbl);return`<div class="note-tl-step ${d?'done':''}" data-ntl-step="${i}"><div class="note-tl-dot">${d?'✓':(i+1)}</div><div class="note-tl-lbl">${esc(lbl)}</div></div>`}).join('');
-          tl.querySelector('.note-tl-steps').innerHTML=stepsHtml;
-          wireNoteTimelines(ed,sched);sched();cl();
-        }});
-      };
-    }
-  });
-}
+/* Unified Slash Command Droplist (/task, /tag, /step, /note, /table, /callout) */
 function hideInlinePop(){const p=document.getElementById('inline-pop');if(p)p.hidden=true}
 function wireInlineShortcuts(ed,onTagAdded,sched,onCheckbox,onSubTaskAdded){
   const pop=document.getElementById('inline-pop');let activeMatch=null,selIdx=0,popItems=[];
   const SLASH_CMDS=[
     {cmd:'task',label:'/task',desc:'Add sub-task'},
-    {cmd:'checkbox',label:'/checkbox',desc:'Insert checkbox'},
     {cmd:'tag',label:'/tag',desc:'Add tag'},
     {cmd:'step',label:'/step',desc:'Link flow step'},
     {cmd:'note',label:'/note',desc:'Link note'},
-    {cmd:'timeline',label:'/timeline',desc:'Insert timeline'},
-    {cmd:'h1',label:'/H1',desc:'Heading 1'},
-    {cmd:'h2',label:'/H2',desc:'Heading 2'},
-    {cmd:'h3',label:'/H3',desc:'Heading 3'},
-    {cmd:'t',label:'/T',desc:'Normal text'},
-    {cmd:'list',label:'/list',desc:'Bulleted list'},
-    {cmd:'list-number',label:'/list-number',desc:'Numbered list'},
-    {cmd:'line',label:'/line',desc:'Horizontal line'},
-    {cmd:'line-dashed',label:'/line-dashed',desc:'Dashed line'},
     {cmd:'table',label:'/table',desc:'Insert table'},
     {cmd:'callout',label:'/callout',desc:'Insert callout'}
   ];
-  const paintPop=rect=>{if(!popItems.length){pop.hidden=true;return}pop.innerHTML=popItems.map((it,i)=>`<div class="inline-pop-item ${i===selIdx?'on':''}" data-ipi="${i}">${it.html}</div>`).join('');pop.style.left=Math.min(window.innerWidth-260,Math.max(8,rect.left))+'px';pop.style.top=Math.min(window.innerHeight-220,rect.bottom+6)+'px';pop.hidden=false;pop.querySelectorAll('.inline-pop-item').forEach(el=>el.onmousedown=e=>{e.preventDefault();applyItem(+el.dataset.ipi)})};
+  const paintPop=rect=>{if(!popItems.length){pop.hidden=true;return}pop.innerHTML=popItems.map((it,i)=>`<div class="inline-pop-item ${i===selIdx?'on':''}" data-ipi="${i}">${it.html}</div>`).join('');pop.style.left=Math.min(window.innerWidth-260,Math.max(8,rect.left))+'px';pop.style.top=Math.min(window.innerHeight-200,rect.bottom+6)+'px';pop.hidden=false;pop.querySelectorAll('.inline-pop-item').forEach(el=>el.onmousedown=e=>{e.preventDefault();applyItem(+el.dataset.ipi)})};
   const evalInput=()=>{
     const sel=window.getSelection();if(!sel?.rangeCount){pop.hidden=true;return}const nd=sel.anchorNode,off=sel.anchorOffset;if(!nd||nd.nodeType!==3){pop.hidden=true;return}const txt=nd.textContent.slice(0,off);
     if(/^\[\]\s$/.test(txt)){nd.textContent=nd.textContent.slice(3);edInsertHtml(ed,`<div class="note-task" data-tid="${uid('nt')}" contenteditable="false"><input type="checkbox"/><span class="nt-text" contenteditable="true">New item</span></div>`);if(onCheckbox)onCheckbox();pop.hidden=true;sched();return}
-    const mArg=txt.match(/(?:^|\s)(\/(task|tag|step|note|timeline)\s+([^\n]{0,60}))$/i);
+    const mArg=txt.match(/(?:^|\s)(\/(task|tag|step|note)\s+([^\n]{0,50}))$/i);
     if(mArg){
       const cmd=mArg[2].toLowerCase(),q=mArg[3].trim(),ql=q.toLowerCase();
       activeMatch={node:nd,start:off-mArg[1].length,end:off,mode:cmd,query:q};selIdx=0;
       if(cmd==='task'){
         popItems=[q?{title:q,html:`<span>☑ Add sub-task <b>"${esc(q)}"</b></span>`}:{title:'',html:`<span style="color:var(--text3)">Type sub-task name and press Enter…</span>`}];
-      }else if(cmd==='timeline'){
-        const labels=q?q.split(/[|,]+/).map(x=>x.trim()).filter(Boolean):['Start','In Progress','Done'];
-        popItems=[{labels,html:`<span>⏱ Insert timeline: <b>${esc(labels.join(' → '))}</b></span>`}];
       }else if(cmd==='tag'){
         const matches=(S.tags||[]).filter(t=>!ql||t.name.includes(ql));
         popItems=matches.map(t=>({name:t.name,html:`<span class="pill" style="background:${t.color}22;color:${t.color}">#${esc(t.name)}</span>`}));
@@ -2136,7 +1941,7 @@ function wireInlineShortcuts(ed,onTagAdded,sched,onCheckbox,onSubTaskAdded){
       }
       paintPop(sel.getRangeAt(0).getBoundingClientRect());return;
     }
-    const mCmd=txt.match(/(?:^|\s)(\/([a-zA-Z0-9-]*))$/);
+    const mCmd=txt.match(/(?:^|\s)(\/([a-zA-Z]*))$/);
     if(mCmd){
       const q=mCmd[2].toLowerCase();
       activeMatch={node:nd,start:off-mCmd[1].length,end:off,mode:'cmd',query:q};selIdx=0;
@@ -2152,13 +1957,6 @@ function wireInlineShortcuts(ed,onTagAdded,sched,onCheckbox,onSubTaskAdded){
     if(mode==='cmd'){
       if(it.cmd==='table'){edInsertHtml(ed,'<table data-sticky-hd="1"><thead><tr><th>Item</th><th>Owner</th><th>Status</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table><p></p>');enhanceNoteTables(ed,sched);pop.hidden=true;activeMatch=null;sched();return}
       if(it.cmd==='callout'){edInsertHtml(ed,'<div class="note-callout">Key observation…</div><p></p>');pop.hidden=true;activeMatch=null;sched();return}
-      if(it.cmd==='line'){edInsertHtml(ed,'<hr class="note-hr"/><p></p>');pop.hidden=true;activeMatch=null;sched();return}
-      if(it.cmd==='line-dashed'){edInsertHtml(ed,'<hr class="note-hr dashed"/><p></p>');pop.hidden=true;activeMatch=null;sched();return}
-      if(it.cmd==='checkbox'){edInsertHtml(ed,`<div class="note-task" data-tid="${uid('nt')}" contenteditable="false"><input type="checkbox"/><span class="nt-text" contenteditable="true">New item</span></div>&nbsp;`);if(onCheckbox)onCheckbox();pop.hidden=true;activeMatch=null;sched();return}
-      if(it.cmd==='h1'||it.cmd==='h2'||it.cmd==='h3'||it.cmd==='t'){range.deleteContents();edFormatBlock(ed,it.cmd==='t'?'p':it.cmd);pop.hidden=true;activeMatch=null;sched();return}
-      if(it.cmd==='list'){range.deleteContents();edToggleList(ed,false);pop.hidden=true;activeMatch=null;sched();return}
-      if(it.cmd==='list-number'){range.deleteContents();edToggleList(ed,true);pop.hidden=true;activeMatch=null;sched();return}
-      if(it.cmd==='timeline'){edInsertHtml(ed,buildNoteTimelineHtml(['Start','In Progress','Done'])+'<p></p>');wireNoteTimelines(ed,sched);pop.hidden=true;activeMatch=null;sched();return}
       const rep='/'+it.cmd+' ';
       node.textContent=node.textContent.slice(0,start)+rep+node.textContent.slice(end);
       const nr=document.createRange();nr.setStart(node,start+rep.length);nr.collapse(true);
@@ -2170,8 +1968,6 @@ function wireInlineShortcuts(ed,onTagAdded,sched,onCheckbox,onSubTaskAdded){
       edInsertHtml(ed,`<div class="note-task" data-tid="${uid('nt')}" contenteditable="false"><input type="checkbox"/><span class="nt-text" contenteditable="true">${esc(it.title)}</span></div>&nbsp;`);
       if(onCheckbox)onCheckbox();
       if(onSubTaskAdded)await onSubTaskAdded(it.title);
-    }else if(mode==='timeline'){
-      edInsertHtml(ed,buildNoteTimelineHtml(it.labels)+'<p></p>');wireNoteTimelines(ed,sched);
     }else if(mode==='tag'){
       const tg=await ensureTag(it.name);edInsertHtml(ed,`<span class="note-tag" contenteditable="false" style="background:${tg.color}22;color:${tg.color}">#${esc(tg.name)}</span>&nbsp;`);if(onTagAdded)await onTagAdded(tg.name);
     }else if(mode==='step'){
@@ -2201,38 +1997,35 @@ async function renderDetailPane(host){
     <div class="sl-det-top">
       <button type="button" class="btn btn-g btn-sm sl-det-back" id="dt-back">← Back</button>
       ${src==='flows'?`<button type="button" class="btn btn-s btn-sm" id="dt-jump">${ico('flow',14)} Flow Step ↗</button>`:''}
-      <button type="button" class="fn-btn danger" id="dt-del" title="Move to Recycle Bin">${ico('trash',14)} Delete</button>
       <div class="fn-group" style="margin-left:auto">
         <button type="button" class="fn-btn ${(S.settings.shortcuts||[]).includes(task.id)?'on':''}" id="dt-pin-sc" title="Pin to Shortcuts (max 10)">${ico('star',14)}</button>
-        <span class="fn-sep"></span>
-        <button type="button" class="fn-btn" id="dt-dup" title="Duplicate">${ico('copy',14)} Copy</button>
+        <button type="button" class="fn-btn" id="dt-cmt-add" title="Add Reading Comment on Selection">${ico('comment',14)} Comment</button>
         <button type="button" class="fn-btn" id="dt-cover-btn" title="Cover Image">${ico('image',14)} ${task.coverImage?'Cover':'+ Cover'}</button>
         <button type="button" class="fn-btn" id="dt-hist" title="Note Version History">${ico('clock',14)} History${task.versions?.length?` (${task.versions.length})`:''}</button>
-        <button type="button" class="fn-btn" id="dt-cmt-add" title="Add Reading Comment on Selection">${ico('comment',14)} Comment</button>
+        <button type="button" class="fn-btn" id="dt-dup" title="Duplicate">${ico('copy',14)} Copy</button>
         <button type="button" class="fn-btn" id="dt-md" title="Export Markdown">${ico('download',14)} MD</button>
         <button type="button" class="fn-btn" id="dt-word" title="Export Word">${ico('note',14)} Word</button>
         <button type="button" class="fn-btn" id="dt-print" title="Print / PDF">${ico('print',14)} Print</button>
+        <button type="button" class="fn-btn danger" id="dt-del" title="Move to Recycle Bin">${ico('trash',14)} Delete</button>
       </div>
     </div>
     <div class="sl-det-body">
       <input type="file" id="dt-cover-in" accept="image/*" hidden/>
-      ${task.coverImage?`<div class="note-cover-wrap" id="dt-cover-wrap"><img id="dt-cover-img" src="${task.coverImage}" alt="Cover" style="object-position:center ${task.coverPos??50}%"/><div class="note-cover-hint" id="dt-cover-hint" hidden>Drag vertically to reposition</div><div class="note-cover-actions"><button type="button" class="btn btn-s btn-sm" id="dt-cover-pos">Reposition</button><button type="button" class="btn btn-s btn-sm" id="dt-cover-chg">Change</button><button type="button" class="btn btn-d btn-sm" id="dt-cover-rm">Remove</button></div></div>`:''}
+      ${task.coverImage?`<div class="note-cover-wrap"><img src="${task.coverImage}" alt="Cover"/><div class="note-cover-actions"><button type="button" class="btn btn-s btn-sm" id="dt-cover-chg">Change</button><button type="button" class="btn btn-d btn-sm" id="dt-cover-rm">Remove</button></div></div>`:''}
       <div class="sl-det-inner">
         <div class="sl-det-title-row">
           <div class="sl-chk ${done?'done':''}" id="dt-chk" style="margin-top:5px">${done?ico('check',12):''}</div>
           <input class="sl-det-title" id="dt-title" value="${esc(task.title||'')}" style="${done?'text-decoration:line-through;color:var(--text3)':''}"/>
         </div>
         <div class="sl-chips">
-          <label class="sl-chip">${ico('folder',13)} <select id="dt-proj">${[['active','Active'],['not-started','Not Started'],['on-hold','On Hold'],['closed','Closed']].map(([st,lbl])=>{const grp=S.projects.filter(p=>(p.status||'active')===st||(st==='closed'&&p.status==='completed'));return grp.length?`<optgroup label="${lbl}">${grp.map(p=>`<option value="${p.id}" ${p.id===task.projectId?'selected':''}>${esc(p.code)}</option>`).join('')}</optgroup>`:''}).join('')}</select></label>
+          <label class="sl-chip">${ico('folder',13)} <select id="dt-proj">${S.projects.map(p=>`<option value="${p.id}" ${p.id===task.projectId?'selected':''}>${esc(p.code)}</option>`).join('')}</select></label>
           <button type="button" class="sl-chip ${od?'od':''}" id="dt-due-btn">${ico('cal',13)} <span>${esc(task.fields?.dueDate||'Due date')}</span></button>
           <label class="sl-chip" title="Recurrence">↻ <select id="dt-rec">${[['','No repeat'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']].map(([v,l])=>`<option value="${v}" ${(task.fields?.recurrence||'')===v?'selected':''}>${l}</option>`).join('')}</select></label>
           <label class="sl-chip">${ico('flag',13)} <select id="dt-prio">${PRIO.map(p=>`<option value="${p.v}" ${(task.fields?.priority||'')===p.v?'selected':''}>${p.l}</option>`).join('')}</select></label>
-          <label class="sl-chip">● <select id="dt-status">${getNoteStatuses().map(s=>`<option value="${esc(s.v)}" ${(task.fields?.status||'01. Todo')===s.v?'selected':''}>${esc(s.v)}</option>`).join('')}</select></label>
-        </div>
-        <div class="sl-chips" id="dt-people-tags" style="margin-top:-4px">
+          <label class="sl-chip">● <select id="dt-status">${STATUS.map(s=>`<option value="${esc(s.v)}" ${(task.fields?.status||'01. Todo')===s.v?'selected':''}>${esc(s.v)}</option>`).join('')}</select></label>
           ${owners.map((o,i)=>`<span class="owner-chip">${ico('user',11)} ${esc(o)}<button type="button" data-rm-own="${i}" title="Remove">✕</button></span>`).join('')}
           <input class="sl-chip" id="dt-own-in" placeholder="+ owner (A; B)" style="width:112px;outline:none" title="Separate multiple owners with ;"/>
-          ${tags.map((tg,i)=>{const c=getTagColor(tg);return`<span class="pill" style="background:${c}22;color:${c}">#${esc(tg)} <button type="button" data-rm-tg="${i}" style="font-size:10px;opacity:.75;color:inherit">✕</button></span>`}).join('')}
+          ${tags.map((tg,i)=>`<span class="pill pill-n">#${esc(tg)} <button type="button" data-rm-tg="${i}" style="font-size:10px;opacity:.7">✕</button></span>`).join('')}
           <input class="sl-chip" id="dt-tag-in" placeholder="+ tag" style="width:74px;outline:none"/>
         </div>
         <div class="sub-box">
@@ -2249,7 +2042,7 @@ async function renderDetailPane(host){
         ${noteToolbarHtml()}
         ${atts.length?`<div class="att-bar">${atts.map(a=>`<div class="att-chip">${ico('clip',12)} <span>${esc(a.name)}</span><button type="button" data-att-open="${a.id}">↗</button><button type="button" data-att-rm="${a.id}">✕</button></div>`).join('')}</div>`:''}
         <input type="file" id="dt-att-in" multiple hidden/>
-        <div class="note-editor" id="dt-ed" contenteditable="true" data-placeholder="Write rich notes… Type / for commands (/task, /checkbox, /tag, /step, /note, /timeline, /H1-/H3, /T, /list, /line)"></div>
+        <div class="note-editor" id="dt-ed" contenteditable="true" data-placeholder="Write rich notes… Type / for commands (/task, /tag, /step, /note, /table, /callout)"></div>
       </div>
     </div>
     <div class="sl-det-foot"><span id="dt-wc">0 words</span><span>By ${esc(task.author||S.settings.name||'User')} · ${(task.updatedAt||now()).slice(0,16).replace('T',' ')}</span></div>`;
@@ -2265,14 +2058,13 @@ async function renderDetailPane(host){
     const tmp=document.createElement('div');tmp.innerHTML=task.richHtml;
     task.fields={...task.fields,priority:host.querySelector('#dt-prio').value,status:host.querySelector('#dt-status').value,recurrence:host.querySelector('#dt-rec').value,notes:tmp.innerText.trim(),modified:now().replace('T',' ').slice(0,16)};
     await dbPut('tasks',task);await syncTaskToWalkTodos(task);await refreshWorkspaceData();
-    if(rerender)renderWorkspace();else paintHubListRows(document.querySelector('#sl-rows-host'));
+    if(rerender)renderWorkspace();
   };
   let tm=null;const sched=()=>{pushNoteHist();updWc();clearTimeout(tm);tm=setTimeout(()=>saveTask(false),400)};
   const wireInline=()=>{
     ed.querySelectorAll('.note-task').forEach(el=>{const cb=el.querySelector('input');if(!cb||cb._w)return;cb._w=true;cb.onchange=()=>{el.classList.toggle('done',cb.checked);sched()}});
     wireFlowRefClicks(ed);
     wireNoteRefClicks(ed);
-    wireNoteTimelines(ed,sched);
     enhanceNoteTables(ed,sched);
   };
   const doNoteUndo=()=>{if(nHist.undo.length<=1){toast('Nothing to undo');return}nHist.redo.push(nHist.undo.pop());ed.innerHTML=nHist.undo[nHist.undo.length-1];wireInline();updWc();saveTask(false);ed.focus()};
@@ -2322,37 +2114,8 @@ async function renderDetailPane(host){
   const pickCover=()=>host.querySelector('#dt-cover-in').click();
   host.querySelector('#dt-cover-btn').onclick=pickCover;
   host.querySelector('#dt-cover-chg')?.addEventListener('click',pickCover);
-  host.querySelector('#dt-cover-rm')?.addEventListener('click',()=>confirmAction('Remove Cover','Remove the cover image from this note?',async()=>{task.coverImage=null;task.coverPos=50;await dbPut('tasks',task);await refreshWorkspaceData();renderWorkspace();toast('Cover removed')},'Remove'));
-  const coverWrap=host.querySelector('#dt-cover-wrap'),coverImg=host.querySelector('#dt-cover-img'),coverPosBtn=host.querySelector('#dt-cover-pos'),coverHint=host.querySelector('#dt-cover-hint');
-  if(coverWrap&&coverImg&&coverPosBtn){
-    let repoOn=false,dragging=false,startY=0,startPos=task.coverPos??50;
-    coverPosBtn.onclick=()=>{
-      repoOn=!repoOn;
-      coverWrap.classList.toggle('repositioning',repoOn);
-      if(coverHint)coverHint.hidden=!repoOn;
-      coverPosBtn.textContent=repoOn?'Done':'Reposition';
-    };
-    coverWrap.addEventListener('pointerdown',e=>{
-      if(!repoOn||e.target.closest('.note-cover-actions'))return;
-      dragging=true;startY=e.clientY;startPos=task.coverPos??50;
-      coverWrap.setPointerCapture?.(e.pointerId);
-    });
-    coverWrap.addEventListener('pointermove',e=>{
-      if(!dragging)return;
-      const dy=e.clientY-startY;
-      const next=Math.max(0,Math.min(100,Math.round(startPos-(dy/1.5))));
-      task.coverPos=next;
-      coverImg.style.objectPosition=`center ${next}%`;
-    });
-    const finishDrag=async()=>{
-      if(!dragging)return;
-      dragging=false;
-      await dbPut('tasks',task);await refreshWorkspaceData();toast('Cover position saved');
-    };
-    coverWrap.addEventListener('pointerup',finishDrag);
-    coverWrap.addEventListener('pointercancel',finishDrag);
-  }
-  host.querySelector('#dt-cover-in').onchange=e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=async()=>{task.coverImage=r.result;task.coverPos=50;await dbPut('tasks',task);await refreshWorkspaceData();renderWorkspace();toast('Cover updated')};r.readAsDataURL(f)};
+  host.querySelector('#dt-cover-rm')?.addEventListener('click',async()=>{task.coverImage=null;await dbPut('tasks',task);await refreshWorkspaceData();renderWorkspace();toast('Cover removed')});
+  host.querySelector('#dt-cover-in').onchange=e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=async()=>{task.coverImage=r.result;await dbPut('tasks',task);await refreshWorkspaceData();renderWorkspace();toast('Cover updated')};r.readAsDataURL(f)};
 
   // Function Bar actions
   host.querySelector('#dt-pin-sc').onclick=async()=>{
@@ -2368,7 +2131,7 @@ async function renderDetailPane(host){
   host.querySelector('#dt-md').onclick=()=>{const tmp=document.createElement('div');tmp.innerHTML=ed.innerHTML||'';const u=URL.createObjectURL(new Blob([`# ${task.title}\n\n${tmp.innerText}`],{type:'text/markdown'}));const a=document.createElement('a');a.href=u;a.download=(task.title||'item').replace(/[^\w\-]+/g,'_')+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
   host.querySelector('#dt-word').onclick=()=>{const html=`<html><head><meta charset="utf-8"><title>${esc(task.title)}</title></head><body><h1>${esc(task.title)}</h1>${ed.innerHTML||''}</body></html>`;const u=URL.createObjectURL(new Blob(['\ufeff'+html],{type:'application/msword'}));const a=document.createElement('a');a.href=u;a.download=(task.title||'item').replace(/[^\w\-]+/g,'_')+'.doc';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
   host.querySelector('#dt-print').onclick=()=>window.print();
-  host.querySelector('#dt-del').onclick=()=>confirmAction('Move to Recycle Bin',`Move <b>${esc(task.title||'this item')}</b> to Recycle Bin?`,async()=>{await dbDel('tasks',task.id);S.activeId=null;await refreshWorkspaceData();renderWorkspace();toast('Moved to Recycle Bin')},'Move to Bin');
+  host.querySelector('#dt-del').onclick=async()=>{if(!confirm('Move to Recycle Bin?'))return;await dbDel('tasks',task.id);S.activeId=null;await refreshWorkspaceData();renderWorkspace();toast('Moved to Recycle Bin')};
 
   host.querySelector('#dt-title').onchange=()=>saveTask(true);host.querySelector('#dt-proj').onchange=()=>saveTask(true);
   host.querySelector('#dt-prio').onchange=()=>saveTask(true);host.querySelector('#dt-status').onchange=()=>saveTask(true);
@@ -2381,46 +2144,10 @@ async function renderDetailPane(host){
   host.querySelectorAll('[data-sub-open]').forEach(b=>b.onclick=()=>{S.activeId=b.dataset.subOpen;renderWorkspace()});
   host.querySelector('#dt-att-in').onchange=async e=>{for(const f of e.target.files||[])await dbPut('attachments',{id:uid('att'),projectId:task.projectId,noteId:task.id,name:f.name,type:f.type,size:f.size,blob:f});await refreshWorkspaceData();renderWorkspace();toast('Attached')};
   host.querySelectorAll('[data-att-open]').forEach(b=>b.onclick=async()=>{const a=await dbGet('attachments',b.dataset.attOpen);if(a?.blob)window.open(URL.createObjectURL(a.blob),'_blank')});
-  host.querySelectorAll('[data-att-rm]').forEach(b=>b.onclick=()=>confirmAction('Remove Attachment','Permanently remove this attachment?',async()=>{await hardDel('attachments',b.dataset.attRm);await refreshWorkspaceData();renderWorkspace();toast('Attachment removed')},'Remove'));
+  host.querySelectorAll('[data-att-rm]').forEach(b=>b.onclick=async()=>{await hardDel('attachments',b.dataset.attRm);await refreshWorkspaceData();renderWorkspace()});
   host.querySelector('#dt-jump')?.addEventListener('click',()=>jumpToFlowNode(task.projectId,task.diagramId,task.walkthroughNodeId));
   host.querySelector('#dt-back')?.addEventListener('click',()=>{S.activeId=null;renderWorkspace()});
   renderCommentsCol(task,ed,saveTask);
-}
-
-function autoSaveStamp(){
-  const d=new Date();
-  const pad=n=>String(n).padStart(2,'0');
-  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}-${pad(d.getHours())}_${pad(d.getMinutes())}`;
-}
-async function autoSaveActiveNoteHistory(){
-  if(S.module!=='workspace'||!S.activeId)return;
-  const ed=document.querySelector('#dt-ed');
-  const task=S.allTasks.find(t=>t.id===S.activeId);
-  if(!ed||!task)return;
-  const html=serializeNoteEditor(ed);
-  task.versions=task.versions||[];
-  const last=task.versions[task.versions.length-1];
-  if(last&&last.html===html)return;
-  task.versions.push({id:uid('ver'),label:'Auto Saved-'+autoSaveStamp(),savedAt:now(),html});
-  if(task.versions.length>30)task.versions=task.versions.slice(-30);
-  await dbPut('tasks',task);await refreshWorkspaceData();
-  const btn=document.querySelector('#dt-hist');
-  if(btn)btn.innerHTML=`${ico('clock',14)} History (${task.versions.length})`;
-}
-async function autoSaveActiveFlowSnapshot(){
-  if(!S.diagram)return;
-  const snapData={nodes:S.nodes||[],edges:S.edges||[],layers:S.layers||[]};
-  const last=(S.snapshots||[])[(S.snapshots||[]).length-1];
-  const curJson=JSON.stringify({nodes:snapData.nodes,edges:snapData.edges});
-  if(last&&JSON.stringify({nodes:last.nodes||[],edges:last.edges||[]})===curJson)return;
-  await dbPut('snapshots',{id:uid('snap'),diagramId:S.diagram.id,projectId:S.project.id,label:'Auto Saved-'+autoSaveStamp(),createdAt:now(),nodes:JSON.parse(JSON.stringify(snapData.nodes)),edges:JSON.parse(JSON.stringify(snapData.edges)),layers:JSON.parse(JSON.stringify(snapData.layers))});
-  await refreshSnapshots();
-}
-if(!window.__ahAutoSaveTimer){
-  window.__ahAutoSaveTimer=setInterval(()=>{
-    autoSaveActiveNoteHistory();
-    autoSaveActiveFlowSnapshot();
-  },15*60*1000);
 }
 
 function openNoteHistoryModal(task,ed,saveTask){
@@ -2430,7 +2157,7 @@ function openNoteHistoryModal(task,ed,saveTask){
       <div style="flex:1;min-width:0"><strong style="font-size:12.5px">${esc(v.label||'Snapshot')}</strong><div style="font-size:11px;color:var(--text3)">${esc((v.savedAt||'').slice(0,16).replace('T',' '))}</div></div>
       <button type="button" class="btn btn-s btn-sm" data-nh-res="${v.id}">Restore</button>
       <button type="button" class="btn btn-d btn-sm" data-nh-del="${v.id}">Delete</button>
-    </div>`).join('')||'<p style="color:var(--text3);font-size:12px">No saved versions yet (auto-saves every 15 minutes).</p>';
+    </div>`).join('')||'<p style="color:var(--text3);font-size:12px">No saved versions yet.</p>';
     return`<div style="display:flex;gap:8px;margin-bottom:12px"><input class="inp" id="nh-lbl" placeholder="Version label (e.g. Sign-off v1)" style="flex:1;min-height:34px"/><button type="button" class="btn btn-p btn-sm" id="nh-save">+ Save Version</button></div><div id="nh-list" style="max-height:280px;overflow:auto">${list}</div>`;
   };
   const{m,close}=openModal('Note Version History',renderHtml(),{hideSave:true});
@@ -2439,19 +2166,16 @@ function openNoteHistoryModal(task,ed,saveTask){
       const lbl=m.querySelector('#nh-lbl').value.trim()||('v'+(task.versions.length+1));
       task.versions.push({id:uid('ver'),label:lbl,savedAt:now(),html:serializeNoteEditor(ed)});
       await dbPut('tasks',task);await refreshWorkspaceData();
-      m.querySelector('.sheet-b').innerHTML=renderHtml();wire();toast('Version saved');
+      m.querySelector('.m-b').innerHTML=renderHtml();wire();toast('Version saved');
     });
     m.querySelectorAll('[data-nh-res]').forEach(b=>b.onclick=async()=>{
       const v=task.versions.find(x=>x.id===b.dataset.nhRes);if(!v)return;
       ed.innerHTML=v.html||'';await saveTask(true);close();toast('Restored '+v.label);
     });
-    m.querySelectorAll('[data-nh-del]').forEach(b=>b.onclick=()=>{
-      const vid=b.dataset.nhDel;
-      confirmAction('Delete Version','Permanently delete this saved note version?',async()=>{
-        task.versions=task.versions.filter(x=>x.id!==vid);
-        await dbPut('tasks',task);await refreshWorkspaceData();
-        openNoteHistoryModal(task,ed,saveTask);toast('Version deleted');
-      });
+    m.querySelectorAll('[data-nh-del]').forEach(b=>b.onclick=async()=>{
+      task.versions=task.versions.filter(x=>x.id!==b.dataset.nhDel);
+      await dbPut('tasks',task);await refreshWorkspaceData();
+      m.querySelector('.m-b').innerHTML=renderHtml();wire();toast('Version deleted');
     });
   };
   wire();
@@ -2490,9 +2214,8 @@ function enhanceNoteTables(ed,sched){
     wrap.appendChild(bar);wrap.appendChild(scroll);scroll.appendChild(tbl);
 
     bar.innerHTML=`
-      <select class="inp" data-tcol style="min-height:26px;font-size:11px;padding:2px 8px;width:auto;max-width:130px" title="Filter or sort column"></select>
+      <select class="inp" data-tcol style="min-height:26px;font-size:11px;padding:2px 8px;width:auto;max-width:130px" title="Filter column"></select>
       <input type="text" class="inp" data-tq placeholder="Filter rows…" style="min-height:26px;font-size:11px;padding:2px 8px;width:120px"/>
-      <button type="button" class="btn btn-g btn-xs" data-tsort title="Sort rows by selected column">Sort ↕</button>
       <button type="button" class="btn btn-g btn-xs ${tbl.dataset.stickyHd==='1'?'on':''}" data-thd title="Freeze header row">Sticky Hd</button>
       <button type="button" class="btn btn-g btn-xs ${tbl.dataset.stickyCol==='1'?'on':''}" data-tsc title="Freeze first column">Sticky Col</button>
       <button type="button" class="btn btn-g btn-xs" data-trow title="Add row">+ Row</button>
@@ -2505,7 +2228,6 @@ function enhanceNoteTables(ed,sched){
 
     const colSel=bar.querySelector('[data-tcol]');
     const qIn=bar.querySelector('[data-tq]');
-    const btnSort=bar.querySelector('[data-tsort]');
     const syncColOpts=()=>{
       const cur=colSel.value||'all';
       const ths=Array.from(tbl.querySelectorAll('thead th, thead td'));
@@ -2533,23 +2255,6 @@ function enhanceNoteTables(ed,sched){
     colSel.onchange=applyFilter;
     qIn.oninput=applyFilter;
     tbl.addEventListener('input',()=>syncColOpts());
-    btnSort.onclick=()=>{
-      const ci=colSel.value==='all'?0:+colSel.value;
-      const tb=tbl.tBodies[0];if(!tb)return;
-      const dir=(tbl.dataset.sortCol===String(ci)&&tbl.dataset.sortDir==='asc')?'desc':'asc';
-      tbl.dataset.sortCol=String(ci);
-      tbl.dataset.sortDir=dir;
-      btnSort.textContent=dir==='asc'?'Sort ↑':'Sort ↓';
-      const rows=Array.from(tb.rows);
-      rows.sort((a,b)=>{
-        const av=((a.cells[ci]?.textContent)||'').trim();
-        const bv=((b.cells[ci]?.textContent)||'').trim();
-        const cmp=av.localeCompare(bv,undefined,{numeric:true,sensitivity:'base'});
-        return dir==='asc'?cmp:-cmp;
-      });
-      rows.forEach(r=>tb.appendChild(r));
-      sched();
-    };
 
     let activeCell=null;
     const trackCell=e=>{const c=e.target.closest('td,th');if(c&&tbl.contains(c))activeCell=c};
@@ -2842,12 +2547,6 @@ function renderFlows(){
   ensureGlobalListeners();const root=document.getElementById('pane-flows');
   if(!S.project){root.innerHTML='<div style="padding:40px;text-align:center;color:var(--text2)">No project selected. <button type="button" class="btn btn-p btn-sm" id="fl-mk-proj">Create Project</button></div>';root.querySelector('#fl-mk-proj')?.addEventListener('click',openProjectManager);return}
   if(S.diagram?.viewport){flow.panX=S.diagram.viewport.panX??40;flow.panY=S.diagram.viewport.panY??40;flow.zoom=S.diagram.viewport.zoom??1}
-  const activeProjs=S.projects.filter(p=>(p.status||'active')==='active');
-  const notStartedProjs=S.projects.filter(p=>p.status==='not-started');
-  const isHiddenStatus=S.project&&!activeProjs.some(p=>p.id===S.project.id)&&!notStartedProjs.some(p=>p.id===S.project.id);
-  const projOpts=(isHiddenStatus?`<option value="${S.project.id}" selected disabled>${esc(S.project.code)} (${esc(S.project.status||'closed')})</option>`:'')
-    +(activeProjs.length?`<optgroup label="Active Projects">${activeProjs.map(p=>`<option value="${p.id}" ${p.id===S.project?.id?'selected':''}>${esc(p.code)} — ${esc(p.title)}</option>`).join('')}</optgroup>`:'')
-    +(notStartedProjs.length?`<optgroup label="Not Started Projects">${notStartedProjs.map(p=>`<option value="${p.id}" ${p.id===S.project?.id?'selected':''}>${esc(p.code)} — ${esc(p.title)}</option>`).join('')}</optgroup>`:'');
   root.innerHTML=`<div class="fl-shell"><div class="fl-main"><div class="fl-host">
     <svg id="fl-svg" class="fl-svg ${flow.mode==='select'?'selmode':''}"><defs>
       <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#D4CEC2"/></pattern>
@@ -2856,12 +2555,11 @@ function renderFlows(){
     </defs><rect width="100%" height="100%" fill="url(#grid)"/><g id="fl-scene"><g id="fl-edges"/><g id="fl-nodes"/><g id="fl-labels"/>
     <path id="fl-temp" d="" fill="none" stroke="#2E8B8B" stroke-width="2" stroke-dasharray="5 4" style="display:none;pointer-events:none"/>
     <rect id="fl-marquee" x="0" y="0" width="0" height="0" fill="rgba(46,139,139,.1)" stroke="#2E8B8B" stroke-dasharray="4 3" style="display:none;pointer-events:none"/></g></svg>
-    ${!S.diagram?`<div class="fl-empty"><div style="font-size:15px;font-weight:700;color:var(--text)">No flows in ${esc(S.project.code)} yet</div><div style="font-size:12.5px;color:var(--text3);max-width:340px">Projects start without a flow by default. Create a walkthrough flow or import one from Markdown when needed.</div><div style="display:flex;gap:8px;margin-top:4px"><button type="button" class="btn btn-p btn-sm" id="fl-empty-new">${ico('plus',14)} New Flow</button><button type="button" class="btn btn-s btn-sm" id="fl-empty-imp">${ico('upload',14)} Import MD</button></div></div>`:''}
     <div class="fl-tl">
-      <select id="fl-proj-sel" title="Project">${projOpts}</select>
-      ${S.diagram?`<select id="fl-diag-sel" title="Switch walkthrough">${(S.diagrams||[]).map(d=>`<option value="${d.id}" ${d.id===S.diagram?.id?'selected':''}>${esc(d.title||'Walkthrough')}</option>`).join('')}</select>`:''}
+      <select id="fl-proj-sel" title="Project">${S.projects.map(p=>`<option value="${p.id}" ${p.id===S.project?.id?'selected':''}>${esc(p.code)}</option>`).join('')}</select>
+      <select id="fl-diag-sel" title="Switch walkthrough">${(S.diagrams||[]).map(d=>`<option value="${d.id}" ${d.id===S.diagram?.id?'selected':''}>${esc(d.title||'Walkthrough')}</option>`).join('')}</select>
       <button type="button" class="btn btn-s btn-sm btn-ico" id="fl-diag-new" style="width:28px;height:28px;border-radius:999px" title="New Flow" aria-label="New Flow">${ico('plus',14)}</button>
-      ${S.diagram?`<button type="button" class="btn btn-g btn-sm" id="fl-diag-ren" title="Rename">${ico('note',13)}</button>`:''}
+      <button type="button" class="btn btn-g btn-sm" id="fl-diag-ren" title="Rename">${ico('note',13)}</button>
     </div>
     <div class="fl-align" id="fl-align"><span style="font-size:11px;font-weight:700;color:var(--text2)">Align:</span><button type="button" class="btn btn-g btn-sm" data-al="left">Left</button><button type="button" class="btn btn-g btn-sm" data-al="center">Center</button><button type="button" class="btn btn-g btn-sm" data-al="top">Top</button><button type="button" class="btn btn-g btn-sm" data-al="distH">Distribute</button></div>
     <!-- Redesigned Bottom Floating Pill Dock -->
@@ -2890,12 +2588,9 @@ function renderFlows(){
   </div>`;
 
   root.querySelector('#fl-proj-sel').onchange=async e=>{S.project=S.projects.find(p=>p.id===e.target.value)||S.project;S.diagram=null;await saveUI();await refreshFlow();await refreshSnapshots();renderFlows()};
-  root.querySelector('#fl-diag-sel')?.addEventListener('change',async e=>{await refreshFlow(e.target.value);await refreshSnapshots();await saveUI();renderFlows()});
-  const createNewFlow=async()=>{const t=prompt('Walkthrough name','Walkthrough '+(S.diagrams.length+1));if(!t)return;const d={id:uid('flow'),projectId:S.project.id,title:t.trim(),viewport:{panX:40,panY:40,zoom:1}};await dbPut('diagrams',d);await dbPut('layers',{id:uid('layer'),diagramId:d.id,projectId:S.project.id,name:'Main process',visible:true,order:0});await refreshFlow(d.id);await refreshSnapshots();await saveUI();renderFlows()};
-  root.querySelector('#fl-diag-new').onclick=createNewFlow;
-  root.querySelector('#fl-empty-new')?.addEventListener('click',createNewFlow);
-  root.querySelector('#fl-empty-imp')?.addEventListener('click',()=>root.querySelector('#fl-imp-md-in').click());
-  root.querySelector('#fl-diag-ren')?.addEventListener('click',async()=>{if(!S.diagram)return;const t=prompt('Rename walkthrough',S.diagram.title);if(!t)return;S.diagram.title=t.trim();await dbPut('diagrams',S.diagram);await refreshFlow(S.diagram.id);renderFlows()});
+  root.querySelector('#fl-diag-sel').onchange=async e=>{await refreshFlow(e.target.value);await refreshSnapshots();await saveUI();renderFlows()};
+  root.querySelector('#fl-diag-new').onclick=async()=>{const t=prompt('Walkthrough name','Walkthrough '+(S.diagrams.length+1));if(!t)return;const d={id:uid('flow'),projectId:S.project.id,title:t.trim(),viewport:{panX:40,panY:40,zoom:1}};await dbPut('diagrams',d);await dbPut('layers',{id:uid('layer'),diagramId:d.id,projectId:S.project.id,name:'Main process',visible:true,order:0});await refreshFlow(d.id);await refreshSnapshots();await saveUI();renderFlows()};
+  root.querySelector('#fl-diag-ren').onclick=async()=>{if(!S.diagram)return;const t=prompt('Rename walkthrough',S.diagram.title);if(!t)return;S.diagram.title=t.trim();await dbPut('diagrams',S.diagram);await refreshFlow(S.diagram.id);renderFlows()};
   root.querySelector('#fl-m-pan').onclick=()=>{flow.mode='pan';renderFlows()};root.querySelector('#fl-m-sel').onclick=()=>{flow.mode='select';renderFlows()};
   root.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>alignSelected(b.dataset.al));
   root.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>addFlowEl(b.dataset.tool));
@@ -2966,8 +2661,7 @@ function drawFlow(){
       const badges=(n.indicators||[]).map(i=>`<span class="pill ${i.type==='control'?'pill-g':i.type==='weakness'?'pill-r':i.type==='risk'?'pill-o':'pill-b'}" style="font-size:10px;padding:1px 6px">${esc(i.ref||i.type)}</span>`).join(' ');
       const todos=n.todos||[];const openTd=todos.filter(x=>!x.done).length;
       const tdPill=todos.length?`<span class="pill ${openTd?'pill-o':'pill-g'}" style="font-size:10px;padding:1px 6px">${todos.length-openTd}/${todos.length}</span>`:'';
-      const isAnnotate=new Set(['sticky','text','line','shape','todo','image']).has(n.kind);
-      fo.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml" class="ncard ${isSel?'sel':''}" style="${n.color?'background:'+esc(n.color):''}"><div>${badges}<div class="t" style="margin-top:3px">${esc(n.label||'Step')}</div></div><div class="f"><span>#${esc(String(n.order||'•'))} ${n.linkedNoteId?'· Note':''} ${(!isAnnotate&&n.descriptionMd)?'· MD':''}</span><span>${tdPill}</span></div></div>`;g.appendChild(fo);
+      fo.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml" class="ncard ${isSel?'sel':''}" style="${n.color?'background:'+esc(n.color):''}"><div>${badges}<div class="t" style="margin-top:3px">${esc(n.label||'Step')}</div></div><div class="f"><span>#${esc(String(n.order||'•'))} ${n.linkedNoteId?'· Note':''} ${n.descriptionMd?'· MD':''}</span><span>${tdPill}</span></div></div>`;g.appendChild(fo);
     }
     if(n.kind!=='text'&&n.kind!=='line'&&n.kind!=='swimlane'){[['r',w,h/2],['l',0,h/2],['t',w/2,0],['b',w/2,h]].forEach(([side,px,py])=>{const port=document.createElementNS('http://www.w3.org/2000/svg','circle');port.setAttribute('cx',px);port.setAttribute('cy',py);port.setAttribute('r','6');port.setAttribute('fill','#2E8B8B');port.setAttribute('stroke','#fff');port.setAttribute('stroke-width','2');port.setAttribute('class','fl-port');port.style.cursor='crosshair';port.dataset.port=n.id;port.dataset.side=side;g.appendChild(port)})}
     if(isSel&&S.selectedIds.size<=1&&n.kind!=='text'&&n.kind!=='line'){const rh=document.createElementNS('http://www.w3.org/2000/svg','rect');rh.setAttribute('x',w-7);rh.setAttribute('y',h-7);rh.setAttribute('width',12);rh.setAttribute('height',12);rh.setAttribute('rx',3);rh.setAttribute('fill','#2E8B8B');rh.setAttribute('stroke','#fff');rh.setAttribute('stroke-width','1.5');rh.style.cursor='nwse-resize';rh.dataset.resize=n.id;g.appendChild(rh)}
@@ -3001,15 +2695,13 @@ function openEdgeDrawer(edge){
 }
 function openNodeDrawer(node){
   if(!node)return;const linkedItem=S.allTasks.find(t=>t.id===node.linkedNoteId);const indicators=node.indicators||[];
-  const isAnnotate=new Set(['sticky','text','line','shape','todo','image']).has(node.kind);
-  const descHtml=isAnnotate?'':`<div class="field">
+  const body=openSideCol(`<span class="pill pill-b">${esc(node.kind||'step')}</span>`,`
+    <div class="field"><label>Label</label><input class="inp" id="dn-l" value="${esc(node.label||'')}"/></div>
+    <div class="field">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px"><label style="margin:0">Markdown Description</label><button type="button" class="btn btn-g btn-sm" id="dn-desc-prev-btn" style="min-height:22px;font-size:11px">Preview</button></div>
       <textarea class="ta" id="dn-desc" rows="4" placeholder="Write Markdown (**bold**, *italic*, - lists, \`code\`)…">${esc(node.descriptionMd||'')}</textarea>
       <div id="dn-desc-prev" hidden style="padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card2);font-size:12px;line-height:1.5;max-height:160px;overflow:auto"></div>
-    </div>`;
-  const body=openSideCol(`<span class="pill pill-b">${esc(node.kind||'step')}</span>`,`
-    <div class="field"><label>Label</label><input class="inp" id="dn-l" value="${esc(node.label||'')}"/></div>
-    ${descHtml}
+    </div>
     <div class="field"><label>Color</label>${colorPicker('dn-c',node.color||'#FFFFFF')}</div>
     <div class="field"><label>Linked Walkthrough Note</label>
       ${linkedItem?`<div class="layer-row"><span style="flex:1;font-size:12px">${ico('note',13)} ${esc(linkedItem.title)}</span><button type="button" class="btn btn-p btn-sm" id="dn-open-note">Open ↗</button><button type="button" class="btn btn-g btn-sm" id="dn-unlink-note">✕</button></div>`:
@@ -3022,16 +2714,15 @@ function openNodeDrawer(node){
     <div class="field"><label>Follow-up Actions (${(node.todos||[]).length})</label><div id="dn-todos"></div><button type="button" class="btn btn-s btn-sm" id="dn-add-todo" style="margin-top:6px">+ Follow-up</button></div>
     <div class="field"><label>Layer</label><select class="sel" id="dn-layer">${S.layers.map(l=>`<option value="${l.id}" ${l.id===node.layerId?'selected':''}>${esc(l.name)}</option>`).join('')}</select></div>`);
   if(!body)return;
-  const save=async()=>{node.label=body.querySelector('#dn-l').value;const dEl=body.querySelector('#dn-desc');if(dEl)node.descriptionMd=dEl.value;node.layerId=body.querySelector('#dn-layer').value;await dbPut('nodes',node);await refreshFlow();drawFlow()};
-  body.querySelector('#dn-l').onchange=save;body.querySelector('#dn-desc')?.addEventListener('change',save);body.querySelector('#dn-layer').onchange=save;
-  body.querySelector('#dn-desc-prev-btn')?.addEventListener('click',()=>{
+  const save=async()=>{node.label=body.querySelector('#dn-l').value;node.descriptionMd=body.querySelector('#dn-desc').value;node.layerId=body.querySelector('#dn-layer').value;await dbPut('nodes',node);await refreshFlow();drawFlow()};
+  body.querySelector('#dn-l').onchange=save;body.querySelector('#dn-desc').onchange=save;body.querySelector('#dn-layer').onchange=save;
+  body.querySelector('#dn-desc-prev-btn').onclick=()=>{
     const ta=body.querySelector('#dn-desc'),pv=body.querySelector('#dn-desc-prev'),btn=body.querySelector('#dn-desc-prev-btn');
-    if(!ta||!pv)return;
     const showPrev=pv.hidden;
     pv.hidden=!showPrev;ta.hidden=showPrev;
     btn.textContent=showPrev?'Edit':'Preview';
     if(showPrev)pv.innerHTML=renderSimpleMd(ta.value)||'<span style="color:var(--text3)">No description</span>';
-  });
+  };
   wireColorPicker(body,'#dn-c',async c=>{node.color=c;await save()});
   body.querySelector('#dn-open-note')?.addEventListener('click',()=>jumpToAction(linkedItem));
   body.querySelector('#dn-unlink-note')?.addEventListener('click',async()=>{node.linkedNoteId=null;await save();openNodeDrawer(node)});
@@ -3053,8 +2744,8 @@ function openNodeDrawer(node){
   body.querySelector('#dn-add-todo').onclick=async()=>{node.todos=node.todos||[];const td={id:uid('td'),text:'Follow-up action',done:false,owner:'',due:'',tags:[],taskId:null};node.todos.push(td);await syncWalkTodoToTask(node,td);await save();renderTodos()};
 }
 
-function openLayersDock(){const dock=document.getElementById('dock-layers');document.getElementById('dock-snaps')?.classList.remove('open');document.getElementById('dock-print')?.classList.remove('open');if(dock.classList.contains('open')){dock.classList.remove('open');return}dock.innerHTML=`<div class="dock-title">Layers</div>`+(S.layers||[]).map(l=>{const c=(S.nodes||[]).filter(n=>n.layerId===l.id).length;return`<div class="dock-item" data-lid="${l.id}"><div class="dock-thumb">${c}</div><div class="dock-meta"><strong>${esc(l.name)}</strong><span>${c} items${l.visible===false?' · hidden':''}</span></div><button type="button" class="dock-x" data-dl="${l.id}">✕</button></div>`}).join('')+`<div class="dock-item dock-add" id="dock-add-layer">+ Add layer</div>`;dock.classList.add('open');dock.querySelectorAll('[data-lid]').forEach(el=>el.onclick=async e=>{if(e.target.closest('[data-dl]'))return;const l=S.layers.find(x=>x.id===el.dataset.lid);if(!l)return;l.visible=l.visible===false;await dbPut('layers',l);await refreshFlow();drawFlow();openLayersDock()});dock.querySelectorAll('[data-dl]').forEach(b=>b.onclick=e=>{e.stopPropagation();const l=S.layers.find(x=>x.id===b.dataset.dl);confirmAction('Remove Layer',`Move layer <b>${esc(l?.name||'Layer')}</b> to Recycle Bin?`,async()=>{await dbDel('layers',b.dataset.dl);await refreshFlow();drawFlow();openLayersDock()},'Remove')});dock.querySelector('#dock-add-layer').onclick=async()=>{if(!S.diagram){toast('Create a flow first');return}const name=prompt('Layer name','Layer '+(S.layers.length+1));if(!name)return;await dbPut('layers',{id:uid('layer'),diagramId:S.diagram.id,projectId:S.project.id,name:name.trim(),visible:true,order:S.layers.length});await refreshFlow();openLayersDock()}}
-function openSnapsDock(){const dock=document.getElementById('dock-snaps');document.getElementById('dock-layers')?.classList.remove('open');document.getElementById('dock-print')?.classList.remove('open');if(dock.classList.contains('open')){dock.classList.remove('open');return}const list=[...(S.snapshots||[])].reverse();dock.innerHTML=`<div class="dock-title">Snapshots (auto-saves every 15m)</div><div class="dock-item dock-save" id="dock-save-snap">+ Save snapshot</div>`+(list.length?list.map(s=>`<div class="dock-item" data-sid="${s.id}"><div class="dock-thumb">v</div><div class="dock-meta"><strong>${esc(s.label)}</strong><span>${esc((s.createdAt||'').slice(0,16))}</span></div></div>`).join(''):'<div style="padding:8px;font-size:12px;color:var(--text3)">No snapshots</div>');dock.classList.add('open');dock.querySelector('#dock-save-snap').onclick=async()=>{if(!S.diagram){toast('Create a flow first');return}const l=prompt('Snapshot name','v'+(list.length+1));if(l===null)return;await dbPut('snapshots',{id:uid('snap'),diagramId:S.diagram.id,projectId:S.project.id,label:l||('v'+(list.length+1)),createdAt:now(),nodes:JSON.parse(JSON.stringify(S.nodes)),edges:JSON.parse(JSON.stringify(S.edges)),layers:JSON.parse(JSON.stringify(S.layers))});await refreshSnapshots();openSnapsDock();toast('Snapshot saved')};dock.querySelectorAll('[data-sid]').forEach(el=>el.onclick=()=>{const s=S.snapshots.find(x=>x.id===el.dataset.sid);if(!s)return;confirmAction('Restore Snapshot',`Restore snapshot <b>${esc(s.label)}</b>? Current unsaved canvas positions will be replaced.`,async()=>{pushUndo();for(const n of S.nodes)await hardDel('nodes',n.id);for(const e of S.edges)await hardDel('edges',e.id);for(const n of s.nodes)await dbPut('nodes',n);for(const e of s.edges)await dbPut('edges',e);await refreshFlow();drawFlow();paintMinimap();dock.classList.remove('open');toast('Restored')},'Restore')})}
+function openLayersDock(){const dock=document.getElementById('dock-layers');document.getElementById('dock-snaps')?.classList.remove('open');document.getElementById('dock-print')?.classList.remove('open');if(dock.classList.contains('open')){dock.classList.remove('open');return}dock.innerHTML=`<div class="dock-title">Layers</div>`+(S.layers||[]).map(l=>{const c=(S.nodes||[]).filter(n=>n.layerId===l.id).length;return`<div class="dock-item" data-lid="${l.id}"><div class="dock-thumb">${c}</div><div class="dock-meta"><strong>${esc(l.name)}</strong><span>${c} items${l.visible===false?' · hidden':''}</span></div><button type="button" class="dock-x" data-dl="${l.id}">✕</button></div>`}).join('')+`<div class="dock-item dock-add" id="dock-add-layer">+ Add layer</div>`;dock.classList.add('open');dock.querySelectorAll('[data-lid]').forEach(el=>el.onclick=async e=>{if(e.target.closest('[data-dl]'))return;const l=S.layers.find(x=>x.id===el.dataset.lid);if(!l)return;l.visible=l.visible===false;await dbPut('layers',l);await refreshFlow();drawFlow();openLayersDock()});dock.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async e=>{e.stopPropagation();await dbDel('layers',b.dataset.dl);await refreshFlow();drawFlow();openLayersDock()});dock.querySelector('#dock-add-layer').onclick=async()=>{const name=prompt('Layer name','Layer '+(S.layers.length+1));if(!name)return;await dbPut('layers',{id:uid('layer'),diagramId:S.diagram.id,projectId:S.project.id,name:name.trim(),visible:true,order:S.layers.length});await refreshFlow();openLayersDock()}}
+function openSnapsDock(){const dock=document.getElementById('dock-snaps');document.getElementById('dock-layers')?.classList.remove('open');document.getElementById('dock-print')?.classList.remove('open');if(dock.classList.contains('open')){dock.classList.remove('open');return}const list=[...(S.snapshots||[])].reverse();dock.innerHTML=`<div class="dock-title">Snapshots</div><div class="dock-item dock-save" id="dock-save-snap">+ Save snapshot</div>`+(list.length?list.map(s=>`<div class="dock-item" data-sid="${s.id}"><div class="dock-thumb">v</div><div class="dock-meta"><strong>${esc(s.label)}</strong><span>${esc((s.createdAt||'').slice(0,16))}</span></div></div>`).join(''):'<div style="padding:8px;font-size:12px;color:var(--text3)">No snapshots</div>');dock.classList.add('open');dock.querySelector('#dock-save-snap').onclick=async()=>{const l=prompt('Snapshot name','v'+(list.length+1));if(l===null)return;await dbPut('snapshots',{id:uid('snap'),diagramId:S.diagram.id,projectId:S.project.id,label:l||('v'+(list.length+1)),createdAt:now(),nodes:JSON.parse(JSON.stringify(S.nodes)),edges:JSON.parse(JSON.stringify(S.edges)),layers:JSON.parse(JSON.stringify(S.layers))});await refreshSnapshots();openSnapsDock();toast('Snapshot saved')};dock.querySelectorAll('[data-sid]').forEach(el=>el.onclick=async()=>{const s=S.snapshots.find(x=>x.id===el.dataset.sid);if(!s||!confirm('Restore "'+s.label+'"?'))return;pushUndo();for(const n of S.nodes)await hardDel('nodes',n.id);for(const e of S.edges)await hardDel('edges',e.id);for(const n of s.nodes)await dbPut('nodes',n);for(const e of s.edges)await dbPut('edges',e);await refreshFlow();drawFlow();paintMinimap();dock.classList.remove('open');toast('Restored')})}
 function renderSimpleMd(md){
   if(!md)return'';
   const lines=String(md).split(/\r?\n/);
@@ -3206,7 +2897,7 @@ async function importMarkdownToFlow(mdText,fileName=''){
   toast(`Generated flow "${diag.title}" (${nodes.length} steps)`);
 }
 
-function openPrintDock(){const dock=document.getElementById('dock-print');document.getElementById('dock-layers')?.classList.remove('open');document.getElementById('dock-snaps')?.classList.remove('open');if(dock.classList.contains('open')){dock.classList.remove('open');return}dock.innerHTML=`<div class="dock-title">Export / Backup</div><div class="dock-item" id="fl-exp-md"><div class="dock-meta"><strong>Export Markdown (.md)</strong><span>Steps, descriptions &amp; links</span></div></div><div class="dock-item" id="fl-exp-bk"><div class="dock-meta"><strong>Backup This Flow (.json)</strong><span>256-bit encrypted or JSON</span></div></div><div class="dock-item" id="fl-exp-svg"><div class="dock-meta"><strong>Export SVG</strong><span>Vector diagram</span></div></div><div class="dock-item" id="fl-exp-png"><div class="dock-meta"><strong>Export PNG</strong><span>High-res image</span></div></div><div class="dock-title" style="margin-top:6px">Print / PDF</div>${[['A4L','A4 Landscape'],['A4','A4 Portrait'],['free','Fit Content']].map(([k,l])=>`<div class="dock-item" data-ps="${k}"><div class="dock-meta"><strong>${l}</strong><span>Save as PDF</span></div></div>`).join('')}`;dock.classList.add('open');dock.querySelector('#fl-exp-md').onclick=()=>{dock.classList.remove('open');exportFlowToMarkdown()};dock.querySelector('#fl-exp-bk').onclick=()=>{dock.classList.remove('open');openBackupModal('',S.diagram?.id||'')};dock.querySelector('#fl-exp-svg').onclick=()=>{const xml=new XMLSerializer().serializeToString(document.getElementById('fl-svg'));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}));a.download=(S.diagram?.title||'flow')+'.svg';a.click();dock.classList.remove('open')};dock.querySelector('#fl-exp-png').onclick=()=>{const svg=document.getElementById('fl-svg');const xml=new XMLSerializer().serializeToString(svg);const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=(svg.clientWidth||1200)*2;c.height=(svg.clientHeight||800)*2;const ctx=c.getContext('2d');ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(S.diagram?.title||'flow')+'.png';a.click()})};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);dock.classList.remove('open')};dock.querySelectorAll('[data-ps]').forEach(el=>el.onclick=()=>{dock.classList.remove('open');setTimeout(()=>window.print(),150)})}
+function openPrintDock(){const dock=document.getElementById('dock-print');document.getElementById('dock-layers')?.classList.remove('open');document.getElementById('dock-snaps')?.classList.remove('open');if(dock.classList.contains('open')){dock.classList.remove('open');return}dock.innerHTML=`<div class="dock-title">Export / Backup</div><div class="dock-item" id="fl-exp-md"><div class="dock-meta"><strong>Export Markdown (.md)</strong><span>Steps, descriptions &amp; links</span></div></div><div class="dock-item" id="fl-exp-imp-md"><div class="dock-meta"><strong>Import Markdown (.md)</strong><span>Generate flow from Markdown</span></div></div><div class="dock-item" id="fl-exp-bk"><div class="dock-meta"><strong>Backup This Flow (.json)</strong><span>256-bit encrypted or JSON</span></div></div><div class="dock-item" id="fl-exp-svg"><div class="dock-meta"><strong>Export SVG</strong><span>Vector diagram</span></div></div><div class="dock-item" id="fl-exp-png"><div class="dock-meta"><strong>Export PNG</strong><span>High-res image</span></div></div><div class="dock-title" style="margin-top:6px">Print / PDF</div>${[['A4L','A4 Landscape'],['A4','A4 Portrait'],['free','Fit Content']].map(([k,l])=>`<div class="dock-item" data-ps="${k}"><div class="dock-meta"><strong>${l}</strong><span>Save as PDF</span></div></div>`).join('')}`;dock.classList.add('open');dock.querySelector('#fl-exp-md').onclick=()=>{dock.classList.remove('open');exportFlowToMarkdown()};dock.querySelector('#fl-exp-imp-md').onclick=()=>{dock.classList.remove('open');document.getElementById('fl-imp-md-in')?.click()};dock.querySelector('#fl-exp-bk').onclick=()=>{dock.classList.remove('open');openBackupModal('',S.diagram?.id||'')};dock.querySelector('#fl-exp-svg').onclick=()=>{const xml=new XMLSerializer().serializeToString(document.getElementById('fl-svg'));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}));a.download=(S.diagram?.title||'flow')+'.svg';a.click();dock.classList.remove('open')};dock.querySelector('#fl-exp-png').onclick=()=>{const svg=document.getElementById('fl-svg');const xml=new XMLSerializer().serializeToString(svg);const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=(svg.clientWidth||1200)*2;c.height=(svg.clientHeight||800)*2;const ctx=c.getContext('2d');ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(S.diagram?.title||'flow')+'.png';a.click()})};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);dock.classList.remove('open')};dock.querySelectorAll('[data-ps]').forEach(el=>el.onclick=()=>{dock.classList.remove('open');setTimeout(()=>window.print(),150)})}
 function paintMinimap(){const host=document.getElementById('fl-minimap');if(!host)return;const nodes=S.nodes||[];if(!nodes.length){host.innerHTML='<div style="padding:8px;font-size:10px;color:var(--text3);text-align:center">Minimap</div>';return}let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;nodes.forEach(n=>{minX=Math.min(minX,n.x);minY=Math.min(minY,n.y);maxX=Math.max(maxX,n.x+nw(n));maxY=Math.max(maxY,n.y+nh(n))});minX-=40;minY-=40;maxX+=40;maxY+=40;const bw=Math.max(1,maxX-minX),bh=Math.max(1,maxY-minY),mw=156,mh=96,sc=Math.min(mw/bw,mh/bh),ox=(mw-bw*sc)/2,oy=(mh-bh*sc)/2,svg=document.getElementById('fl-svg'),cw=svg?.clientWidth||900,ch=svg?.clientHeight||600,vx=-flow.panX/flow.zoom,vy=-flow.panY/flow.zoom,vw=cw/flow.zoom,vh=ch/flow.zoom;host.innerHTML=`<svg viewBox="0 0 ${mw} ${mh}">${nodes.map(n=>`<rect x="${ox+(n.x-minX)*sc}" y="${oy+(n.y-minY)*sc}" width="${Math.max(2,nw(n)*sc)}" height="${Math.max(2,nh(n)*sc)}" rx="1" fill="#2E8B8B" opacity=".5"/>`).join('')}<rect class="mm-view" x="${ox+(vx-minX)*sc}" y="${oy+(vy-minY)*sc}" width="${vw*sc}" height="${vh*sc}"/></svg>`;host.onclick=e=>{const r=host.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width*mw,my=(e.clientY-r.top)/r.height*mh;flow.panX=cw/2-(minX+(mx-ox)/sc)*flow.zoom;flow.panY=ch/2-(minY+(my-oy)/sc)*flow.zoom;drawFlow();paintMinimap()}}
 
 /* ==================== APPLE-STYLE SETTINGS MAP ==================== */
@@ -3217,16 +2908,14 @@ function renderSettings(){
   const avEmoji=S.settings.avatarEmoji||'🧭';
   const sec=(S.setSection==='projects'||!S.setSection)?'profile':S.setSection;
   const isDark=(S.settings.theme==='dark');
-  const locked=demo&&sec!=='data'&&sec!=='legal'&&sec!=='updates';
+  const locked=demo&&sec!=='data'&&sec!=='legal';
 
   const navItems=[
     {id:'milestones',label:'Milestone Stages',sub:`${(S.settings.defaultMilestoneStages||['Engagement','Planning','Fieldwork','Reporting']).length} stages`,icoName:'flag',bg:'#B8531E',grp:1},
-    {id:'statuses',label:'Note Statuses',sub:`${getNoteStatuses().length} statuses`,icoName:'checkSq',bg:'#2E8B8B',grp:1},
     {id:'tags',label:'Shared Tags',sub:`${(S.tags||[]).length} tags`,icoName:'tag',bg:'#2A7B56',grp:1},
     {id:'security',label:'Security & PIN',sub:S.settings.pinHash?'PIN enabled':'No PIN',icoName:'lock',bg:'#D94B38',grp:2},
     {id:'backup',label:'Backup & Restore',sub:'AES-256-GCM',icoName:'download',bg:'#6750A4',grp:2},
     {id:'data',label:'Recycle Bin & Reset',sub:`${S.binCount} in bin`,icoName:'trash',bg:'#585C65',grp:2},
-    {id:'updates',label:'Version & Updates',sub:`${appVersionLabel()} · Build ${APP_BUILD}`,icoName:'refresh',bg:'#4A7C9B',grp:2},
     {id:'legal',label:'About & Legal',sub:'Copyright & Disclaimer',icoName:'note',bg:'#006A6A',grp:2}
   ];
 
@@ -3271,21 +2960,6 @@ function renderSettings(){
           <div style="display:flex;gap:8px"><input class="inp" id="set-ms-new" placeholder="New milestone stage" style="min-height:32px"/><button type="button" class="btn btn-p btn-sm" id="set-ms-add">Add Stage</button></div>
         </div>
       </div>`;
-  }else if(sec==='statuses'){
-    const sts=getNoteStatuses().map(x=>x.v);
-    detailHtml=`
-      <div class="set-inset-group">
-        <div class="set-inset-row" style="flex-direction:column;align-items:stretch">
-          <div style="font-size:12px;color:var(--text2);margin-bottom:10px">Define custom Action / Note statuses (e.g., 01. Todo, 02. In progress, 03. Done).</div>
-          <div id="set-st-list" style="margin-bottom:10px">${sts.map((st,i)=>`
-            <div class="layer-row" style="padding:5px 8px;margin-bottom:4px">
-              <span style="font-size:11px;font-weight:700;color:var(--text3);width:18px">${i+1}.</span>
-              <input class="inp" data-st-val="${i}" value="${esc(st)}" style="flex:1;min-height:28px;font-size:12px"/>
-              <button type="button" class="btn btn-g btn-sm" data-st-del="${i}" style="min-height:26px;padding:0 6px;color:var(--red)">✕</button>
-            </div>`).join('')}</div>
-          <div style="display:flex;gap:8px"><input class="inp" id="set-st-new" placeholder="e.g. 04. On Hold" style="min-height:32px"/><button type="button" class="btn btn-p btn-sm" id="set-st-add">Add Status</button></div>
-        </div>
-      </div>`;
   }else if(sec==='tags'){
     detailHtml=`
       <div class="set-inset-group">
@@ -3313,30 +2987,6 @@ function renderSettings(){
         <div class="set-inset-row">
           <div style="flex:1"><div style="font-size:13.5px;font-weight:600">Encrypted Workspace or Project Backup</div><div style="font-size:12px;color:var(--text2)">AES-256-GCM encrypted JSON with optional PIN</div></div>
           <button type="button" class="btn btn-p btn-sm" id="set-bk-now">${ico('download',13)} Export Backup</button>
-        </div>
-      </div>`;
-  }else if(sec==='updates'){
-    detailHtml=`
-      <div class="set-inset-group">
-        <div class="set-inset-row">
-          <div style="flex:1">
-            <div style="font-size:14px;font-weight:800">${esc(appVersionFull())}</div>
-            <div style="font-size:12px;color:var(--text2)">Format: v[Significant].[Major].[Minor] · Offline Cache: audithub-pwa-${esc(appVersionLabel())}</div>
-          </div>
-          <button type="button" class="btn btn-p btn-sm" id="set-chk-upd">${ico('refresh',13)} Check for Updates</button>
-        </div>
-        <div class="set-inset-row" id="set-upd-status" style="font-size:12.5px;color:var(--text2)">
-          ${S.lastUpdateCheck?`Last checked: ${esc(S.lastUpdateCheck)}`:'Click "Check for Updates" to verify Service Worker &amp; build status.'}
-        </div>
-      </div>
-      <div class="set-inset-group">
-        <div class="set-inset-row" style="flex-direction:column;align-items:flex-start;gap:6px">
-          <div style="font-size:12.5px;font-weight:700">Release Notes — ${esc(appVersionFull())}</div>
-          <ul style="margin:0;padding-left:18px;font-size:12px;color:var(--text2);line-height:1.6">
-            <li>Version control with build numbers &amp; in-app update checker</li>
-            <li>Flows: Markdown import/export, element Markdown descriptions, and individual flow backup</li>
-            <li>Bookmarks, Android, and Apple mobile/tablet PWA icon support</li>
-          </ul>
         </div>
       </div>`;
   }else if(sec==='legal'){
@@ -3412,36 +3062,18 @@ function renderSettings(){
         const v=inp.value.trim();if(v)list[+inp.dataset.msStage]=v;
         S.settings.defaultMilestoneStages=list;await saveSettings();toast('Milestone stage saved');
       });
-      root.querySelectorAll('[data-ms-del]').forEach(b=>b.onclick=()=>{
+      root.querySelectorAll('[data-ms-del]').forEach(b=>b.onclick=async()=>{
         const list=[...(S.settings.defaultMilestoneStages||['Engagement','Planning','Fieldwork','Reporting'])];
         if(list.length<=1){toast('Keep at least 1 stage');return}
-        const idx=+b.dataset.msDel;
-        confirmAction('Delete Milestone Stage',`Remove stage <b>${esc(list[idx]||'')}</b> from default stages?`,async()=>{list.splice(idx,1);S.settings.defaultMilestoneStages=list;await saveSettings();renderSettings()});
+        list.splice(+b.dataset.msDel,1);S.settings.defaultMilestoneStages=list;await saveSettings();renderSettings();
       });
       root.querySelector('#set-ms-add').onclick=async()=>{
         const v=root.querySelector('#set-ms-new').value.trim();if(!v)return;
         const list=[...(S.settings.defaultMilestoneStages||['Engagement','Planning','Fieldwork','Reporting']),v];
         S.settings.defaultMilestoneStages=list;await saveSettings();renderSettings();toast('Milestone stage added');
       };
-    }else if(sec==='statuses'){
-      root.querySelectorAll('[data-st-val]').forEach(inp=>inp.onchange=async()=>{
-        const list=getNoteStatuses().map(x=>x.v);
-        const v=inp.value.trim();if(v)list[+inp.dataset.stVal]=v;
-        S.settings.noteStatuses=list;await saveSettings();toast('Note status saved');renderSettings();
-      });
-      root.querySelectorAll('[data-st-del]').forEach(b=>b.onclick=()=>{
-        const list=getNoteStatuses().map(x=>x.v);
-        if(list.length<=1){toast('Keep at least 1 status');return}
-        const idx=+b.dataset.stDel;
-        confirmAction('Delete Note Status',`Remove status <b>${esc(list[idx]||'')}</b>?`,async()=>{list.splice(idx,1);S.settings.noteStatuses=list;await saveSettings();renderSettings()});
-      });
-      root.querySelector('#set-st-add').onclick=async()=>{
-        const v=root.querySelector('#set-st-new').value.trim();if(!v)return;
-        const list=[...getNoteStatuses().map(x=>x.v),v];
-        S.settings.noteStatuses=list;await saveSettings();renderSettings();toast('Note status added');
-      };
     }else if(sec==='tags'){
-      loadTags().then(()=>{const box=root.querySelector('#set-tags');if(!box)return;box.innerHTML=(S.tags||[]).map(t=>tagChip(t.name,t.color,true)).join('');box.querySelectorAll('[data-rmtag]').forEach(b=>b.onclick=()=>confirmAction('Delete Tag',`Remove shared tag <b>#${esc(b.dataset.rmtag)}</b>?`,async()=>{S.tags=S.tags.filter(x=>x.name!==b.dataset.rmtag);await saveTags();renderSettings()}))});
+      loadTags().then(()=>{const box=root.querySelector('#set-tags');if(!box)return;box.innerHTML=(S.tags||[]).map(t=>tagChip(t.name,t.color,true)).join('');box.querySelectorAll('[data-rmtag]').forEach(b=>b.onclick=async()=>{S.tags=S.tags.filter(x=>x.name!==b.dataset.rmtag);await saveTags();renderSettings()})});
       root.querySelector('#set-tag-add').onclick=async()=>{const v=root.querySelector('#set-tag-new').value;if(!v)return;await ensureTag(v);renderSettings()};
     }else if(sec==='security'){
       root.querySelector('#set-pin').onclick=()=>showLock(S.settings.pinHash?'verify-change':'setup',()=>renderSettings());
@@ -3451,30 +3083,10 @@ function renderSettings(){
       root.querySelector('#set-bk-now').onclick=()=>openBackupModal();
     }
   }
-  if(sec==='updates'){
-    root.querySelector('#set-chk-upd')?.addEventListener('click',async()=>{
-      const st=root.querySelector('#set-upd-status');
-      if(st)st.textContent='Checking Service Worker & build status…';
-      let msg=`Up to date — ${appVersionFull()}`;
-      try{
-        if('serviceWorker'in navigator){
-          const reg=await navigator.serviceWorker.getRegistration();
-          if(reg){
-            await reg.update();
-            if(reg.waiting)msg=`New update ready! Reloading…`;
-          }
-        }
-      }catch{}
-      S.lastUpdateCheck=`${now().slice(0,16).replace('T',' ')} · ${msg}`;
-      if(st)st.innerHTML=`<span style="color:var(--green);font-weight:600">✓ ${esc(S.lastUpdateCheck)}</span>`;
-      toast(msg);
-      if(msg.includes('New update ready'))setTimeout(()=>location.reload(),800);
-    });
-  }
   if(sec==='data'){
     root.querySelector('#set-bin').onclick=openRecycleBinModal;
-    root.querySelector('#set-empty-bin').onclick=()=>confirmAction('Empty Recycle Bin','Permanently delete everything in the Recycle Bin? This cannot be undone.',async()=>{await emptyBin();await refreshWorkspaceData();renderSettings();toast('Emptied')},'Empty Bin');
-    root.querySelector('#set-reset').onclick=()=>confirmAction('Reset All Data','Erase ALL local data and restart Onboarding? This cannot be undone.',async()=>{await dbClearAll();location.reload()},'Reset Everything');
+    root.querySelector('#set-empty-bin').onclick=async()=>{if(confirm('Empty Recycle Bin?')){await emptyBin();await refreshWorkspaceData();renderSettings();toast('Emptied')}};
+    root.querySelector('#set-reset').onclick=async()=>{if(confirm('Erase ALL local data and restart Onboarding?')&&confirm('Really reset everything?')){await dbClearAll();location.reload()}};
   }
 }
 
@@ -3514,28 +3126,6 @@ function syncChrome(){
   const db=document.getElementById('demo-banner');
   if(db)db.hidden=!S.settings.demoMode;
 }
-function openTutorialModal(){
-  openModal('AuditHub Tutorial',`
-    <div style="display:grid;gap:12px;font-size:13px;line-height:1.55;color:var(--text2)">
-      <div class="set-card" style="padding:12px 14px">
-        <div style="font-weight:800;color:var(--text);margin-bottom:4px">1. Hubs, Projects &amp; Action Cards</div>
-        <div>Create projects from the bottom-left <b>+</b> dock or <b>Manage Projects</b>. Each project has a <b>Project Summary Card</b> showing its milestone timeline, linked Flows, and open/done counts. Pin up to 10 key card notes to <b>Shortcuts</b> with the ★ button.</div>
-      </div>
-      <div class="set-card" style="padding:12px 14px">
-        <div style="font-weight:800;color:var(--text);margin-bottom:4px">2. Rich Notes &amp; Slash Commands (<code>/</code>)</div>
-        <div>Type <code>/</code> anywhere in a note to insert blocks and links: <code>/H1</code>–<code>/H3</code>, <code>/T</code>, <code>/list</code>, <code>/list-number</code>, <code>/checkbox</code>, <code>/line</code>, <code>/line-dashed</code>, <code>/timeline</code>, <code>/task</code>, <code>/tag</code>, <code>/step</code>, or <code>@note</code>. Tables support column filtering, sorting (<code>Sort ↕</code>), sticky headers/columns, and CSV export. Notes auto-save a version to <b>History</b> every 15 minutes, and cover images can be repositioned vertically.</div>
-      </div>
-      <div class="set-card" style="padding:12px 14px">
-        <div style="font-weight:800;color:var(--text);margin-bottom:4px">3. Walkthrough Flows</div>
-        <div>Projects start without flows so you can create one with <b>+ New Flow</b> or <b>Import MD</b> whenever needed. Drag from node ports to connect steps, inspect or add Markdown descriptions in the right drawer, and restore <b>Snapshots</b> (auto-saved every 15 minutes as <code>Auto Saved-YYYY-MM-DD-HH_MM</code>).</div>
-      </div>
-      <div class="set-card" style="padding:12px 14px">
-        <div style="font-weight:800;color:var(--text);margin-bottom:4px">4. Security, Backups &amp; Recycle Bin</div>
-        <div>All data is stored locally in IndexedDB. Configure custom <b>Milestone Stages</b>, <b>Note Statuses</b>, <b>PIN Lock</b>, and <b>AES-256-GCM Backups</b> in <b>Settings</b>. Deleted items move to the <b>Recycle Bin</b> and require confirmation before permanent deletion.</div>
-      </div>
-    </div>
-  `,{hideSave:true,center:true});
-}
 function toggleUserMenu(force){
   const um=document.getElementById('user-menu');if(!um)return;
   const show=force!==undefined?force:um.hidden;
@@ -3545,14 +3135,12 @@ function toggleUserMenu(force){
       <div style="font-weight:700">${esc(S.settings.name||'User')}</div>
       <div style="color:var(--text3);font-size:11px">${S.settings.demoMode?'Demo Mode':'Local Workspace'}</div>
     </div>
-    <button type="button" class="user-menu-item" id="um-tutorial">${ico('book',14)} Tutorial</button>
     <button type="button" class="user-menu-item" id="um-settings">${ico('settings',14)} Settings</button>
     <button type="button" class="user-menu-item" id="um-backup">${ico('download',14)} Export Backup</button>
     <button type="button" class="user-menu-item" id="um-legal">${ico('note',14)} About &amp; Legal</button>
     ${S.settings.pinHash?`<button type="button" class="user-menu-item" id="um-lock">${ico('lock',14)} Lock App</button>`:''}
   `;
   um.hidden=false;
-  um.querySelector('#um-tutorial').onclick=()=>{um.hidden=true;openTutorialModal()};
   um.querySelector('#um-settings').onclick=async()=>{um.hidden=true;S.module='settings';S.mobSideOpen=false;await saveUI();render()};
   um.querySelector('#um-backup').onclick=()=>{um.hidden=true;openBackupModal()};
   um.querySelector('#um-legal').onclick=async()=>{um.hidden=true;S.module='settings';S.setSection='legal';S.setMobileDetail=true;S.mobSideOpen=false;await saveUI();render()};
@@ -3575,7 +3163,7 @@ document.getElementById('btn-cmd').onclick=()=>openQuickJump();
 document.getElementById('btn-shortcuts').onclick=()=>showShortcutsModal();
 document.getElementById('btn-export').onclick=()=>openBackupModal();
 document.getElementById('top-profile').onclick=e=>{e.stopPropagation();toggleUserMenu()};
-document.getElementById('btn-exit-demo').onclick=()=>confirmAction('Exit Demo Mode','Exit Demo Mode, clear sample data, and set up your workspace?',async()=>{await dbClearAll();location.reload()},'Exit Demo');
+document.getElementById('btn-exit-demo').onclick=async()=>{if(confirm('Exit Demo Mode, clear sample data, and set up your workspace?')){await dbClearAll();location.reload()}};
 document.getElementById('input-import').onchange=async e=>{
   const f=e.target.files?.[0];if(!f)return;
   await handleImportFile(f);
@@ -3597,12 +3185,10 @@ async function main(){
   if(!S.settings.onboarded&&projs.length){S.settings.onboarded=true;await saveSettings({onboarded:true})}
   if(S.settings.pinHash)showLock('enter');else{S.unlocked=true;await bootApp()}
 }
-const isStandalonePwa=()=>window.matchMedia?.('(display-mode: standalone)').matches||window.matchMedia?.('(display-mode: window-controls-overlay)').matches||window.navigator.standalone===true;
 let _deferredPrompt=null;
-if(isStandalonePwa()){const bi=document.getElementById('btn-install');if(bi)bi.hidden=true}
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(isStandalonePwa())return;_deferredPrompt=e;const bi=document.getElementById('btn-install');if(bi)bi.hidden=false});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_deferredPrompt=e;const bi=document.getElementById('btn-install');if(bi)bi.hidden=false});
 window.addEventListener('appinstalled',()=>{_deferredPrompt=null;const bi=document.getElementById('btn-install');if(bi)bi.hidden=true;toast('AuditHub installed')});
-document.getElementById('btn-install')?.addEventListener('click',async()=>{if(!_deferredPrompt)return;_deferredPrompt.prompt();const ch=await _deferredPrompt.userChoice;_deferredPrompt=null;if(ch?.outcome==='accepted'){const bi=document.getElementById('btn-install');if(bi)bi.hidden=true}});
+document.getElementById('btn-install')?.addEventListener('click',async()=>{if(!_deferredPrompt)return;_deferredPrompt.prompt();await _deferredPrompt.userChoice;_deferredPrompt=null;const bi=document.getElementById('btn-install');if(bi)bi.hidden=true});
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
 }
