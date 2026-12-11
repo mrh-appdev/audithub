@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'pocketscope-pwa-v6.0.0';
+const CACHE_NAME = 'pocketscope-pwa-v6.1.0';
 const APP_SHELL = [
   './',
   './index.html',

@@ -619,6 +619,8 @@ html[data-theme="dark"] .note-toolbar{background:rgba(25,30,30,.92)}
 /* Inline Element Reference Label */
 .note-editor .note-el-ref{display:inline-flex;align-items:center;gap:4px;background:var(--md-secondary-container);color:var(--md-on-secondary-container);border:1px solid rgba(0,106,106,.22);border-radius:9999px;padding:1px 9px;font-size:12px;font-weight:600;margin:0 2px;cursor:pointer;user-select:none;vertical-align:baseline}
 .note-editor .note-el-ref:hover{background:var(--md-primary-container);color:var(--md-on-primary-container)}
+.note-editor .note-web-ref{display:inline-flex;align-items:center;gap:4px;background:var(--green-bg);color:var(--green-t);border:1px solid rgba(42,123,86,.24);border-radius:9999px;padding:1px 9px;font-size:12px;font-weight:600;margin:0 2px;text-decoration:none;cursor:pointer;user-select:none;vertical-align:baseline}
+.note-editor .note-web-ref:hover{filter:brightness(.96);text-decoration:underline}
 /* Notion/Loop Database Block */
 .note-db-block{margin:12px 0;border:1px solid var(--line);border-radius:16px;background:var(--md-surface);box-shadow:var(--md-elev-1);overflow:hidden;user-select:text}
 .ndb-head{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--md-surface-low);border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -781,6 +783,7 @@ const ICONS={
   save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
   exportDoc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3-3 3 3"/>',
   share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
   unlock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>'
 };
 const ico=(name,sz=15)=>`<svg class="ico" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||''}</svg>`;
@@ -870,7 +873,7 @@ function projectLatestStage(p){
   return cur?cur.name:(p?.status||'active');
 }
 
-const APP_VER={significant:6,major:0,minor:0,build:'20261211.01'};
+const APP_VER={significant:6,major:1,minor:0,build:'20261211.02'};
 const APP_VERSION=`${APP_VER.significant}.${APP_VER.major}.${APP_VER.minor}`;
 const APP_BUILD=APP_VER.build;
 const appVersionLabel=()=>`v${APP_VERSION}`;
@@ -1746,11 +1749,22 @@ async function getUnifiedElementIndex(){
         if(!first)return;
         items.push({key:`lst:${t.id}:${idx}`,id:`lst_${idx}`,group:'element',kind:'el-list',badge:'List',pill:'pill-n',label:first.slice(0,60),sub:(p?.code||'')+' · '+(t.title||'Note'),projectId:t.projectId,objectId:t.id,objectType:'note',selector:lst.tagName.toLowerCase(),hay:`${lst.textContent} list ${t.title} ${p?.code||''}`.toLowerCase(),obj:t});
       });
+      tmp.querySelectorAll('.note-web-ref').forEach((wb,idx)=>{
+        const nm=wb.getAttribute('data-web-name')||wb.textContent.replace(/^🌐\s*/,'').trim()||'Website';
+        const url=wb.getAttribute('data-web-url')||wb.getAttribute('href')||'';
+        const wid=wb.getAttribute('data-web-id')||('web_'+idx);
+        const sel=wb.getAttribute('data-web-id')?`.note-web-ref[data-web-id="${wid}"]`:'.note-web-ref';
+        items.push({key:`web:${t.id}:${wid}`,id:wid,group:'element',kind:'el-website',badge:'Website',pill:'pill-g',label:nm,sub:(p?.code||'')+(url?' · '+url:' · '+(t.title||'Note')),projectId:t.projectId,objectId:t.id,objectType:'note',selector:sel,hay:`${nm} ${url} website url ${t.title} ${p?.code||''}`.toLowerCase(),obj:t});
+      });
     }
   }
   for(const n of allNodes){
     if(!n.label||n.kind==='stroke')continue;
     const p=projMap.get(n.projectId),dg=diagMap.get(n.diagramId);
+    if(n.kind==='website'){
+      items.push({key:'node:'+n.id,id:n.id,group:'element',kind:'el-website',badge:'Website',pill:'pill-g',label:(n.label||'Website').split('\n')[0],sub:(p?.code||'')+' · '+(n.url||dg?.title||'Flow'),projectId:n.projectId,objectId:n.diagramId,objectType:'flow',selector:'',hay:`${n.label} ${n.url||''} website url ${dg?.title||''} ${p?.code||''}`.toLowerCase(),obj:n});
+      continue;
+    }
     items.push({key:'node:'+n.id,id:n.id,group:'element',kind:'el-flow-step',badge:n.kind||'step',pill:'pill-p',label:(n.label||'Step').split('\n')[0],sub:(p?.code||'')+' · '+(dg?.title||'Flow'),projectId:n.projectId,objectId:n.diagramId,objectType:'flow',selector:'',hay:`${n.label} ${n.kind} ${dg?.title||''} ${p?.code||''}`.toLowerCase(),obj:n});
   }
   return items;
@@ -2297,11 +2311,7 @@ async function renderWorkspace(){
       <div class="sl-nav-item ${S.wsView==='flows'?'on':''}" data-wsv="flows" title="From Flows">${ico('flow',15)}<span class="sl-nav-txt">From Flows</span><span class="cnt">${flowCount}</span></div>
       <div class="sl-nav-item ${S.wsView==='memos'?'on':''}" data-wsv="memos" title="Notes">${ico('note',15)}<span class="sl-nav-txt">Notes</span><span class="cnt">${memoCount}</span></div>
       <div class="sl-sec sl-rail-hide"><span>Projects</span></div>
-      <div class="m3-split sl-rail-hide">
-        <button type="button" class="m3-split-main ${S.wsProj==='all'?'on':''}" data-wsp="all" title="My Projects">${ico('layers',15)}<span>My Projects</span></button>
-        <span class="m3-split-sep"></span>
-        <button type="button" class="m3-split-more" id="sl-proj-more" title="My Projects" aria-label="My Projects" style="padding:6px 10px">${ico('settings',14)}</button>
-      </div>
+      <button type="button" class="btn ${S.wsProj==='all'?'btn-p':'btn-s'} btn-sm sl-rail-hide" id="sl-my-projs" data-wsp="all" title="My Projects" style="width:100%;justify-content:flex-start">${ico('layers',15)}<span>My Projects</span></button>
       ${recentActiveProjs.map(p=>`<div class="proj-card sl-rail-hide ${S.wsProj===p.id?'on':''}" data-wsp="${p.id}" data-short="${esc((p.code||'PRJ').slice(0,4))}" title="${esc(p.code)}">
         <div class="proj-card-t">${esc(p.code)}</div>
         <div class="proj-card-m">
@@ -2406,7 +2416,6 @@ async function renderWorkspace(){
   root.querySelector('#sl-side-bd').onclick=()=>{S.drawerOpen=false;renderWorkspace()};
   root.querySelector('#sl-side-close').onclick=()=>{S.drawerOpen=false;renderWorkspace()};
   root.querySelector('#cc-bd').onclick=()=>{S.commentsOpen=false;renderWorkspace()};
-  root.querySelector('#sl-proj-more').onclick=()=>{S.drawerOpen=false;openProjectManager()};
   root.querySelectorAll('[data-ws-tag]').forEach(el=>el.onclick=()=>{const tg=el.dataset.wsTag;S.wsTag=(S.wsTag===tg?'':tg);S.drawerOpen=false;renderWorkspace()});
   root.querySelectorAll('[data-wsv]').forEach(el=>el.onclick=async()=>{S.wsView=el.dataset.wsv;S.activeId=null;S.drawerOpen=false;await saveUI();renderWorkspace()});
   root.querySelectorAll('[data-wsp]').forEach(el=>el.onclick=()=>{
@@ -2489,8 +2498,8 @@ function noteToolbarHtml(){
     <button type="button" class="tb-btn" data-act="undo" title="Undo (Ctrl/Cmd+Z)">${ico('undo',16)}</button>
     <button type="button" class="tb-btn" data-act="redo" title="Redo (Ctrl/Cmd+Y)">${ico('redo',16)}</button>
     <span class="sep"></span>
-    <button type="button" class="tb-btn" data-act="tbl-norm" title="Insert Normal Table (/table)">${ico('table',17)}</button>
-    <button type="button" class="tb-btn" data-act="tbl" title="Insert Smart Table (/table-smart)">${ico('tableSmart',17)}</button>
+    <button type="button" class="tb-btn" data-act="tbl-norm" title="Insert Table (/table)">${ico('table',17)}</button>
+    <button type="button" class="tb-btn" data-act="tbl" title="Insert Database (/database)">${ico('tableSmart',17)}</button>
     <button type="button" class="tb-btn" data-act="flow" title="Link Flow Step (*step)">${ico('link',17)}</button>
     <button type="button" class="tb-btn" data-act="att" title="Attach File">${ico('clip',17)}</button>
     <span class="sep"></span>
@@ -2748,9 +2757,9 @@ function wireInlineShortcuts(ed,onTagAdded,sched,onCheckbox,onSubTaskAdded){
     {cmd:'list-number',label:'/list-number',desc:'Numbered list'},
     {cmd:'line',label:'/line',desc:'Horizontal line'},
     {cmd:'line-dashed',label:'/line-dashed',desc:'Dashed line'},
-    {cmd:'table',label:'/table',desc:'Insert normal table'},
-    {cmd:'table-smart',label:'/table-smart',desc:'Notion/Loop database block'},
-    {cmd:'database',label:'/database',desc:'Notion/Loop database block'},
+    {cmd:'table',label:'/table',desc:'Insert Table'},
+    {cmd:'database',label:'/database',desc:'Insert Database'},
+    {cmd:'website',label:'/website',desc:'Insert Website URL'},
     {cmd:'callout',label:'/callout',desc:'Insert callout'}
   ];
   const paintPop=rect=>{if(!popItems.length){pop.hidden=true;return}pop.innerHTML=popItems.map((it,i)=>`<div class="inline-pop-item ${i===selIdx?'on':''}" data-ipi="${i}">${it.html}</div>`).join('');pop.style.left=Math.min(window.innerWidth-260,Math.max(8,rect.left))+'px';pop.style.top=Math.min(window.innerHeight-220,rect.bottom+6)+'px';pop.hidden=false;pop.querySelectorAll('.inline-pop-item').forEach(el=>el.onmousedown=e=>{e.preventDefault();applyItem(+el.dataset.ipi)})};
@@ -2764,11 +2773,12 @@ function wireInlineShortcuts(ed,onTagAdded,sched,onCheckbox,onSubTaskAdded){
       const refs=[];
       const tmpEl=document.createElement('div');
       for(const t of (S.allTasks||[])){
-        if(t.id===S.activeId)continue;
-        const p=S.projects.find(x=>x.id===t.projectId);
-        const badge=t.parentTaskId?'Sub-task':(t.isNote?'Note':'Action');
-        if(!ql||(t.title||'').toLowerCase().includes(ql)){
-          refs.push({refKind:t.parentTaskId?'el-subtask':'note',refId:t.id,objId:t.id,projId:t.projectId,sel:'',label:t.title||'Untitled',icoTxt:t.parentTaskId?'☑':'📝',badge,sub:p?.code||''});
+        if(t.id!==S.activeId){
+          const p=S.projects.find(x=>x.id===t.projectId);
+          const badge=t.parentTaskId?'Sub-task':(t.isNote?'Note':'Action');
+          if(!ql||(t.title||'').toLowerCase().includes(ql)){
+            refs.push({refKind:t.parentTaskId?'el-subtask':'note',refId:t.id,objId:t.id,projId:t.projectId,sel:'',label:t.title||'Untitled',icoTxt:t.parentTaskId?'☑':'📝',badge,sub:p?.code||''});
+          }
         }
         if(t.richHtml){
           tmpEl.innerHTML=t.richHtml;
@@ -2781,10 +2791,20 @@ function wireInlineShortcuts(ed,onTagAdded,sched,onCheckbox,onSubTaskAdded){
             const lbl=[...tl.querySelectorAll('.note-tl-lbl')].map(x=>x.textContent.trim()).filter(Boolean).join(' → ')||'Timeline';
             if(!ql||lbl.toLowerCase().includes(ql))refs.push({refKind:'el-timeline',refId:'tl_'+idx,objId:t.id,projId:t.projectId,sel:'.note-timeline',label:lbl,icoTxt:'⏱',badge:'Timeline',sub:t.title||''});
           });
+          tmpEl.querySelectorAll('.note-web-ref').forEach((wb,idx)=>{
+            const nm=wb.getAttribute('data-web-name')||wb.textContent.replace(/^🌐\s*/,'').trim()||'Website';
+            const url=wb.getAttribute('data-web-url')||wb.getAttribute('href')||'';
+            const wid=wb.getAttribute('data-web-id')||('web_'+idx);
+            if(!ql||nm.toLowerCase().includes(ql)||url.toLowerCase().includes(ql))refs.push({refKind:'el-website',refId:wid,objId:t.id,projId:t.projectId,sel:wb.getAttribute('data-web-id')?`.note-web-ref[data-web-id="${wid}"]`:'.note-web-ref',label:nm,icoTxt:'🌐',badge:'Website',sub:url||t.title||''});
+          });
         }
       }
       for(const n of (S.allNodes||[])){
         if(!n.label||n.kind==='stroke')continue;
+        if(n.kind==='website'){
+          if(!ql||n.label.toLowerCase().includes(ql)||(n.url||'').toLowerCase().includes(ql))refs.push({refKind:'el-website',refId:n.id,objId:n.diagramId,projId:n.projectId,sel:'',label:(n.label||'Website').split('\n')[0],icoTxt:'🌐',badge:'Website',sub:n.url||'Flow'});
+          continue;
+        }
         if(!ql||n.label.toLowerCase().includes(ql))refs.push({refKind:'el-flow-step',refId:n.id,objId:n.diagramId,projId:n.projectId,sel:'',label:(n.label||'Step').split('\n')[0],icoTxt:'◈',badge:n.kind||'step',sub:'Flow'});
       }
       popItems=refs.slice(0,14).map(r=>({ref:r,html:`<span>${r.icoTxt} ${esc(r.label)}</span><span class="pill pill-n" style="margin-left:auto;font-size:10px">${esc(r.badge)}${r.sub?' · '+esc(r.sub):''}</span>`}));
@@ -2842,6 +2862,43 @@ function wireInlineShortcuts(ed,onTagAdded,sched,onCheckbox,onSubTaskAdded){
       if(it.cmd==='list'){range.deleteContents();edToggleList(ed,false);pop.hidden=true;activeMatch=null;sched();return}
       if(it.cmd==='list-number'){range.deleteContents();edToggleList(ed,true);pop.hidden=true;activeMatch=null;sched();return}
       if(it.cmd==='timeline'){edInsertHtml(ed,buildNoteTimelineHtml(['Start','In Progress','Done'])+'<p></p>');wireNoteTimelines(ed,sched);pop.hidden=true;activeMatch=null;sched();return}
+      if(it.cmd==='website'){
+        const rect=range.getBoundingClientRect();
+        range.deleteContents();
+        const savedRange=range.cloneRange();
+        pop.hidden=true;activeMatch=null;
+        setTimeout(()=>{
+          const ip=document.getElementById('inapp-pop');if(!ip)return;
+          ip.innerHTML=`<div style="width:240px;display:grid;gap:6px">
+            <div style="font-size:11.5px;font-weight:700;color:var(--text2)">Insert Website URL</div>
+            <input id="ip-web-nm" class="ch-field" placeholder="Website name (e.g. PocketScope Docs)"/>
+            <input id="ip-web-url" class="ch-field" placeholder="URL (https://example.com)"/>
+            <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:2px">
+              <button type="button" class="btn btn-s btn-xs" id="ip-web-cancel">Cancel</button>
+              <button type="button" class="btn btn-p btn-xs" id="ip-web-ok">Insert</button>
+            </div>
+          </div>`;
+          ip.hidden=false;
+          positionInlinePop(ip,rect.width?rect:{left:140,bottom:140,top:120,right:200},260,175);
+          const nmInp=ip.querySelector('#ip-web-nm'),urlInp=ip.querySelector('#ip-web-url');
+          nmInp?.focus();
+          ip.querySelector('#ip-web-cancel').onclick=()=>{ip.hidden=true};
+          const submitWeb=()=>{
+            const nm=(nmInp?.value||'').trim()||'Website';
+            let url=(urlInp?.value||'').trim();
+            if(!url){toast('Please enter a URL','err');urlInp?.focus();return}
+            if(!/^https?:\/\//i.test(url))url='https://'+url;
+            ip.hidden=true;
+            ed.focus();
+            const s2=window.getSelection();s2.removeAllRanges();s2.addRange(savedRange);
+            edInsertHtml(ed,`<a class="note-web-ref" contenteditable="false" data-web-id="${uid('web')}" data-web-name="${esc(nm)}" data-web-url="${esc(url)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">🌐 ${esc(nm)}</a>&nbsp;`);
+            sched();
+          };
+          ip.querySelector('#ip-web-ok').onclick=submitWeb;
+          urlInp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submitWeb()}};
+        },0);
+        return;
+      }
       const rep='/'+it.cmd+' ';
       node.textContent=node.textContent.slice(0,start)+rep+node.textContent.slice(end);
       const nr=document.createRange();nr.setStart(node,start+rep.length);nr.collapse(true);
@@ -2946,7 +3003,7 @@ function htmlToMarkdown(rootEl){
     const tag=node.tagName.toLowerCase();
     if(tag==='br')return'\n';
     if(tag==='img'){const src=node.getAttribute('src')||'';const st=node.getAttribute('style')||'';return`<img src="${src}"${st?` style="${st}"`:''}/>`}
-    if(node.classList.contains('note-tag')||node.classList.contains('note-flow-ref')||node.classList.contains('note-link-ref')||node.classList.contains('note-el-ref'))return node.outerHTML;
+    if(node.classList.contains('note-tag')||node.classList.contains('note-flow-ref')||node.classList.contains('note-link-ref')||node.classList.contains('note-el-ref')||node.classList.contains('note-web-ref'))return node.outerHTML;
     const inner=Array.from(node.childNodes).map(inline).join('');
     if(tag==='strong'||tag==='b')return inner?`**${inner}**`:'';
     if(tag==='em'||tag==='i')return inner?`*${inner}*`:'';
@@ -3640,10 +3697,7 @@ function buildNoteDatabaseHtml(init){
       {id:'c_due',name:'Due Date',type:'date'},
       {id:'c_done',name:'Done',type:'checkbox'}
     ],
-    rows:[
-      {id:uid('r'),c_item:'Review controls',c_owner:'',c_status:'In Progress',c_due:'',c_done:false},
-      {id:uid('r'),c_item:'Document evidence',c_owner:'',c_status:'Todo',c_due:'',c_done:false}
-    ]
+    rows:[]
   };
   const dbId=uid('ndb');
   return`<div class="note-db-block" contenteditable="false" data-db-block="1" data-db-id="${dbId}" data-db-json="${esc(JSON.stringify(db))}"></div>`;
@@ -3707,7 +3761,7 @@ function enhanceNoteDatabaseBlocks(ed,sched){
         </div>`).join('')}</div>`;
       }else{
         viewHtml=`<div class="ndb-scroll"><table class="ndb-tbl">
-          <thead><tr>${state.cols.map(c=>`<th><div style="display:flex;align-items:center;justify-content:space-between;gap:4px"><span data-ndb-sort="${c.id}" style="cursor:pointer" title="Sort by ${esc(c.name)}">${esc(c.name)} ${state.sortCol===c.id?(state.sortDir>0?'↑':'↓'):''}</span><span style="font-size:9.5px;color:var(--text3);font-weight:500">${esc(c.type)}</span></div></th>`).join('')}<th style="width:32px"></th></tr></thead>
+          <thead><tr>${state.cols.map(c=>`<th><div style="display:flex;align-items:center;justify-content:space-between;gap:4px"><span data-ndb-sort="${c.id}" style="cursor:pointer" title="Sort by ${esc(c.name)}">${esc(c.name)} ${state.sortCol===c.id?(state.sortDir>0?'↑':'↓'):''}</span><span style="display:inline-flex;align-items:center;gap:2px"><span style="font-size:9.5px;color:var(--text3);font-weight:500">${esc(c.type)}</span><button type="button" class="btn btn-g btn-xs" data-ndb-editcol="${c.id}" title="Edit column" style="padding:0 3px;min-height:18px;font-size:10.5px;line-height:1">✎</button></span></div></th>`).join('')}<th style="width:32px"></th></tr></thead>
           <tbody>${rows.map(r=>`<tr>${state.cols.map(c=>`<td>${cellEditor(r,c)}</td>`).join('')}<td><button type="button" class="btn btn-g btn-sm" data-ndb-delrow="${r.id}" style="color:var(--red);padding:0 4px;min-height:22px" title="Delete row">✕</button></td></tr>`).join('')}</tbody>
         </table></div>`;
       }
@@ -3777,6 +3831,42 @@ function enhanceNoteDatabaseBlocks(ed,sched){
           pop.hidden=true;saveState(true);render();
         };
       };
+      block.querySelectorAll('[data-ndb-editcol]').forEach(btn=>btn.onclick=e=>{
+        e.stopPropagation();
+        const col=state.cols.find(c=>c.id===btn.dataset.ndbEditcol);if(!col)return;
+        const pop=document.getElementById('inapp-pop');if(!pop)return;
+        pop.innerHTML=`<div style="width:230px;display:grid;gap:6px">
+          <div style="font-size:11.5px;font-weight:700;color:var(--text2)">Edit Column</div>
+          <input class="ch-field" id="ndb-ecn" value="${esc(col.name)}" placeholder="Column name…"/>
+          <select class="ch-field" id="ndb-ect">
+            ${[['text','Text'],['number','Number'],['select','Status / Select'],['date','Date'],['checkbox','Checkbox'],['person','Person']].map(([v,l])=>`<option value="${v}" ${col.type===v?'selected':''}>${l}</option>`).join('')}
+          </select>
+          <div style="display:flex;gap:6px;justify-content:space-between;margin-top:2px">
+            ${state.cols.length>1?`<button type="button" class="btn btn-d btn-xs" id="ndb-edel">Delete</button>`:'<span></span>'}
+            <button type="button" class="btn btn-p btn-xs" id="ndb-esave">Save</button>
+          </div>
+        </div>`;
+        const r=btn.getBoundingClientRect();
+        pop.hidden=false;positionInlinePop(pop,r,246,170);
+        const ecn=pop.querySelector('#ndb-ecn');ecn.focus();ecn.select();
+        pop.querySelector('#ndb-esave').onclick=()=>{
+          const nm=ecn.value.trim();if(!nm){toast('Enter column name');return}
+          const tp=pop.querySelector('#ndb-ect').value;
+          col.name=nm;col.type=tp;
+          if(tp==='select'&&(!col.options||!col.options.length))col.options=['Todo','In Progress','Done'];
+          pop.hidden=true;saveState(true);render();
+        };
+        const delBtn=pop.querySelector('#ndb-edel');
+        if(delBtn)delBtn.onclick=()=>{
+          pop.hidden=true;
+          confirmAction('Delete Column',`Delete column "${col.name}"?`,()=>{
+            state.cols=state.cols.filter(c=>c.id!==col.id);
+            if(state.sortCol===col.id)state.sortCol='';
+            state.rows.forEach(rw=>{delete rw[col.id]});
+            saveState(true);render();
+          },'Delete');
+        };
+      });
       block.querySelector('[data-ndb-csv]').onclick=()=>{
         const csv=[state.cols.map(c=>`"${String(c.name).replace(/"/g,'""')}"`).join(','),...rows.map(r=>state.cols.map(c=>`"${String(r[c.id]??'').replace(/"/g,'""')}"`).join(','))].join('\n');
         const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
@@ -4728,7 +4818,8 @@ function flowElThumb(kind){
     circle:`<svg ${s}><circle cx="17" cy="12" r="8" fill="#E8F3F3" stroke="#7CC4A4" stroke-width="1.5"/></svg>`,
     ellipse:`<svg ${s}><ellipse cx="17" cy="12" rx="13" ry="7" fill="#E8F3F3" stroke="#7CC4A4" stroke-width="1.5"/></svg>`,
     diamond:`<svg ${s}><polygon points="17,3 31,12 17,21 3,12" fill="#E8F3F3" stroke="#7CC4A4" stroke-width="1.5"/></svg>`,
-    rounded:`<svg ${s}><rect x="3" y="5" width="28" height="14" rx="7" fill="#E8F3F3" stroke="#7CC4A4" stroke-width="1.5"/></svg>`
+    rounded:`<svg ${s}><rect x="3" y="5" width="28" height="14" rx="7" fill="#E8F3F3" stroke="#7CC4A4" stroke-width="1.5"/></svg>`,
+    website:`<svg ${s}><rect x="2" y="4" width="30" height="16" rx="4" fill="#E8F3F3" stroke="#2E8B8B" stroke-width="1.5"/><circle cx="10" cy="12" r="4.5" fill="none" stroke="#2E8B8B" stroke-width="1.2"/><line x1="17" y1="10" x2="28" y2="10" stroke="#2E8B8B" stroke-width="1.4"/><line x1="17" y1="14" x2="25" y2="14" stroke="#8B8E94" stroke-width="1.2"/></svg>`
   };
   return m[kind]||m.step;
 }
@@ -4751,7 +4842,7 @@ function renderFlows(){
         <span class="m3-split-sep"></span>
         <button type="button" class="m3-split-more" id="fl-all-add" title="Add Flow, Note, or Project" aria-label="Add Flow, Note, or Project" style="padding:6px 10px">${ico('plus',14)}</button>
       </div>
-      <div class="sl-sec sl-rail-hide"><span>Flows (${esc(S.project.code)})</span><span style="font-size:10px;color:var(--text3)">${(S.diagrams||[]).length}</span></div>
+      <div class="sl-sec sl-rail-hide"><span>Flows (${esc(S.project.code)})</span><button type="button" class="btn btn-s btn-xs" id="fl-left-new-flow" style="min-height:22px;padding:0 7px;font-size:10.5px">${ico('plus',11)} Flow</button></div>
       ${(S.diagrams||[]).length?(S.diagrams||[]).map(d=>`<div class="sl-nav-item sl-rail-hide ${S.diagram?.id===d.id?'on':''}" data-fl-sw="${d.id}" title="${esc(d.title||'Walkthrough')}">${ico('flow',14)}<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.title||'Walkthrough')}</span><button type="button" class="btn btn-g btn-sm" data-fl-ren="${d.id}" style="min-height:20px;padding:0 4px;font-size:11px;opacity:.7" title="Rename flow">✎</button></div>`).join(''):'<div class="sc-empty sl-rail-hide" style="padding:4px 10px;font-size:11px;color:var(--text3)">No flows yet — click +</div>'}
       <div class="sl-sec sl-rail-hide"><span>Projects</span></div>
       <button type="button" class="btn btn-s btn-sm sl-rail-hide" id="fl-my-projs" style="width:100%;justify-content:flex-start;margin-bottom:4px">${ico('layers',14)} My Projects</button>
@@ -4813,7 +4904,7 @@ function renderFlows(){
     </nav>
     <div class="fl-fab-menu" id="fl-fab-menu"></div>
     <div class="fl-zoom"><button type="button" class="btn btn-g" id="fl-fit" title="Fit to screen (0)">${ico('fit',14)}</button><button type="button" class="btn btn-g" id="fl-zout">−</button><button type="button" class="btn btn-g" id="fl-zreset">100%</button><button type="button" class="btn btn-g" id="fl-zin">+</button></div>
-    <div class="fl-tr"><button type="button" class="btn btn-g btn-sm" id="fl-layers" title="Layers">${ico('layers',13)} Layers</button><span style="width:1px;height:18px;background:var(--line);margin:2px 2px"></span><button type="button" class="btn btn-g btn-sm" id="fl-snap" title="Snapshots">${ico('clock',13)} Snapshots</button><span style="width:1px;height:18px;background:var(--line);margin:2px 2px"></span><span class="m3-split" id="fl-exp-imp-split" style="margin:0;min-height:28px"><button type="button" class="m3-split-main" id="fl-print" style="padding:4px 10px;font-size:12px" title="Export Flow">${ico('download',13)} Export</button><span class="m3-split-sep"></span><button type="button" class="m3-split-more" id="fl-imp-md" style="padding:4px 10px;font-size:12px" title="Import Markdown">${ico('upload',13)} Import</button></span><input type="file" id="fl-imp-md-in" accept=".md,.markdown,text/markdown,text/plain" hidden/></div>
+    <div class="fl-tr"><button type="button" class="btn btn-g btn-sm" id="fl-layers" title="Layers">${ico('layers',13)} Layers</button><span style="width:1px;height:18px;background:var(--line);margin:2px 2px"></span><button type="button" class="btn btn-g btn-sm" id="fl-snap" title="Snapshots">${ico('clock',13)} Snapshots</button><span style="width:1px;height:18px;background:var(--line);margin:2px 2px"></span><span class="m3-split" id="fl-exp-imp-split" style="margin:0;min-height:28px"><button type="button" class="m3-split-main" id="fl-print" style="padding:4px 10px;font-size:12px" title="Share &amp; Export Flow">${ico('share',13)} Share</button><span class="m3-split-sep"></span><button type="button" class="m3-split-more" id="fl-imp-md" style="padding:4px 10px;font-size:12px" title="Import Markdown or draw.io">${ico('upload',13)} Import</button></span><input type="file" id="fl-imp-md-in" accept=".md,.markdown,.drawio,.xml,text/markdown,text/xml,application/xml,text/plain" hidden/></div>
     ${flow.hideChrome?`<button type="button" class="btn btn-p btn-sm fl-show-ui" id="fl-show-ui" title="Show toolbars">${ico('eye',14)} Show Toolbars</button>`:''}
     <button type="button" class="fl-sub-float-btn" id="fl-sub-float" title="Sub-tasks in this Flow"></button>
     <div class="fl-sub-float-pop" id="fl-sub-pop" hidden></div>
@@ -4826,6 +4917,7 @@ function renderFlows(){
   </div>`;
 
   const createNewFlow=async()=>{const t=prompt('Walkthrough name','Walkthrough '+(S.diagrams.length+1));if(!t)return;const d={id:uid('flow'),projectId:S.project.id,title:t.trim(),locked:true,viewport:{panX:40,panY:40,zoom:1}};await dbPut('diagrams',d);await dbPut('layers',{id:uid('layer'),diagramId:d.id,projectId:S.project.id,name:'Main process',visible:true,order:0});await dbPut('layers',{id:uid('layer'),diagramId:d.id,projectId:S.project.id,name:'Ink / Sketch',visible:true,order:1,isInkLayer:true});await refreshFlow(d.id);await refreshSnapshots();await saveUI();renderFlows()};
+  root.querySelector('#fl-left-new-flow')?.addEventListener('click',()=>{S.drawerOpen=false;createNewFlow()});
   root.querySelector('#fl-side-bd')?.addEventListener('click',()=>{S.drawerOpen=false;renderFlows()});
   root.querySelector('#fl-all-flows-btn')?.addEventListener('click',()=>{S.drawerOpen=false;openAllFlowsModal()});
   root.querySelector('#fl-all-add')?.addEventListener('click',e=>{
@@ -4899,7 +4991,7 @@ function renderFlows(){
   root.querySelector('#fl-g-data').onclick=e=>openGroup(e,'Data & Documents',[['database','Database'],['disk','Disk Storage'],['doc_tagged','Tagged Doc'],['doc_multi','Multi Docs'],['manual_file','Manual File']]);
   root.querySelector('#fl-g-annotate').onclick=e=>{
     e.stopPropagation();
-    openFlFabMenu(e.currentTarget,'Annotate',`<div class="fl-fab-grid"><button type="button" class="fl-fab-opt" data-kind="sticky">${flowElThumb('sticky')}<span>Sticky</span></button><button type="button" class="fl-fab-opt" data-kind="text">${flowElThumb('text')}<span>Text</span></button><button type="button" class="fl-fab-opt" data-kind="line">${flowElThumb('line')}<span>Line</span></button><button type="button" class="fl-fab-opt" id="ann-img">${flowElThumb('image')}<span>Image</span></button></div>`,m=>{
+    openFlFabMenu(e.currentTarget,'Annotate',`<div class="fl-fab-grid"><button type="button" class="fl-fab-opt" data-kind="sticky">${flowElThumb('sticky')}<span>Sticky</span></button><button type="button" class="fl-fab-opt" data-kind="text">${flowElThumb('text')}<span>Text</span></button><button type="button" class="fl-fab-opt" data-kind="line">${flowElThumb('line')}<span>Line</span></button><button type="button" class="fl-fab-opt" data-kind="website">${flowElThumb('website')}<span>Website URL</span></button><button type="button" class="fl-fab-opt" id="ann-img">${flowElThumb('image')}<span>Image</span></button></div>`,m=>{
       m.querySelectorAll('[data-kind]').forEach(x=>x.onclick=()=>{fabMenu.classList.remove('open');addFlowEl(x.dataset.kind)});
       m.querySelector('#ann-img')?.addEventListener('click',()=>{fabMenu.classList.remove('open');root.querySelector('#fl-img-in').click()});
     });
@@ -4914,7 +5006,7 @@ function renderFlows(){
   };
   root.querySelector('#fl-undo').onclick=()=>{if(!lockedGuard())undoFlow()};root.querySelector('#fl-redo').onclick=()=>{if(!lockedGuard())redoFlow()};root.querySelector('#fl-del').onclick=()=>{if(!lockedGuard())delSelected()};
   root.querySelector('#fl-imp-md').onclick=()=>root.querySelector('#fl-imp-md-in').click();
-  root.querySelector('#fl-imp-md-in').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;await importMarkdownToFlow(await f.text(),f.name);e.target.value=''};
+  root.querySelector('#fl-imp-md-in').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;const txt=await f.text();if(/\.(drawio|xml)$/i.test(f.name)||/<(mxfile|mxGraphModel)\b/i.test(txt))await importDrawioToFlow(txt,f.name);else await importMarkdownToFlow(txt,f.name);e.target.value=''};
   root.querySelector('#fl-layers').onclick=e=>{e.stopPropagation();openLayersDock()};root.querySelector('#fl-snap').onclick=e=>{e.stopPropagation();openSnapsDock()};root.querySelector('#fl-print').onclick=e=>{e.stopPropagation();openPrintDock()};
   root.querySelector('#fl-hide-ui')?.addEventListener('click',()=>{flow.hideChrome=true;renderFlows()});
   root.querySelector('#fl-show-ui')?.addEventListener('click',()=>{flow.hideChrome=false;renderFlows()});
@@ -5143,6 +5235,12 @@ function drawFlow(){
       else if(n.kind==='manual_input'){const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');p.setAttribute('points',`2,${h*0.35} ${w-2},2 ${w-2},${h-2} 2,${h-2}`);p.setAttribute('fill',fill);p.setAttribute('stroke',stroke);p.setAttribute('stroke-width','1.5');g.appendChild(p);label(n.label||'Manual Input',h/2+10)}
       else if(n.kind==='event'){const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');const pts=[];for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;pts.push(`${w/2+Math.cos(a)*(w/2-3)},${h/2+Math.sin(a)*(h/2-3)}`)}p.setAttribute('points',pts.join(' '));p.setAttribute('fill',fill);p.setAttribute('stroke',stroke);p.setAttribute('stroke-width','1.5');g.appendChild(p);label(n.label||'Event',h/2+4)}
     }else if(n.kind==='image'&&n.imageData){const img=document.createElementNS('http://www.w3.org/2000/svg','image');img.setAttribute('href',n.imageData);img.setAttribute('width',w);img.setAttribute('height',h);g.appendChild(img)}
+    else if(n.kind==='website'){
+      const fo=document.createElementNS('http://www.w3.org/2000/svg','foreignObject');fo.setAttribute('width',w);fo.setAttribute('height',h);
+      const url=n.url||'';
+      fo.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml" class="ncard ${isSel?'sel':''}" style="${n.color?'background:'+esc(n.color):'background:#E8F3F3'};border-color:#2E8B8B"><div style="display:flex;align-items:flex-start;gap:6px"><span style="font-size:16px;line-height:1.1">🌐</span><div style="min-width:0;flex:1"><div class="t" style="white-space:pre-wrap;${n.textColor?'color:'+esc(n.textColor):''}">${esc(n.label||'Website')}</div>${url?`<div style="font-size:10.5px;color:#006A6A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px;text-decoration:underline">${esc(url)}</div>`:''}</div></div><div class="f"><span>Website</span><span>${url?'↗':''}</span></div></div>`;
+      g.appendChild(fo);
+    }
     else{
       const fo=document.createElementNS('http://www.w3.org/2000/svg','foreignObject');fo.setAttribute('width',w);fo.setAttribute('height',h);
       const badges=(n.indicators||[]).map(i=>`<span class="pill ${i.type==='control'?'pill-g':i.type==='weakness'?'pill-r':i.type==='risk'?'pill-o':'pill-b'}" style="font-size:10px;padding:1px 6px">${esc(i.ref||i.type)}</span>`).join(' ');
@@ -5174,7 +5272,7 @@ async function addFlowEl(kind,extra={}){
   const svg=document.getElementById('fl-svg');const cw=svg?.clientWidth||800,ch=svg?.clientHeight||500;
   const cx=Math.round(((cw/2-flow.panX)/flow.zoom-90+(S.nodes.length%4)*25)/10)*10;
   const cy=Math.round(((ch/2-flow.panY)/flow.zoom-45+(S.nodes.length%3)*25)/10)*10;
-  const presets={step:{kind:'step',label:'Process step',w:200,h:90},system:{kind:'system',label:'System',w:200,h:90,color:'#E8F3F3',indicators:[{type:'system',ref:'SYS'}]},manual_op:{kind:'manual_op',label:'Manual Operation',w:180,h:80,color:'#FCEBDD'},manual_input:{kind:'manual_input',label:'Manual Input',w:180,h:70,color:'#E6F4EC'},event:{kind:'event',label:'Event',w:140,h:80,color:'#EFEAF8'},swimlane:{kind:'swimlane',label:'Department / Role',w:420,h:240,color:'rgba(46,139,139,0.04)'},database:{kind:'database',label:'Database',w:140,h:100,color:'#E8F3F3'},disk:{kind:'disk',label:'Disk Storage',w:140,h:90,color:'#E6F4EC'},doc_tagged:{kind:'doc_tagged',label:'Tagged Doc',w:150,h:100,color:'#FDF6D8'},doc_multi:{kind:'doc_multi',label:'Multi Docs',w:150,h:110,color:'#E8F3F3'},manual_file:{kind:'manual_file',label:'Manual File',w:140,h:100,color:'#FCEBDD'},sticky:{kind:'sticky',label:'Note…',w:160,h:90,color:NOTE_COLORS[S.nodes.length%NOTE_COLORS.length],fontSize:13},text:{kind:'text',label:'Text label',w:120,h:34,color:'transparent',textColor:'#22252A',fontSize:16},line:{kind:'line',label:'Line',w:180,h:12,color:'#22252A'},shape:{kind:'shape',label:extra.label||'Shape',w:extra.w||140,h:extra.h||70,color:extra.color||'#E8F3F3',shape:extra.shape||'rect'},todo:{kind:'todo',label:'To-Do list',w:220,h:140,color:'#FFFFFF',todos:[{id:uid('td'),text:'New action',done:false,tags:[],taskId:null}]}};
+  const presets={step:{kind:'step',label:'Process step',w:200,h:90},system:{kind:'system',label:'System',w:200,h:90,color:'#E8F3F3',indicators:[{type:'system',ref:'SYS'}]},manual_op:{kind:'manual_op',label:'Manual Operation',w:180,h:80,color:'#FCEBDD'},manual_input:{kind:'manual_input',label:'Manual Input',w:180,h:70,color:'#E6F4EC'},event:{kind:'event',label:'Event',w:140,h:80,color:'#EFEAF8'},swimlane:{kind:'swimlane',label:'Department / Role',w:420,h:240,color:'rgba(46,139,139,0.04)'},database:{kind:'database',label:'Database',w:140,h:100,color:'#E8F3F3'},disk:{kind:'disk',label:'Disk Storage',w:140,h:90,color:'#E6F4EC'},doc_tagged:{kind:'doc_tagged',label:'Tagged Doc',w:150,h:100,color:'#FDF6D8'},doc_multi:{kind:'doc_multi',label:'Multi Docs',w:150,h:110,color:'#E8F3F3'},manual_file:{kind:'manual_file',label:'Manual File',w:140,h:100,color:'#FCEBDD'},sticky:{kind:'sticky',label:'Note…',w:160,h:90,color:NOTE_COLORS[S.nodes.length%NOTE_COLORS.length],fontSize:13},text:{kind:'text',label:'Text label',w:120,h:34,color:'transparent',textColor:'#22252A',fontSize:16},line:{kind:'line',label:'Line',w:180,h:12,color:'#22252A'},shape:{kind:'shape',label:extra.label||'Shape',w:extra.w||140,h:extra.h||70,color:extra.color||'#E8F3F3',shape:extra.shape||'rect'},website:{kind:'website',label:'Website',url:'https://example.com',w:210,h:90,color:'#E8F3F3'},todo:{kind:'todo',label:'To-Do list',w:220,h:140,color:'#FFFFFF',todos:[{id:uid('td'),text:'New action',done:false,tags:[],taskId:null}]}};
   const node={id:uid('node'),diagramId:S.diagram.id,projectId:S.project.id,layerId,x:cx,y:cy,linked:[],order:S.nodes.length+1,...(presets[kind]||presets.step)};
   await dbPut('nodes',node);await refreshFlow();await refreshWorkspaceData();S.selected=node.id;S.selectedIds=new Set([node.id]);drawFlow();paintMinimap();openNodeDrawer(node);toast('Added');
 }
@@ -5243,6 +5341,7 @@ function openNodeDrawer(node){
     <div class="fl-m3-card">
       <div class="fl-m3-card-title">Content</div>
       <div class="field"><label>Label (multi-line supported)</label><textarea class="ta" id="dn-l" rows="2">${esc(node.label||'')}</textarea></div>
+      ${node.kind==='website'?`<div class="field" style="margin-top:8px"><label>Website URL</label><div style="display:flex;gap:6px"><input class="inp" id="dn-url" value="${esc(node.url||'')}" placeholder="https://example.com" style="flex:1"/><a class="btn btn-s btn-sm" id="dn-url-open" href="${esc(node.url||'#')}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;${node.url?'':'pointer-events:none;opacity:.5'}">Open ↗</a></div></div>`:''}
       ${descHtml}
     </div>
     <div class="fl-m3-card">
@@ -5274,6 +5373,14 @@ function openNodeDrawer(node){
   const save=async(instantOnly=false)=>{
     const cur=live();
     cur.label=body.querySelector('#dn-l').value;
+    const uEl=body.querySelector('#dn-url');
+    if(uEl){
+      let u=uEl.value.trim();
+      if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
+      cur.url=u;
+      const op=body.querySelector('#dn-url-open');
+      if(op){op.href=u||'#';op.style.pointerEvents=u?'auto':'none';op.style.opacity=u?'1':'.5'}
+    }
     const dEl=body.querySelector('#dn-desc');if(dEl)cur.descriptionMd=dEl.value;
     cur.layerId=body.querySelector('#dn-layer').value;
     drawFlow();paintMinimap();
@@ -5287,6 +5394,8 @@ function openNodeDrawer(node){
   };
   body.querySelector('#dn-l').oninput=()=>save(true);
   body.querySelector('#dn-l').onchange=()=>save(false);
+  body.querySelector('#dn-url')?.addEventListener('input',()=>save(true));
+  body.querySelector('#dn-url')?.addEventListener('change',()=>save(false));
   body.querySelector('#dn-desc')?.addEventListener('input',()=>save(true));
   body.querySelector('#dn-desc')?.addEventListener('change',()=>save(false));
   body.querySelector('#dn-layer').onchange=()=>save(false);
@@ -5569,6 +5678,113 @@ function exportFlowToDrawio(){
   const a=document.createElement('a');a.href=u;a.download=(S.diagram.title||'flow').replace(/[^\w\-]+/g,'_')+'.drawio';a.click();
   setTimeout(()=>URL.revokeObjectURL(u),1000);toast('draw.io exported');
 }
+async function importDrawioToFlow(xmlText,fileName){
+  if(!S.project){toast('Select a project first','err');return}
+  const doc=new DOMParser().parseFromString(xmlText,'text/xml');
+  const diagEl=doc.querySelector('diagram');
+  const title=(diagEl?.getAttribute('name')||(fileName||'Imported Flow').replace(/\.(drawio|xml)$/i,'')).trim()||'Imported Flow';
+  const cells=[...doc.querySelectorAll('mxCell')];
+  const vertices=cells.filter(c=>c.getAttribute('vertex')==='1'&&c.getAttribute('id')!=='0'&&c.getAttribute('id')!=='1');
+  if(!vertices.length){toast('No elements found in draw.io file','err');return}
+  const d={id:uid('flow'),projectId:S.project.id,title,locked:false,viewport:{panX:40,panY:40,zoom:1}};
+  await dbPut('diagrams',d);
+  const mainLayerId=uid('layer');
+  await dbPut('layers',{id:mainLayerId,diagramId:d.id,projectId:S.project.id,name:'Main process',visible:true,order:0});
+  await dbPut('layers',{id:uid('layer'),diagramId:d.id,projectId:S.project.id,name:'Ink / Sketch',visible:true,order:1,isInkLayer:true});
+  const idMap=new Map();
+  const stripHtml=s=>String(s||'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').trim();
+  const parseStyle=st=>{const o={};String(st||'').split(';').forEach(p=>{const[k,v]=p.split('=');if(k)o[k.trim()]=v!==undefined?v.trim():true});return o};
+  let ord=1;
+  for(const c of vertices){
+    const rawId=c.getAttribute('id');
+    const stStr=c.getAttribute('style')||'';
+    const st=parseStyle(stStr);
+    const geom=c.querySelector('mxGeometry');
+    const x=parseFloat(geom?.getAttribute('x')||40)||40;
+    const y=parseFloat(geom?.getAttribute('y')||40)||40;
+    const w=Math.max(60,parseFloat(geom?.getAttribute('width')||180)||180);
+    const h=Math.max(30,parseFloat(geom?.getAttribute('height')||80)||80);
+    let label=stripHtml(c.getAttribute('value')||'');
+    let kind='step',shape=undefined,indicators=[];
+    const sh=String(st.shape||'');
+    if(st.swimlane){kind='swimlane'}
+    else if(/cylinder/i.test(sh)){kind='database'}
+    else if(/document/i.test(sh)){kind='doc_tagged'}
+    else if(/hexagon/i.test(sh)){kind='event'}
+    else if(/note/i.test(sh)){kind='sticky'}
+    else if(st.text&&!st.rounded){kind='text'}
+    else if(st.ellipse||/ellipse/i.test(sh)){kind='shape';shape='ellipse'}
+    else if(st.rhombus||/rhombus/i.test(sh)){kind='shape';shape='diamond'}
+    else if(st.rounded&&String(st.arcSize)==='50'){kind='shape';shape='rounded'}
+    else if(st.rounded||!sh){kind='step'}
+    else{
+      kind='step';
+      const tagName=sh.replace(/^mxgraph\./i,'').split('.').pop()||'Shape';
+      label=label?`[${tagName}] ${label}`:`[${tagName}]`;
+      indicators=[{type:'system',ref:tagName.slice(0,14)}];
+    }
+    const color=st.fillColor&&st.fillColor!=='none'?st.fillColor:(st.fillColor==='none'?'transparent':'#FFFFFF');
+    const textColor=st.fontColor||'#22252A';
+    const nid=uid('node');
+    idMap.set(rawId,nid);
+    await dbPut('nodes',{id:nid,diagramId:d.id,projectId:S.project.id,layerId:mainLayerId,kind,shape,label:label||'Step',x,y,w,h,color,textColor,indicators,linked:[],order:ord++});
+  }
+  const edges=cells.filter(c=>c.getAttribute('edge')==='1');
+  for(const e of edges){
+    const s=idMap.get(e.getAttribute('source')),t=idMap.get(e.getAttribute('target'));
+    if(!s||!t)continue;
+    const st=parseStyle(e.getAttribute('style')||'');
+    const lineStyle=st.dashed?(st.dashPattern?'dotted':'dashed'):'solid';
+    const arrowMode=(st.startArrow&&st.startArrow!=='none'&&st.endArrow!=='none')?'two':(st.endArrow==='none'?'none':'one');
+    await dbPut('edges',{id:uid('edge'),diagramId:d.id,projectId:S.project.id,layerId:mainLayerId,fromId:s,toId:t,label:stripHtml(e.getAttribute('value')||''),dash:lineStyle!=='solid',lineStyle,arrowMode,routing:'curve'});
+  }
+  await refreshFlow(d.id);await refreshSnapshots();await refreshWorkspaceData();await saveUI();renderFlows();
+  toast(`Imported ${vertices.length} elements from draw.io`);
+}
+function flowExportRows(){
+  const nodes=visibleNodes().filter(n=>n.kind!=='stroke');
+  const edges=visibleEdges();
+  const nodeMap=new Map(nodes.map(n=>[n.id,n]));
+  const headers=['Order','Type','Label','URL / Link','Description','Connections','Tags / Indicators','Sub-tasks'];
+  const rows=nodes.map((n,i)=>{
+    const out=edges.filter(e=>e.fromId===n.id).map(e=>{const t=nodeMap.get(e.toId);return(t?.label||e.toId)+(e.label?` (${e.label})`:'')}).join('; ');
+    const inds=(n.indicators||[]).map(x=>x.ref||x.type).join(', ');
+    const tds=(n.todos||[]).map(td=>`${td.done?'[x]':'[ ]'} ${td.text}${td.due?' ('+td.due+')':''}`).join('; ');
+    return[n.order||i+1,n.kind||'step',(n.label||'').replace(/\r?\n/g,' '),n.url||'',(n.descriptionMd||'').replace(/\r?\n/g,' '),out,inds,tds];
+  });
+  return{headers,rows};
+}
+function exportFlowToCsv(){
+  if(!S.diagram){toast('No active flow');return}
+  const{headers,rows}=flowExportRows();
+  const csv=[headers,...rows].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const u=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=u;a.download=(S.diagram.title||'flow').replace(/[^\w\-]+/g,'_')+'.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(u),1000);toast('CSV exported');
+}
+function exportFlowToXlsx(){
+  if(!S.diagram){toast('No active flow');return}
+  const{headers,rows}=flowExportRows();
+  const allRows=[headers,...rows];
+  const colName=idx=>{let s='';idx++;while(idx>0){const m=(idx-1)%26;s=String.fromCharCode(65+m)+s;idx=Math.floor((idx-1)/26)}return s};
+  const sheetRows=allRows.map((r,ri)=>`<row r="${ri+1}">${r.map((val,ci)=>`<c r="${colName(ci)}${ri+1}" t="inlineStr"><is><t xml:space="preserve">${_xmlEsc(String(val??''))}</t></is></c>`).join('')}</row>`).join('');
+  const enc=s=>new TextEncoder().encode(s);
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`;
+  const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+  const wb=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${_xmlEsc((S.diagram.title||'Flow').slice(0,31))}" sheetId="1" r:id="rId1"/></sheets></workbook>`;
+  const wbRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`;
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${sheetRows}</sheetData></worksheet>`;
+  const blob=buildZipStore([
+    {name:'[Content_Types].xml',data:enc(ct)},
+    {name:'_rels/.rels',data:enc(rels)},
+    {name:'xl/workbook.xml',data:enc(wb)},
+    {name:'xl/_rels/workbook.xml.rels',data:enc(wbRels)},
+    {name:'xl/worksheets/sheet1.xml',data:enc(sheet)}
+  ]);
+  const u=URL.createObjectURL(new Blob([blob],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  const a=document.createElement('a');a.href=u;a.download=(S.diagram.title||'flow').replace(/[^\w\-]+/g,'_')+'.xlsx';a.click();
+  setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Excel (.xlsx) exported');
+}
 function exportFlowToMermaid(){
   if(!S.diagram){toast('No active flow');return}
   const nodes=visibleNodes().filter(n=>n.kind!=='stroke'),edges=visibleEdges();
@@ -5596,7 +5812,7 @@ function exportFlowToMermaid(){
   const a=document.createElement('a');a.href=u;a.download=(S.diagram.title||'flow').replace(/[^\w\-]+/g,'_')+'.mmd';a.click();
   setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Mermaid exported');
 }
-function openPrintDock(){const dock=document.getElementById('dock-print');document.getElementById('dock-layers')?.classList.remove('open');document.getElementById('dock-snaps')?.classList.remove('open');if(dock.classList.contains('open')){dock.classList.remove('open');return}dock.innerHTML=`<div class="dock-title">Export / Backup</div><div class="dock-item" id="fl-exp-drawio"><div class="dock-meta"><strong>Export draw.io (.drawio)</strong><span>Editable diagram for draw.io</span></div></div><div class="dock-item" id="fl-exp-mmd"><div class="dock-meta"><strong>Export Mermaid (.mmd)</strong><span>Mermaid flowchart syntax</span></div></div><div class="dock-item" id="fl-exp-md"><div class="dock-meta"><strong>Export Markdown (.md)</strong><span>Steps, descriptions &amp; links</span></div></div><div class="dock-item" id="fl-exp-bk"><div class="dock-meta"><strong>Backup This Flow (.json)</strong><span>256-bit encrypted or JSON</span></div></div><div class="dock-item" id="fl-exp-svg"><div class="dock-meta"><strong>Export SVG</strong><span>Vector diagram</span></div></div><div class="dock-item" id="fl-exp-png"><div class="dock-meta"><strong>Export PNG</strong><span>High-res image</span></div></div><div class="dock-title" style="margin-top:6px">Print / PDF</div><div class="dock-item" id="fl-exp-print"><div class="dock-meta"><strong>Print / Save as PDF</strong><span>Landscape default (adjust in print dialog)</span></div></div>`;dock.classList.add('open');dock.querySelector('#fl-exp-drawio').onclick=()=>{dock.classList.remove('open');exportFlowToDrawio()};dock.querySelector('#fl-exp-mmd').onclick=()=>{dock.classList.remove('open');exportFlowToMermaid()};dock.querySelector('#fl-exp-md').onclick=()=>{dock.classList.remove('open');exportFlowToMarkdown()};dock.querySelector('#fl-exp-bk').onclick=()=>{dock.classList.remove('open');openBackupModal('',S.diagram?.id||'')};dock.querySelector('#fl-exp-svg').onclick=()=>{const xml=new XMLSerializer().serializeToString(document.getElementById('fl-svg'));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}));a.download=(S.diagram?.title||'flow')+'.svg';a.click();dock.classList.remove('open')};dock.querySelector('#fl-exp-png').onclick=()=>{const svg=document.getElementById('fl-svg');const xml=new XMLSerializer().serializeToString(svg);const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=(svg.clientWidth||1200)*2;c.height=(svg.clientHeight||800)*2;const ctx=c.getContext('2d');ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(S.diagram?.title||'flow')+'.png';a.click()})};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);dock.classList.remove('open')};dock.querySelector('#fl-exp-print').onclick=()=>{dock.classList.remove('open');setTimeout(()=>window.print(),150)}}
+function openPrintDock(){const dock=document.getElementById('dock-print');document.getElementById('dock-layers')?.classList.remove('open');document.getElementById('dock-snaps')?.classList.remove('open');if(dock.classList.contains('open')){dock.classList.remove('open');return}dock.innerHTML=`<div class="dock-title">Share / Export</div><div class="dock-item" id="fl-exp-csv"><div class="dock-meta"><strong>Export CSV (.csv)</strong><span>Tabular steps &amp; links</span></div></div><div class="dock-item" id="fl-exp-xlsx"><div class="dock-meta"><strong>Export Excel (.xlsx)</strong><span>Spreadsheet workbook</span></div></div><div class="dock-item" id="fl-exp-drawio"><div class="dock-meta"><strong>Export draw.io (.drawio)</strong><span>Editable diagram for draw.io</span></div></div><div class="dock-item" id="fl-exp-mmd"><div class="dock-meta"><strong>Export Mermaid (.mmd)</strong><span>Mermaid flowchart syntax</span></div></div><div class="dock-item" id="fl-exp-md"><div class="dock-meta"><strong>Export Markdown (.md)</strong><span>Steps, descriptions &amp; links</span></div></div><div class="dock-item" id="fl-exp-bk"><div class="dock-meta"><strong>Backup This Flow (.json)</strong><span>256-bit encrypted or JSON</span></div></div><div class="dock-item" id="fl-exp-svg"><div class="dock-meta"><strong>Export SVG</strong><span>Vector diagram</span></div></div><div class="dock-item" id="fl-exp-png"><div class="dock-meta"><strong>Export PNG</strong><span>High-res image</span></div></div><div class="dock-title" style="margin-top:6px">Print / PDF</div><div class="dock-item" id="fl-exp-print"><div class="dock-meta"><strong>Print / Save as PDF</strong><span>Landscape default (adjust in print dialog)</span></div></div>`;dock.classList.add('open');dock.querySelector('#fl-exp-csv').onclick=()=>{dock.classList.remove('open');exportFlowToCsv()};dock.querySelector('#fl-exp-xlsx').onclick=()=>{dock.classList.remove('open');exportFlowToXlsx()};dock.querySelector('#fl-exp-drawio').onclick=()=>{dock.classList.remove('open');exportFlowToDrawio()};dock.querySelector('#fl-exp-mmd').onclick=()=>{dock.classList.remove('open');exportFlowToMermaid()};dock.querySelector('#fl-exp-md').onclick=()=>{dock.classList.remove('open');exportFlowToMarkdown()};dock.querySelector('#fl-exp-bk').onclick=()=>{dock.classList.remove('open');openBackupModal('',S.diagram?.id||'')};dock.querySelector('#fl-exp-svg').onclick=()=>{const xml=new XMLSerializer().serializeToString(document.getElementById('fl-svg'));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}));a.download=(S.diagram?.title||'flow')+'.svg';a.click();dock.classList.remove('open')};dock.querySelector('#fl-exp-png').onclick=()=>{const svg=document.getElementById('fl-svg');const xml=new XMLSerializer().serializeToString(svg);const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=(svg.clientWidth||1200)*2;c.height=(svg.clientHeight||800)*2;const ctx=c.getContext('2d');ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(S.diagram?.title||'flow')+'.png';a.click()})};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);dock.classList.remove('open')};dock.querySelector('#fl-exp-print').onclick=()=>{dock.classList.remove('open');setTimeout(()=>window.print(),150)}}
 function paintMinimap(){const host=document.getElementById('fl-minimap');if(!host)return;const nodes=S.nodes||[];if(!nodes.length){host.innerHTML='<div style="padding:8px;font-size:10px;color:var(--text3);text-align:center">Minimap</div>';return}let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;nodes.forEach(n=>{minX=Math.min(minX,n.x);minY=Math.min(minY,n.y);maxX=Math.max(maxX,n.x+nw(n));maxY=Math.max(maxY,n.y+nh(n))});minX-=40;minY-=40;maxX+=40;maxY+=40;const bw=Math.max(1,maxX-minX),bh=Math.max(1,maxY-minY),mw=156,mh=96,sc=Math.min(mw/bw,mh/bh),ox=(mw-bw*sc)/2,oy=(mh-bh*sc)/2,svg=document.getElementById('fl-svg'),cw=svg?.clientWidth||900,ch=svg?.clientHeight||600,vx=-flow.panX/flow.zoom,vy=-flow.panY/flow.zoom,vw=cw/flow.zoom,vh=ch/flow.zoom;host.innerHTML=`<svg viewBox="0 0 ${mw} ${mh}">${nodes.map(n=>`<rect x="${ox+(n.x-minX)*sc}" y="${oy+(n.y-minY)*sc}" width="${Math.max(2,nw(n)*sc)}" height="${Math.max(2,nh(n)*sc)}" rx="1" fill="#2E8B8B" opacity=".5"/>`).join('')}<rect class="mm-view" x="${ox+(vx-minX)*sc}" y="${oy+(vy-minY)*sc}" width="${vw*sc}" height="${vh*sc}"/></svg>`;host.onclick=e=>{const r=host.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width*mw,my=(e.clientY-r.top)/r.height*mh;flow.panX=cw/2-(minX+(mx-ox)/sc)*flow.zoom;flow.panY=ch/2-(minY+(my-oy)/sc)*flow.zoom;drawFlow();paintMinimap()}}
 
 /* ==================== APPLE-STYLE SETTINGS MAP ==================== */
