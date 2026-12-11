@@ -606,6 +606,40 @@ html[data-theme="dark"] .note-toolbar{background:rgba(25,30,30,.92)}
 .ch-label{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.03em;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;min-width:0}
 .ch-field{width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);font-size:12.5px;transition:border-color .15s,box-shadow .15s}
 .ch-field:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-s)}
+/* M3 Circular Progress Indicator */
+.m3-cpi{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.m3-cpi svg{transform:rotate(-90deg);display:block}
+.m3-cpi-bg{fill:none;stroke:var(--md-surface-high);stroke-width:3.5}
+.m3-cpi-fg{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round;transition:stroke-dashoffset .3s var(--ease)}
+.m3-cpi-lbl{position:absolute;font-size:9.5px;font-weight:800;color:var(--text)}
+/* M3 Carousel (My Projects Starred) */
+.m3-carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:thin}
+.m3-car-card{flex:0 0 min(260px,78vw);scroll-snap-align:start;border-radius:20px;padding:14px 16px;background:linear-gradient(135deg,var(--md-primary-container),var(--md-surface-low));border:1px solid var(--line);box-shadow:var(--md-elev-1);display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.m3-car-card:hover{transform:translateY(-2px);box-shadow:var(--md-elev-2);border-color:var(--accent)}
+/* Inline Element Reference Label */
+.note-editor .note-el-ref{display:inline-flex;align-items:center;gap:4px;background:var(--md-secondary-container);color:var(--md-on-secondary-container);border:1px solid rgba(0,106,106,.22);border-radius:9999px;padding:1px 9px;font-size:12px;font-weight:600;margin:0 2px;cursor:pointer;user-select:none;vertical-align:baseline}
+.note-editor .note-el-ref:hover{background:var(--md-primary-container);color:var(--md-on-primary-container)}
+/* Notion/Loop Database Block */
+.note-db-block{margin:12px 0;border:1px solid var(--line);border-radius:16px;background:var(--md-surface);box-shadow:var(--md-elev-1);overflow:hidden;user-select:text}
+.ndb-head{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--md-surface-low);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ndb-title{font-size:13.5px;font-weight:800;border:none;background:transparent;color:var(--text);min-width:110px;flex:1;outline:none;padding:2px 4px;border-radius:6px}
+.ndb-title:focus{background:var(--card);box-shadow:0 0 0 2px var(--accent-s)}
+.ndb-views{display:inline-flex;padding:2px;border-radius:9999px;background:var(--md-surface-med);border:1px solid var(--line);gap:2px}
+.ndb-views button{padding:3px 9px;border-radius:9999px;font-size:11px;font-weight:700;color:var(--text2)}
+.ndb-views button.on{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
+.ndb-bar{display:flex;align-items:center;gap:6px;padding:7px 12px;border-bottom:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+.ndb-scroll{overflow-x:auto;max-height:380px}
+.ndb-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.ndb-tbl th{position:sticky;top:0;z-index:2;background:var(--md-surface-med);border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;font-weight:700;font-size:11.5px;color:var(--text2);white-space:nowrap}
+.ndb-tbl td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:5px 8px;vertical-align:middle;min-width:95px}
+.ndb-tbl tr:hover td{background:var(--hover)}
+.ndb-cell-in{width:100%;border:none;background:transparent;font-size:12.5px;color:var(--text);outline:none;padding:2px 4px;border-radius:6px}
+.ndb-cell-in:focus{background:var(--md-surface-low);box-shadow:0 0 0 2px var(--accent-s)}
+.ndb-board{display:flex;gap:10px;padding:12px;overflow-x:auto;align-items:flex-start}
+.ndb-col{flex:0 0 210px;background:var(--md-surface-low);border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;gap:6px}
+.ndb-col-hd{font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;padding:2px 4px}
+.ndb-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;padding:12px}
+.ndb-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:5px;box-shadow:var(--md-elev-1)}
 @media(max-width:760px){
   .toast-h{bottom:164px}
   .fl-ink-bar{bottom:112px}
@@ -836,7 +870,7 @@ function projectLatestStage(p){
   return cur?cur.name:(p?.status||'active');
 }
 
-const APP_VER={significant:5,major:11,minor:0,build:'20261210.21'};
+const APP_VER={significant:6,major:0,minor:0,build:'20261211.01'};
 const APP_VERSION=`${APP_VER.significant}.${APP_VER.major}.${APP_VER.minor}`;
 const APP_BUILD=APP_VER.build;
 const appVersionLabel=()=>`v${APP_VERSION}`;
@@ -1619,17 +1653,142 @@ async function openRecycleBinModal(){
   m.querySelector('#rb-empty')?.addEventListener('click',()=>confirmAction('Empty Recycle Bin','Permanently delete everything in the Recycle Bin? This cannot be undone.',async()=>{await emptyBin();await refreshWorkspaceData();syncChrome();close();render();toast('Recycle Bin emptied')},'Empty Bin'));
 }
 
+function m3CircularProgress(pct,size=34){
+  const p=Math.max(0,Math.min(100,Math.round(pct||0)));
+  const r=13,c=2*Math.PI*r,off=c-(p/100)*c;
+  return`<span class="m3-cpi" style="width:${size}px;height:${size}px" title="${p}% completed"><svg width="${size}" height="${size}" viewBox="0 0 34 34"><circle class="m3-cpi-bg" cx="17" cy="17" r="${r}"/><circle class="m3-cpi-fg" cx="17" cy="17" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><span class="m3-cpi-lbl">${p}%</span></span>`;
+}
+function projectProgressPct(pid){
+  const list=(S.allTasks||[]).filter(t=>t.projectId===pid);
+  if(!list.length)return 0;
+  return Math.round((list.filter(isTaskDone).length/list.length)*100);
+}
+
+function shortcutKey(sc){return typeof sc==='string'?sc:(sc?.key||sc?.id||'')}
+function isShortcutPinned(key){return(S.settings.shortcuts||[]).some(sc=>shortcutKey(sc)===key)}
+async function toggleShortcutPin(entry){
+  const list=[...(S.settings.shortcuts||[])];
+  const key=shortcutKey(entry);
+  const idx=list.findIndex(sc=>shortcutKey(sc)===key);
+  if(idx>=0){list.splice(idx,1);toast('Unpinned from Shortcuts')}
+  else{
+    if(list.length>=15){toast('Shortcuts limit is 15 items');return}
+    list.push(typeof entry==='string'?entry:{key,id:entry.id,kind:entry.kind,label:entry.label,projectId:entry.projectId,objectId:entry.objectId,objectType:entry.objectType,selector:entry.selector||''});
+    toast('Pinned to Shortcuts');
+  }
+  S.settings.shortcuts=list;await saveSettings();
+  if(S.module==='workspace')renderWorkspace();else if(S.module==='flows')renderFlows();
+}
+async function jumpToShortcut(sc){
+  if(typeof sc==='string'){const t=S.allTasks.find(x=>x.id===sc);if(t)await jumpToAction(t);return}
+  if(sc.objectType==='flow'){
+    if(sc.id&&sc.kind==='el-flow-step')await jumpToFlowNode(sc.projectId,sc.objectId,sc.id);
+    else{
+      const p=S.projects.find(x=>x.id===sc.projectId);if(p)S.project=p;
+      S.module='flows';await saveUI();await refreshFlow(sc.objectId);render();
+    }
+    return;
+  }
+  const t=S.allTasks.find(x=>x.id===(sc.objectId||sc.id));
+  if(!t){toast('Pinned item not found');return}
+  await jumpToAction(t);
+  if(sc.selector){
+    setTimeout(()=>{
+      const el=document.querySelector('#dt-ed '+sc.selector);
+      if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1500)}
+    },120);
+  }
+}
+
+async function getUnifiedElementIndex(){
+  const allDiags=await dbAll('diagrams');
+  const allNodes=await dbAll('nodes');
+  const projMap=new Map((S.projects||[]).map(p=>[p.id,p]));
+  const diagMap=new Map(allDiags.map(d=>[d.id,d]));
+  const items=[];
+  for(const p of (S.projects||[])){
+    items.push({key:'proj:'+p.id,id:p.id,group:'project',kind:'project',badge:'Project',pill:'pill-n',label:`${p.code} — ${p.title}`,sub:projectLatestStage(p),projectId:p.id,objectId:p.id,objectType:'project',hay:`${p.code} ${p.title} ${p.status}`.toLowerCase(),obj:p});
+  }
+  for(const d of allDiags){
+    const p=projMap.get(d.projectId);
+    items.push({key:'flow:'+d.id,id:d.id,group:'object',kind:'flow',badge:'Flow',pill:'pill-p',label:d.title||'Walkthrough Flow',sub:(p?.code||'')+' · Flow',projectId:d.projectId,objectId:d.id,objectType:'flow',hay:`${d.title} ${p?.code||''} ${p?.title||''} flow`.toLowerCase(),obj:d});
+  }
+  const tmp=document.createElement('div');
+  for(const t of (S.allTasks||[])){
+    const p=projMap.get(t.projectId);
+    const isSub=!!t.parentTaskId;
+    const rawHtml=t.richHtml?t.richHtml.replace(/<[^>]+>/g,' '):'';
+    const body=(t.fields?.notes||rawHtml).replace(/\s+/g,' ').trim();
+    const sub=(p?.code||'')+' · '+(t.fields?.status||'');
+    if(isSub){
+      items.push({key:t.id,id:t.id,group:'element',kind:'el-subtask',badge:'Sub-task',pill:'pill-o',label:t.title||'Sub-task',sub:(p?.code||'')+' · Sub-task',projectId:t.projectId,objectId:t.id,objectType:'note',selector:'',hay:`${t.title} ${sub} subtask`.toLowerCase(),obj:t});
+    }else{
+      items.push({key:t.id,id:t.id,group:'object',kind:t.isNote?'note':'action',badge:t.isNote?'Note':'Action',pill:t.isNote?'pill-g':'pill-b',label:t.title||'Untitled',sub,body,projectId:t.projectId,objectId:t.id,objectType:'note',hay:[t.title,sub,t.fields?.owner,t.fields?.tags,body,p?.title].join(' ').toLowerCase(),obj:t});
+    }
+    if(t.richHtml){
+      tmp.innerHTML=t.richHtml;
+      tmp.querySelectorAll('.note-db-block').forEach((db,idx)=>{
+        let title='Database Block';try{const d=JSON.parse(db.getAttribute('data-db-json')||'{}');if(d.title)title=d.title}catch{}
+        const dbId=db.getAttribute('data-db-id')||('db_'+idx);
+        const sel=db.getAttribute('data-db-id')?`.note-db-block[data-db-id="${db.getAttribute('data-db-id')}"]`:`.note-db-block`;
+        items.push({key:`db:${t.id}:${dbId}`,id:dbId,group:'element',kind:'el-database',badge:'Database',pill:'pill-b',label:title,sub:(p?.code||'')+' · '+(t.title||'Note'),projectId:t.projectId,objectId:t.id,objectType:'note',selector:sel,hay:`${title} database ${t.title} ${p?.code||''}`.toLowerCase(),obj:t});
+      });
+      tmp.querySelectorAll('.note-timeline').forEach((tl,idx)=>{
+        const lbls=[...tl.querySelectorAll('.note-tl-lbl')].map(x=>x.textContent.trim()).filter(Boolean).join(' → ')||'Timeline';
+        items.push({key:`tl:${t.id}:${idx}`,id:`tl_${idx}`,group:'element',kind:'el-timeline',badge:'Timeline',pill:'pill-b',label:lbls,sub:(p?.code||'')+' · '+(t.title||'Note'),projectId:t.projectId,objectId:t.id,objectType:'note',selector:`.note-timeline`,hay:`${lbls} timeline ${t.title} ${p?.code||''}`.toLowerCase(),obj:t});
+      });
+      tmp.querySelectorAll('table').forEach((tbl,idx)=>{
+        const th=[...tbl.querySelectorAll('th')].map(x=>x.textContent.trim()).filter(Boolean).join(', ')||'Table';
+        items.push({key:`tbl:${t.id}:${idx}`,id:`tbl_${idx}`,group:'element',kind:'el-table',badge:'Table',pill:'pill-n',label:th,sub:(p?.code||'')+' · '+(t.title||'Note'),projectId:t.projectId,objectId:t.id,objectType:'note',selector:`table`,hay:`${th} table ${t.title} ${p?.code||''}`.toLowerCase(),obj:t});
+      });
+      tmp.querySelectorAll('ul,ol').forEach((lst,idx)=>{
+        const first=lst.querySelector('li')?.textContent?.trim();
+        if(!first)return;
+        items.push({key:`lst:${t.id}:${idx}`,id:`lst_${idx}`,group:'element',kind:'el-list',badge:'List',pill:'pill-n',label:first.slice(0,60),sub:(p?.code||'')+' · '+(t.title||'Note'),projectId:t.projectId,objectId:t.id,objectType:'note',selector:lst.tagName.toLowerCase(),hay:`${lst.textContent} list ${t.title} ${p?.code||''}`.toLowerCase(),obj:t});
+      });
+    }
+  }
+  for(const n of allNodes){
+    if(!n.label||n.kind==='stroke')continue;
+    const p=projMap.get(n.projectId),dg=diagMap.get(n.diagramId);
+    items.push({key:'node:'+n.id,id:n.id,group:'element',kind:'el-flow-step',badge:n.kind||'step',pill:'pill-p',label:(n.label||'Step').split('\n')[0],sub:(p?.code||'')+' · '+(dg?.title||'Flow'),projectId:n.projectId,objectId:n.diagramId,objectType:'flow',selector:'',hay:`${n.label} ${n.kind} ${dg?.title||''} ${p?.code||''}`.toLowerCase(),obj:n});
+  }
+  return items;
+}
+
 async function openQuickJump(){
   const back=document.getElementById('cmd-back'),inp=document.getElementById('cmd-in'),listEl=document.getElementById('cmd-list');
   back.hidden=false;inp.value='';inp.focus();
-  const items=[
-    ...S.allTasks.map(t=>{const p=S.projects.find(x=>x.id===t.projectId);const rawHtml=t.richHtml?t.richHtml.replace(/<[^>]+>/g,' '):'';const body=(t.fields?.notes||rawHtml).replace(/\s+/g,' ').trim();const sub=(p?.code||'')+' · '+(t.fields?.status||'');return{kind:t.isNote?'note':'action',title:t.title||'Untitled',sub,body,hay:[t.title,sub,t.fields?.owner,t.fields?.tags,body,rawHtml,p?.title].join(' ').toLowerCase(),obj:t}}),
-    ...S.allNodes.filter(n=>n.label).map(n=>{const p=S.projects.find(x=>x.id===n.projectId);const sub=(p?.code||'')+' · Flow '+n.kind;return{kind:'node',title:n.label,sub,body:'',hay:[n.label,sub,p?.title].join(' ').toLowerCase(),obj:n}})
-  ];
-  let idx=0,filtered=items.slice(0,25);
-  const paint=()=>{const q=inp.value.trim().toLowerCase();listEl.innerHTML=filtered.length?filtered.map((it,i)=>{let sub=it.sub;if(q&&it.body&&!it.title.toLowerCase().includes(q)){const pos=it.body.toLowerCase().indexOf(q);if(pos>=0)sub+=' — "'+it.body.slice(Math.max(0,pos-18),pos+40)+'…"'}return`<div class="cmd-item ${i===idx?'on':''}" data-ci="${i}"><span class="pill ${it.kind==='action'?'pill-b':it.kind==='note'?'pill-g':'pill-p'}">${it.kind}</span><span class="cm-t">${esc(it.title)}</span><span class="cm-s">${esc(sub)}</span></div>`}).join(''):'<div style="padding:16px;color:var(--text3);text-align:center">No matches</div>';listEl.querySelectorAll('.cmd-item').forEach(el=>el.onclick=()=>go(+el.dataset.ci))};
-  const go=async i=>{const it=filtered[i];if(!it)return;back.hidden=true;if(it.kind==='node')await jumpToFlowNode(it.obj.projectId,it.obj.diagramId,it.obj.id);else await jumpToAction(it.obj)};
-  inp.oninput=()=>{const q=inp.value.trim().toLowerCase();filtered=(q?items.filter(x=>x.hay.includes(q)):items).slice(0,25);idx=0;paint()};
+  let grpFilter='all';
+  const items=await getUnifiedElementIndex();
+  let idx=0,filtered=items.slice(0,30);
+  const paint=()=>{
+    const q=inp.value.trim().toLowerCase();
+    filtered=items.filter(x=>(grpFilter==='all'||x.group===grpFilter)&&(!q||x.hay.includes(q))).slice(0,30);
+    if(idx>=filtered.length)idx=Math.max(0,filtered.length-1);
+    const chips=`<div style="display:flex;gap:4px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--md-surface-low)">
+      ${[['all','All'],['object','Objects'],['element','Elements'],['project','Projects']].map(([k,l])=>`<button type="button" class="btn ${grpFilter===k?'btn-p':'btn-g'} btn-sm" data-qj-f="${k}" style="min-height:26px;padding:0 10px;font-size:11.5px">${l}</button>`).join('')}
+    </div>`;
+    const rows=filtered.length?filtered.map((it,i)=>{
+      const pinned=it.group!=='project'&&isShortcutPinned(it.key);
+      return`<div class="cmd-item ${i===idx?'on':''}" data-ci="${i}">
+        <span class="pill ${it.pill}">${esc(it.badge)}</span>
+        <span class="cm-t">${esc(it.label)}</span>
+        <span class="cm-s">${esc(it.sub)}</span>
+        ${it.group!=='project'?`<button type="button" class="btn btn-g btn-sm" data-qj-pin="${i}" title="${pinned?'Unpin from Shortcuts':'Pin to Shortcuts'}" style="min-height:24px;padding:0 6px;color:${pinned?'var(--orange)':'var(--text3)'}">${pinned?'★':'☆'}</button>`:''}
+      </div>`;
+    }).join(''):'<div style="padding:16px;color:var(--text3);text-align:center">No matches</div>';
+    listEl.innerHTML=chips+rows;
+    listEl.querySelectorAll('[data-qj-f]').forEach(b=>b.onclick=e=>{e.stopPropagation();grpFilter=b.dataset.qjF;idx=0;paint()});
+    listEl.querySelectorAll('[data-qj-pin]').forEach(b=>b.onclick=async e=>{e.stopPropagation();const it=filtered[+b.dataset.qjPin];if(!it)return;await toggleShortcutPin(it);paint()});
+    listEl.querySelectorAll('.cmd-item').forEach(el=>el.onclick=()=>go(+el.dataset.ci));
+  };
+  const go=async i=>{
+    const it=filtered[i];if(!it)return;back.hidden=true;
+    if(it.group==='project'){S.wsProj=it.id;S.project=it.obj;S.module='workspace';await saveUI();render();return}
+    await jumpToShortcut(it);
+  };
+  inp.oninput=()=>{idx=0;paint()};
   inp.onkeydown=e=>{if(e.key==='Escape')back.hidden=true;else if(e.key==='ArrowDown'){e.preventDefault();idx=Math.min(filtered.length-1,idx+1);paint()}else if(e.key==='ArrowUp'){e.preventDefault();idx=Math.max(0,idx-1);paint()}else if(e.key==='Enter'){e.preventDefault();go(idx)}};
   back.onclick=e=>{if(e.target===back)back.hidden=true};paint();
 }
@@ -1652,15 +1811,20 @@ async function deleteProjectCascade(id){
 function openProjectManager(){
   let filter='all';
   const unlockedIds=new Set();
-  const{m,close}=openModal('Manage Projects',`
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+  const{m,close}=openModal('My Projects',`
+    <div id="pm-car-wrap" style="margin-bottom:14px"></div>
+    <div style="height:1px;background:var(--line);margin:8px 0 12px"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
       <div class="seg-sw" id="pm-sw" role="tablist">
         <button type="button" role="tab" data-pmf="all" class="on">All</button>
         <button type="button" role="tab" data-pmf="active">Active</button>
         <button type="button" role="tab" data-pmf="not-started">Not Started</button>
-        <button type="button" role="tab" data-pmf="closed">Closed</button>
+        <button type="button" role="tab" data-pmf="closed">Completed</button>
       </div>
-      <button type="button" class="btn btn-p btn-sm" id="pm-new">${ico('plus',13)} New Project</button>
+      <div style="display:flex;gap:6px">
+        <button type="button" class="btn btn-s btn-sm" id="pm-view-all-hub" title="Filter Hubs to show all projects">Show All in Hubs</button>
+        <button type="button" class="btn btn-p btn-sm" id="pm-new">${ico('plus',13)} New Project</button>
+      </div>
     </div>
     <div id="pm-add-box" class="set-inset-group" hidden style="padding:12px;margin-bottom:12px;background:var(--md-surface)">
       <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px">Add New Project</div>
@@ -1668,16 +1832,16 @@ function openProjectManager(){
         <input class="inp" id="pm-add-code" placeholder="Code (e.g. 2026-FIN-01)" style="width:140px;min-height:34px"/>
         <input class="inp" id="pm-add-title" placeholder="Project Title" style="flex:1;min-width:160px;min-height:34px"/>
         <input type="date" class="inp" id="pm-add-target" value="${dayOff(30)}" style="width:136px;min-height:34px"/>
-        <select class="sel" id="pm-add-st" style="width:120px;min-height:34px"><option value="active">Active</option><option value="not-started">Not Started</option><option value="on-hold">On hold</option><option value="closed">Closed</option></select>
+        <select class="sel" id="pm-add-st" style="width:120px;min-height:34px"><option value="active">Active</option><option value="not-started">Not Started</option><option value="on-hold">On hold</option><option value="closed">Completed</option></select>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end">
         <button type="button" class="btn btn-g btn-sm" id="pm-add-cancel">Cancel</button>
         <button type="button" class="btn btn-p btn-sm" id="pm-add-save">Create Project</button>
       </div>
     </div>
-    <div id="pm-list" style="display:flex;flex-direction:column;gap:10px;max-height:56vh;overflow:auto"></div>
+    <div id="pm-list" style="display:flex;flex-direction:column;gap:10px;max-height:44vh;overflow:auto"></div>
   `,{center:true,hideSave:true});
-  const sh=m.querySelector('.sheet');if(sh){sh.style.width='min(760px,96vw)';sh.style.maxWidth='760px'}
+  const sh=m.querySelector('.sheet');if(sh){sh.style.width='min(820px,96vw)';sh.style.maxWidth='820px'}
 
   const matchFilter=(p,f)=>{
     const st=(p.status||'active').toLowerCase();
@@ -1686,19 +1850,37 @@ function openProjectManager(){
     if(f==='not-started')return st==='not-started'||st==='on-hold';
     return st==='closed'||st==='completed';
   };
-  const stLabel=st=>st==='not-started'?'Not Started':st==='on-hold'?'On Hold':(st==='closed'||st==='completed')?'Closed':'Active';
+  const stLabel=st=>st==='not-started'?'Not Started':st==='on-hold'?'On Hold':(st==='closed'||st==='completed')?'Completed':'Active';
   const stCls=st=>(st==='closed'||st==='completed')?'pill-n':(st==='not-started'||st==='on-hold')?'pill-o':'pill-g';
 
   const paint=()=>{
+    const starred=S.projects.filter(p=>p.starred);
+    const carWrap=m.querySelector('#pm-car-wrap');
+    if(carWrap){
+      carWrap.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><span style="font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--text3)">★ Starred &amp; Pinned Projects (${starred.length})</span></div>`
+        +(starred.length?`<div class="m3-carousel">${starred.map(p=>`<div class="m3-car-card" data-car-open="${p.id}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+            <span class="pill pill-n" style="font-weight:800">${esc(p.code)}</span>
+            <div style="display:flex;align-items:center;gap:6px">
+              ${m3CircularProgress(projectProgressPct(p.id),30)}
+              <button type="button" class="btn btn-g btn-sm" data-pm-star="${p.id}" title="Unstar" style="padding:0 4px;min-height:24px;color:var(--orange)">★</button>
+            </div>
+          </div>
+          <div style="font-size:14px;font-weight:800;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(p.title)}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto">
+            <span class="pill pill-b" style="font-size:10.5px">${esc(projectLatestStage(p))}</span>
+            ${p.targetDate?`<span style="font-size:11px;color:var(--text2)">${ico('cal',10)} ${esc(p.targetDate)}</span>`:''}
+          </div>
+        </div>`).join('')}</div>`:`<div style="padding:10px 14px;border-radius:14px;background:var(--md-surface-low);border:1px dashed var(--line);font-size:12px;color:var(--text3)">Click ☆ on any project below to pin it to your magazine carousel.</div>`);
+    }
     m.querySelectorAll('#pm-sw [data-pmf]').forEach(b=>{
       const f=b.dataset.pmf;const cnt=S.projects.filter(p=>matchFilter(p,f)).length;
-      const lbl=f==='all'?'All':f==='active'?'Active':f==='not-started'?'Not Started':'Closed';
+      const lbl=f==='all'?'All':f==='active'?'Active':f==='not-started'?'Not Started':'Completed';
       b.textContent=`${lbl} (${cnt})`;
     });
     const list=S.projects.filter(p=>matchFilter(p,filter));
     m.querySelector('#pm-list').innerHTML=list.length?list.map(p=>{
-      const isUnl=unlockedIds.has(p.id);
-      const st=(p.status||'active').toLowerCase();
+      const isUnl=unlockedIds.has(p.id),st=(p.status||'active').toLowerCase(),pct=projectProgressPct(p.id);
       return`
       <div class="set-inset-group" style="margin-bottom:0;padding:12px 14px;${isUnl?'border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)':''}" data-pid="${p.id}">
         ${isUnl?`
@@ -1710,12 +1892,14 @@ function openProjectManager(){
               <option value="active" ${p.status==='active'?'selected':''}>Active</option>
               <option value="not-started" ${p.status==='not-started'?'selected':''}>Not Started</option>
               <option value="on-hold" ${p.status==='on-hold'?'selected':''}>On hold</option>
-              <option value="closed" ${p.status==='closed'?'selected':''}>Closed</option>
+              <option value="closed" ${p.status==='closed'||p.status==='completed'?'selected':''}>Completed</option>
             </select>
           </div>`:`
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+            <button type="button" class="btn btn-g btn-sm" data-pm-star="${p.id}" title="${p.starred?'Unstar':'Pin to Carousel'}" style="padding:0 5px;min-height:26px;font-size:15px;color:${p.starred?'var(--orange)':'var(--text3)'}">${p.starred?'★':'☆'}</button>
             <span class="pill pill-n" style="font-weight:800;font-size:12px">${esc(p.code)}</span>
             <strong style="font-size:14px;flex:1;min-width:140px">${esc(p.title)}</strong>
+            ${m3CircularProgress(pct,30)}
             ${p.targetDate?`<span style="font-size:12px;color:var(--text2)">${ico('cal',12)} ${esc(p.targetDate)}</span>`:''}
             <span class="pill ${stCls(st)}">${esc(stLabel(st))}</span>
           </div>`}
@@ -1743,6 +1927,14 @@ function openProjectManager(){
       if(rerender)paint();
       toast('Project saved');
     };
+    m.querySelectorAll('[data-pm-star]').forEach(b=>b.onclick=async e=>{
+      e.stopPropagation();const p=S.projects.find(x=>x.id===b.dataset.pmStar);if(!p)return;
+      p.starred=!p.starred;await dbPut('projects',p);await refreshProjects();paint();
+    });
+    m.querySelectorAll('[data-car-open]').forEach(c=>c.onclick=e=>{
+      if(e.target.closest('button'))return;
+      S.wsProj=c.dataset.carOpen;S.project=S.projects.find(p=>p.id===S.wsProj)||S.project;S.activeId=null;close();refreshFlow();renderWorkspace();
+    });
     m.querySelectorAll('[data-pm-lock]').forEach(b=>b.onclick=async()=>{
       const pid=b.dataset.pmLock;
       if(unlockedIds.has(pid)){await saveInline(pid,false);unlockedIds.delete(pid);paint()}
@@ -1756,6 +1948,7 @@ function openProjectManager(){
     m.querySelectorAll('[data-pm-bk]').forEach(b=>b.onclick=()=>{close();openBackupModal(b.dataset.pmBk)});
     m.querySelectorAll('[data-pm-del]').forEach(b=>b.onclick=()=>{const p=S.projects.find(x=>x.id===b.dataset.pmDel);confirmAction('Delete Project',`Move project <b>${esc(p?.code||'')} ${esc(p?.title||'')}</b> and all its items and flows to Recycle Bin?`,async()=>{await deleteProjectCascade(b.dataset.pmDel);openProjectManager();render();toast('Project moved to Recycle Bin')})});
   };
+  m.querySelector('#pm-view-all-hub').onclick=()=>{S.wsProj='all';S.activeId=null;close();S.module='workspace';saveUI();render()};
   m.querySelectorAll('[data-pmf]').forEach(b=>b.onclick=()=>{filter=b.dataset.pmf;m.querySelectorAll('[data-pmf]').forEach(x=>x.classList.toggle('on',x===b));paint()});
   const addBox=m.querySelector('#pm-add-box');
   m.querySelector('#pm-new').onclick=()=>{addBox.hidden=!addBox.hidden;if(!addBox.hidden)m.querySelector('#pm-add-code').focus()};
@@ -1771,6 +1964,29 @@ function openProjectManager(){
     addBox.hidden=true;paint();if(S.module==='workspace')renderWorkspace();toast('Project added');
   };
   paint();
+}
+
+async function openAllFlowsModal(){
+  const allDiags=await dbAll('diagrams');
+  const byProj=S.projects.map(p=>({proj:p,flows:allDiags.filter(d=>d.projectId===p.id)})).filter(g=>g.flows.length);
+  const{m,close}=openModal('All Flows by Project',`
+    <div style="display:grid;gap:12px;max-height:60vh;overflow:auto">
+      ${byProj.length?byProj.map(g=>`
+        <div class="fl-m3-card">
+          <div class="fl-m3-card-title"><span>${esc(g.proj.code)} — ${esc(g.proj.title)}</span><span class="pill pill-n">${g.flows.length}</span></div>
+          <div style="display:grid;gap:6px">
+            ${g.flows.map(d=>`<div class="dock-item ${S.diagram?.id===d.id?'on':''}" data-af-open="${d.id}" data-af-pid="${g.proj.id}">
+              ${ico('flow',15)}
+              <div class="dock-meta"><strong>${esc(d.title||'Walkthrough')}</strong><span>${d.locked!==false?'Locked':'Unlocked'}</span></div>
+              <button type="button" class="btn btn-s btn-sm">Open ↗</button>
+            </div>`).join('')}
+          </div>
+        </div>`).join(''):'<p style="color:var(--text3);text-align:center;padding:24px 0">No flows created yet.</p>'}
+    </div>`,{center:true,hideSave:true});
+  m.querySelectorAll('[data-af-open]').forEach(el=>el.onclick=async()=>{
+    const p=S.projects.find(x=>x.id===el.dataset.afPid);if(p)S.project=p;
+    close();S.module='flows';await saveUI();await refreshFlow(el.dataset.afOpen);await refreshSnapshots();render();
+  });
 }
 
 function openAllProjectsModal(){
@@ -2020,8 +2236,15 @@ async function renderWorkspace(){
   const detStyle=S.detailWidth?`style="width:${S.detailWidth}px"`:'';
 
   const activeProj=S.wsProj!=='all'?S.projects.find(p=>p.id===S.wsProj):null;
-  const scIds=(S.settings.shortcuts||[]).filter(id=>S.allTasks.some(t=>t.id===id)).slice(0,10);
-  const scTasks=scIds.map(id=>S.allTasks.find(t=>t.id===id)).filter(Boolean);
+  const scList=(S.settings.shortcuts||[]).slice(0,15);
+  const scItems=scList.map((sc,idx)=>{
+    if(typeof sc==='string'){
+      const t=S.allTasks.find(x=>x.id===sc);if(!t)return null;
+      return{idx,key:sc,label:t.title||'Untitled',icoName:t.isNote?'note':'checkSq',active:S.activeId===t.id,sc};
+    }
+    const icoName=sc.objectType==='flow'?'flow':(sc.kind==='el-subtask'?'checkSq':'note');
+    return{idx,key:shortcutKey(sc),label:sc.label||'Pinned item',icoName,active:S.activeId===sc.objectId,sc};
+  }).filter(Boolean);
   let projSummaryHtml='',pDiags=[];
   if(activeProj){
     const ms=activeProj.milestones?.length?activeProj.milestones:defaultMilestones();
@@ -2075,9 +2298,9 @@ async function renderWorkspace(){
       <div class="sl-nav-item ${S.wsView==='memos'?'on':''}" data-wsv="memos" title="Notes">${ico('note',15)}<span class="sl-nav-txt">Notes</span><span class="cnt">${memoCount}</span></div>
       <div class="sl-sec sl-rail-hide"><span>Projects</span></div>
       <div class="m3-split sl-rail-hide">
-        <button type="button" class="m3-split-main ${S.wsProj==='all'?'on':''}" data-wsp="all" title="All Projects">${ico('layers',15)}<span>All Projects</span></button>
+        <button type="button" class="m3-split-main ${S.wsProj==='all'?'on':''}" data-wsp="all" title="My Projects">${ico('layers',15)}<span>My Projects</span></button>
         <span class="m3-split-sep"></span>
-        <button type="button" class="m3-split-more" id="sl-proj-more" title="Manage Projects" aria-label="Manage Projects" style="padding:6px 10px">${ico('settings',14)}</button>
+        <button type="button" class="m3-split-more" id="sl-proj-more" title="My Projects" aria-label="My Projects" style="padding:6px 10px">${ico('settings',14)}</button>
       </div>
       ${recentActiveProjs.map(p=>`<div class="proj-card sl-rail-hide ${S.wsProj===p.id?'on':''}" data-wsp="${p.id}" data-short="${esc((p.code||'PRJ').slice(0,4))}" title="${esc(p.code)}">
         <div class="proj-card-t">${esc(p.code)}</div>
@@ -2086,8 +2309,8 @@ async function renderWorkspace(){
           ${p.targetDate?`<span>${ico('cal',10)} ${esc(p.targetDate)}</span>`:''}
         </div>
       </div>`).join('')}
-      <div class="sl-sec sl-rail-hide" id="sl-sc-toggle" style="cursor:pointer" title="Collapse/Expand Shortcuts"><span style="display:inline-flex;align-items:center;gap:5px">${S.scCollapsed?'▸':'▾'} ${ico('star',13)} Shortcuts</span><span style="font-size:10px;color:var(--text3)">${scTasks.length}/10</span></div>
-      ${S.scCollapsed?'':(scTasks.length?scTasks.map(st=>`<div class="sl-nav-item sl-rail-hide ${S.activeId===st.id?'on':''}" data-sc-open="${st.id}" title="${esc(st.title)}">${ico('star',13)}<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(st.title||'Untitled')}</span><button type="button" class="btn btn-g btn-sm" data-sc-rm="${st.id}" style="min-height:20px;padding:0 4px;font-size:11px;opacity:.6" title="Remove shortcut">✕</button></div>`).join(''):'<div class="sc-empty sl-rail-hide" style="padding:4px 10px;font-size:11px;color:var(--text3)">Star a card note to pin here</div>')}
+      <div class="sl-sec sl-rail-hide" id="sl-sc-toggle" style="cursor:pointer" title="Collapse/Expand Shortcuts"><span style="display:inline-flex;align-items:center;gap:5px">${S.scCollapsed?'▸':'▾'} ${ico('star',13)} Shortcuts</span><span style="font-size:10px;color:var(--text3)">${scItems.length}/15</span></div>
+      ${S.scCollapsed?'':(scItems.length?scItems.map(it=>`<div class="sl-nav-item sl-rail-hide ${it.active?'on':''}" data-sc-idx="${it.idx}" title="${esc(it.label)}">${ico(it.icoName,13)}<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(it.label)}</span><button type="button" class="btn btn-g btn-sm" data-sc-rm="${esc(it.key)}" style="min-height:20px;padding:0 4px;font-size:11px;opacity:.6" title="Remove shortcut">✕</button></div>`).join(''):'<div class="sc-empty sl-rail-hide" style="padding:4px 10px;font-size:11px;color:var(--text3)">Pin objects or elements via Search or ★</div>')}
       <div class="sl-sec sl-rail-hide" id="sl-tags-toggle" style="cursor:pointer" title="Collapse/Expand Tags"><span style="display:inline-flex;align-items:center;gap:5px">${S.tagsCollapsed?'▸':'▾'} ${ico('tag',13)} Tags</span></div>
       ${S.tagsCollapsed?'':(topTags.length?`<div class="tag-cloud sl-rail-hide">${topTags.map(([tg,cnt])=>{const sz=Math.min(14,11+Math.floor(cnt/2));return`<button type="button" class="tag-cloud-item ${S.wsTag===tg?'on':''}" data-ws-tag="${esc(tg)}" style="font-size:${sz}px" title="#${esc(tg)} (${cnt})">#${esc(tg)}</button>`}).join('')}</div>`:'<div class="sc-empty sl-rail-hide" style="padding:4px 10px;font-size:11px;color:var(--text3)">No tags yet</div>')}
     </aside>
@@ -2186,10 +2409,14 @@ async function renderWorkspace(){
   root.querySelector('#sl-proj-more').onclick=()=>{S.drawerOpen=false;openProjectManager()};
   root.querySelectorAll('[data-ws-tag]').forEach(el=>el.onclick=()=>{const tg=el.dataset.wsTag;S.wsTag=(S.wsTag===tg?'':tg);S.drawerOpen=false;renderWorkspace()});
   root.querySelectorAll('[data-wsv]').forEach(el=>el.onclick=async()=>{S.wsView=el.dataset.wsv;S.activeId=null;S.drawerOpen=false;await saveUI();renderWorkspace()});
-  root.querySelectorAll('[data-wsp]').forEach(el=>el.onclick=()=>{S.wsProj=el.dataset.wsp;S.drawerOpen=false;if(S.wsProj!=='all'){S.project=S.projects.find(p=>p.id===S.wsProj)||S.project;refreshFlow()}S.activeId=null;renderWorkspace()});
+  root.querySelectorAll('[data-wsp]').forEach(el=>el.onclick=()=>{
+    const w=el.dataset.wsp;S.drawerOpen=false;
+    if(w==='all'){openProjectManager();return}
+    S.wsProj=w;S.project=S.projects.find(p=>p.id===S.wsProj)||S.project;refreshFlow();S.activeId=null;renderWorkspace();
+  });
   root.querySelectorAll('#sl-ps-sw [data-ps]').forEach(b=>b.onclick=()=>{S.wsProj='all';S.wsProjStatus=b.dataset.ps;S.activeId=null;renderWorkspace()});
-  root.querySelectorAll('[data-sc-open]').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-sc-rm]'))return;S.activeId=el.dataset.scOpen;S.drawerOpen=false;renderWorkspace()});
-  root.querySelectorAll('[data-sc-rm]').forEach(b=>b.onclick=e=>{e.stopPropagation();confirmAction('Remove Shortcut','Remove this card note from Shortcuts?',async()=>{S.settings.shortcuts=(S.settings.shortcuts||[]).filter(id=>id!==b.dataset.scRm);await saveSettings();renderWorkspace();toast('Shortcut removed')},'Remove')});
+  root.querySelectorAll('[data-sc-idx]').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-sc-rm]'))return;const sc=scList[+el.dataset.scIdx];if(sc){S.drawerOpen=false;jumpToShortcut(sc)}});
+  root.querySelectorAll('[data-sc-rm]').forEach(b=>b.onclick=e=>{e.stopPropagation();confirmAction('Remove Shortcut','Remove this pinned item from Shortcuts?',async()=>{S.settings.shortcuts=(S.settings.shortcuts||[]).filter(sc=>shortcutKey(sc)!==b.dataset.scRm);await saveSettings();renderWorkspace();toast('Shortcut removed')},'Remove')});
   if(activeProj){
     root.querySelectorAll('[data-tl-ms]').forEach(el=>el.onclick=async()=>{
       const ms=activeProj.milestones?.length?[...activeProj.milestones]:defaultMilestones();
@@ -2453,7 +2680,7 @@ function wireNoteToolbar(host,ed,sched,{onFlow,onAtt,onTask,onUndo,onRedo}){
     sched();toast('Format applied');
   });
   host.querySelector('[data-act="tbl-norm"]')?.addEventListener('click',()=>{ed.focus();edInsertTableHtml(ed,'<table data-normal="1"><thead><tr><th>Column 1</th><th>Column 2</th><th>Column 3</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table><p><br/></p>');enhanceNoteTables(ed,sched);sched()});
-  host.querySelector('[data-act="tbl"]')?.addEventListener('click',()=>{ed.focus();edInsertTableHtml(ed,'<table data-sticky-hd="1"><thead><tr><th>Item</th><th>Owner</th><th>Status</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table><p><br/></p>');enhanceNoteTables(ed,sched);sched()});
+  host.querySelector('[data-act="tbl"]')?.addEventListener('click',()=>{ed.focus();edInsertTableHtml(ed,buildNoteDatabaseHtml()+'<p><br/></p>');enhanceNoteTables(ed,sched);sched()});
   host.querySelector('[data-act="callout"]')?.addEventListener('click',()=>{ed.focus();edInsertHtml(ed,'<div class="note-callout">Key observation…</div><p></p>');sched()});
   host.querySelector('[data-act="flow"]')?.addEventListener('click',()=>onFlow&&onFlow());
   host.querySelector('[data-act="att"]')?.addEventListener('click',()=>onAtt&&onAtt());
@@ -2522,13 +2749,47 @@ function wireInlineShortcuts(ed,onTagAdded,sched,onCheckbox,onSubTaskAdded){
     {cmd:'line',label:'/line',desc:'Horizontal line'},
     {cmd:'line-dashed',label:'/line-dashed',desc:'Dashed line'},
     {cmd:'table',label:'/table',desc:'Insert normal table'},
-    {cmd:'table-smart',label:'/table-smart',desc:'Insert smart table'},
+    {cmd:'table-smart',label:'/table-smart',desc:'Notion/Loop database block'},
+    {cmd:'database',label:'/database',desc:'Notion/Loop database block'},
     {cmd:'callout',label:'/callout',desc:'Insert callout'}
   ];
   const paintPop=rect=>{if(!popItems.length){pop.hidden=true;return}pop.innerHTML=popItems.map((it,i)=>`<div class="inline-pop-item ${i===selIdx?'on':''}" data-ipi="${i}">${it.html}</div>`).join('');pop.style.left=Math.min(window.innerWidth-260,Math.max(8,rect.left))+'px';pop.style.top=Math.min(window.innerHeight-220,rect.bottom+6)+'px';pop.hidden=false;pop.querySelectorAll('.inline-pop-item').forEach(el=>el.onmousedown=e=>{e.preventDefault();applyItem(+el.dataset.ipi)})};
   const evalInput=()=>{
     const sel=window.getSelection();if(!sel?.rangeCount){pop.hidden=true;return}const nd=sel.anchorNode,off=sel.anchorOffset;if(!nd||nd.nodeType!==3){pop.hidden=true;return}const txt=nd.textContent.slice(0,off);
     if(/^\[\]\s$/.test(txt)){nd.textContent=nd.textContent.slice(3);edInsertHtml(ed,`<div class="note-task" data-tid="${uid('nt')}" contenteditable="false"><input type="checkbox"/><span class="nt-text" contenteditable="true">New item</span></div>`);if(onCheckbox)onCheckbox();pop.hidden=true;sched();return}
+    const mAt=txt.match(/(?:^|\s)(@([^\s\n]{0,40}))$/);
+    if(mAt){
+      const ql=mAt[2].trim().toLowerCase();
+      activeMatch={node:nd,start:off-mAt[1].length,end:off,mode:'at',query:ql};selIdx=0;
+      const refs=[];
+      const tmpEl=document.createElement('div');
+      for(const t of (S.allTasks||[])){
+        if(t.id===S.activeId)continue;
+        const p=S.projects.find(x=>x.id===t.projectId);
+        const badge=t.parentTaskId?'Sub-task':(t.isNote?'Note':'Action');
+        if(!ql||(t.title||'').toLowerCase().includes(ql)){
+          refs.push({refKind:t.parentTaskId?'el-subtask':'note',refId:t.id,objId:t.id,projId:t.projectId,sel:'',label:t.title||'Untitled',icoTxt:t.parentTaskId?'☑':'📝',badge,sub:p?.code||''});
+        }
+        if(t.richHtml){
+          tmpEl.innerHTML=t.richHtml;
+          tmpEl.querySelectorAll('.note-db-block').forEach((db,idx)=>{
+            let title='Database Block';try{const d=JSON.parse(db.getAttribute('data-db-json')||'{}');if(d.title)title=d.title}catch{}
+            const dbId=db.getAttribute('data-db-id')||('db_'+idx);
+            if(!ql||title.toLowerCase().includes(ql))refs.push({refKind:'el-database',refId:dbId,objId:t.id,projId:t.projectId,sel:db.getAttribute('data-db-id')?`.note-db-block[data-db-id="${dbId}"]`:'.note-db-block',label:title,icoTxt:'⊞',badge:'Database',sub:t.title||''});
+          });
+          tmpEl.querySelectorAll('.note-timeline').forEach((tl,idx)=>{
+            const lbl=[...tl.querySelectorAll('.note-tl-lbl')].map(x=>x.textContent.trim()).filter(Boolean).join(' → ')||'Timeline';
+            if(!ql||lbl.toLowerCase().includes(ql))refs.push({refKind:'el-timeline',refId:'tl_'+idx,objId:t.id,projId:t.projectId,sel:'.note-timeline',label:lbl,icoTxt:'⏱',badge:'Timeline',sub:t.title||''});
+          });
+        }
+      }
+      for(const n of (S.allNodes||[])){
+        if(!n.label||n.kind==='stroke')continue;
+        if(!ql||n.label.toLowerCase().includes(ql))refs.push({refKind:'el-flow-step',refId:n.id,objId:n.diagramId,projId:n.projectId,sel:'',label:(n.label||'Step').split('\n')[0],icoTxt:'◈',badge:n.kind||'step',sub:'Flow'});
+      }
+      popItems=refs.slice(0,14).map(r=>({ref:r,html:`<span>${r.icoTxt} ${esc(r.label)}</span><span class="pill pill-n" style="margin-left:auto;font-size:10px">${esc(r.badge)}${r.sub?' · '+esc(r.sub):''}</span>`}));
+      paintPop(sel.getRangeAt(0).getBoundingClientRect());return;
+    }
     const mArg=txt.match(/(?:^|\s)(\/(task|tag|step|note|timeline)\s+([^\n]{0,60}))$/i);
     if(mArg){
       const cmd=mArg[2].toLowerCase(),q=mArg[3].trim(),ql=q.toLowerCase();
@@ -2564,9 +2825,15 @@ function wireInlineShortcuts(ed,onTagAdded,sched,onCheckbox,onSubTaskAdded){
   const applyItem=async i=>{
     const it=popItems[i];if(!it||!activeMatch)return;const{node,start,end,mode}=activeMatch;
     const range=document.createRange();range.setStart(node,start);range.setEnd(node,end);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+    if(mode==='at'&&it.ref){
+      const r=it.ref;
+      edInsertHtml(ed,`<span class="note-el-ref" contenteditable="false" data-ref-kind="${esc(r.refKind)}" data-ref-id="${esc(r.refId)}" data-obj-id="${esc(r.objId)}" data-proj-id="${esc(r.projId||'')}" data-ref-sel="${esc(r.sel||'')}" title="Jump to ${esc(r.badge)}: ${esc(r.label)}">${r.icoTxt} ${esc(r.label)}</span>&nbsp;`);
+      wireElRefClicks(ed);
+      pop.hidden=true;activeMatch=null;sched();return;
+    }
     if(mode==='cmd'){
       if(it.cmd==='table'){edInsertTableHtml(ed,'<table data-normal="1"><thead><tr><th>Column 1</th><th>Column 2</th><th>Column 3</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table><p><br/></p>');enhanceNoteTables(ed,sched);pop.hidden=true;activeMatch=null;sched();return}
-      if(it.cmd==='table-smart'){edInsertTableHtml(ed,'<table data-sticky-hd="1"><thead><tr><th>Item</th><th>Owner</th><th>Status</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table><p><br/></p>');enhanceNoteTables(ed,sched);pop.hidden=true;activeMatch=null;sched();return}
+      if(it.cmd==='table-smart'||it.cmd==='database'){edInsertTableHtml(ed,buildNoteDatabaseHtml()+'<p><br/></p>');enhanceNoteTables(ed,sched);pop.hidden=true;activeMatch=null;sched();return}
       if(it.cmd==='callout'){edInsertHtml(ed,'<div class="note-callout">Key observation…</div><p></p>');pop.hidden=true;activeMatch=null;sched();return}
       if(it.cmd==='line'){edInsertHtml(ed,'<hr class="note-hr"/><p></p>');pop.hidden=true;activeMatch=null;sched();return}
       if(it.cmd==='line-dashed'){edInsertHtml(ed,'<hr class="note-hr dashed"/><p></p>');pop.hidden=true;activeMatch=null;sched();return}
@@ -2679,7 +2946,7 @@ function htmlToMarkdown(rootEl){
     const tag=node.tagName.toLowerCase();
     if(tag==='br')return'\n';
     if(tag==='img'){const src=node.getAttribute('src')||'';const st=node.getAttribute('style')||'';return`<img src="${src}"${st?` style="${st}"`:''}/>`}
-    if(node.classList.contains('note-tag')||node.classList.contains('note-flow-ref')||node.classList.contains('note-link-ref'))return node.outerHTML;
+    if(node.classList.contains('note-tag')||node.classList.contains('note-flow-ref')||node.classList.contains('note-link-ref')||node.classList.contains('note-el-ref'))return node.outerHTML;
     const inner=Array.from(node.childNodes).map(inline).join('');
     if(tag==='strong'||tag==='b')return inner?`**${inner}**`:'';
     if(tag==='em'||tag==='i')return inner?`*${inner}*`:'';
@@ -2876,6 +3143,7 @@ async function renderDetailPane(host){
     ed.querySelectorAll('.note-task').forEach(el=>{const cb=el.querySelector('input');if(!cb||cb._w)return;cb._w=true;cb.onchange=()=>{el.classList.toggle('done',cb.checked);sched()}});
     wireFlowRefClicks(ed);
     wireNoteRefClicks(ed);
+    wireElRefClicks(ed);
     wireNoteTimelines(ed,sched);
     enhanceNoteTables(ed,sched);
   };
@@ -3341,7 +3609,188 @@ function serializeNoteEditor(ed){
     const tbl=wrap.querySelector('table');
     if(tbl)wrap.replaceWith(tbl);else wrap.remove();
   });
+  clone.querySelectorAll('.note-db-block').forEach(db=>{
+    const json=db.getAttribute('data-db-json')||'';
+    const id=db.getAttribute('data-db-id')||'';
+    db.innerHTML='';
+    if(id)db.setAttribute('data-db-id',id);
+    if(json)db.setAttribute('data-db-json',json);
+  });
   return clone.innerHTML;
+}
+function wireElRefClicks(ed){
+  ed.querySelectorAll('.note-el-ref').forEach(el=>{
+    if(el._w)return;el._w=true;
+    el.onclick=e=>{
+      e.preventDefault();e.stopPropagation();
+      jumpToShortcut({key:el.dataset.refId,id:el.dataset.refId,kind:el.dataset.refKind,objectId:el.dataset.objId,projectId:el.dataset.projId,objectType:el.dataset.refKind==='el-flow-step'?'flow':'note',selector:el.dataset.refSel||''});
+    };
+  });
+}
+function buildNoteDatabaseHtml(init){
+  const db=init||{
+    title:'Database',
+    view:'table',
+    sortCol:'',
+    sortDir:1,
+    cols:[
+      {id:'c_item',name:'Item',type:'text'},
+      {id:'c_owner',name:'Owner',type:'person'},
+      {id:'c_status',name:'Status',type:'select',options:['Todo','In Progress','Done']},
+      {id:'c_due',name:'Due Date',type:'date'},
+      {id:'c_done',name:'Done',type:'checkbox'}
+    ],
+    rows:[
+      {id:uid('r'),c_item:'Review controls',c_owner:'',c_status:'In Progress',c_due:'',c_done:false},
+      {id:uid('r'),c_item:'Document evidence',c_owner:'',c_status:'Todo',c_due:'',c_done:false}
+    ]
+  };
+  const dbId=uid('ndb');
+  return`<div class="note-db-block" contenteditable="false" data-db-block="1" data-db-id="${dbId}" data-db-json="${esc(JSON.stringify(db))}"></div>`;
+}
+function enhanceNoteDatabaseBlocks(ed,sched){
+  ed.querySelectorAll('.note-db-block').forEach(block=>{
+    if(block._ndbWired)return;block._ndbWired=true;
+    let state;
+    try{state=JSON.parse(block.getAttribute('data-db-json')||'{}')}catch{state={}}
+    if(!Array.isArray(state.cols))state.cols=[{id:'c_item',name:'Item',type:'text'},{id:'c_status',name:'Status',type:'select',options:['Todo','In Progress','Done']}];
+    if(!Array.isArray(state.rows))state.rows=[];
+    if(!state.title)state.title='Database';
+    if(!state.view)state.view='table';
+    let filterQ='';
+    const saveState=(doSched=true)=>{
+      block.setAttribute('data-db-json',JSON.stringify(state));
+      if(doSched&&sched)sched();
+    };
+    const statusPillCls=v=>/\b(done|complete|closed|ok|pass)\b/i.test(v)?'pill-g':(/\b(progress|doing|active|review)\b/i.test(v)?'pill-o':(/\b(block|fail|high)\b/i.test(v)?'pill-r':'pill-n'));
+    const render=()=>{
+      const q=filterQ.trim().toLowerCase();
+      let rows=[...state.rows];
+      if(q)rows=rows.filter(r=>state.cols.some(c=>String(r[c.id]??'').toLowerCase().includes(q)));
+      if(state.sortCol){
+        const sc=state.sortCol,dir=state.sortDir||1;
+        rows.sort((a,b)=>String(a[sc]??'').localeCompare(String(b[sc]??''),undefined,{numeric:true})*dir);
+      }
+      const selCol=state.cols.find(c=>c.type==='select');
+      const cellEditor=(r,c)=>{
+        const v=r[c.id];
+        if(c.type==='checkbox')return`<input type="checkbox" data-ndb-chk="${r.id}:${c.id}" ${v?'checked':''}/>`;
+        if(c.type==='select'){
+          const opts=c.options?.length?c.options:['Todo','In Progress','Done'];
+          return`<select class="pill ${statusPillCls(v)}" data-ndb-sel="${r.id}:${c.id}" style="border:1px solid var(--line);cursor:pointer;font-size:11px;padding:2px 6px">${opts.map(o=>`<option value="${esc(o)}" ${v===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+        }
+        if(c.type==='date')return`<input type="date" class="ndb-cell-in" data-ndb-in="${r.id}:${c.id}" value="${esc(v||'')}" style="font-size:11.5px"/>`;
+        return`<input class="ndb-cell-in" type="${c.type==='number'?'number':'text'}" data-ndb-in="${r.id}:${c.id}" value="${esc(v??'')}" placeholder="—"/>`;
+      };
+      let viewHtml='';
+      if(state.view==='board'&&selCol){
+        const colsOpts=selCol.options?.length?selCol.options:['Todo','In Progress','Done'];
+        const titleCol=state.cols[0];
+        viewHtml=`<div class="ndb-board">${colsOpts.map(opt=>{
+          const grp=rows.filter(r=>(r[selCol.id]||colsOpts[0])===opt);
+          return`<div class="ndb-col">
+            <div class="ndb-col-hd"><span class="pill ${statusPillCls(opt)}">${esc(opt)}</span><span style="font-size:11px;color:var(--text3)">${grp.length}</span></div>
+            ${grp.map(r=>`<div class="ndb-card">
+              <div style="font-weight:700;font-size:12.5px">${esc(r[titleCol?.id]||'Untitled')}</div>
+              ${state.cols.filter(c=>c.id!==titleCol?.id).map(c=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px"><span style="color:var(--text3)">${esc(c.name)}</span>${cellEditor(r,c)}</div>`).join('')}
+            </div>`).join('')||'<div style="font-size:11px;color:var(--text3);padding:6px">Empty</div>'}
+          </div>`;
+        }).join('')}</div>`;
+      }else if(state.view==='cards'){
+        const titleCol=state.cols[0];
+        viewHtml=`<div class="ndb-cards">${rows.map(r=>`<div class="ndb-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+            <strong style="font-size:13px">${esc(r[titleCol?.id]||'Untitled')}</strong>
+            <button type="button" class="btn btn-g btn-sm" data-ndb-delrow="${r.id}" style="color:var(--red);padding:0 4px;min-height:22px">✕</button>
+          </div>
+          ${state.cols.filter(c=>c.id!==titleCol?.id).map(c=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px"><span style="color:var(--text3)">${esc(c.name)}</span>${cellEditor(r,c)}</div>`).join('')}
+        </div>`).join('')}</div>`;
+      }else{
+        viewHtml=`<div class="ndb-scroll"><table class="ndb-tbl">
+          <thead><tr>${state.cols.map(c=>`<th><div style="display:flex;align-items:center;justify-content:space-between;gap:4px"><span data-ndb-sort="${c.id}" style="cursor:pointer" title="Sort by ${esc(c.name)}">${esc(c.name)} ${state.sortCol===c.id?(state.sortDir>0?'↑':'↓'):''}</span><span style="font-size:9.5px;color:var(--text3);font-weight:500">${esc(c.type)}</span></div></th>`).join('')}<th style="width:32px"></th></tr></thead>
+          <tbody>${rows.map(r=>`<tr>${state.cols.map(c=>`<td>${cellEditor(r,c)}</td>`).join('')}<td><button type="button" class="btn btn-g btn-sm" data-ndb-delrow="${r.id}" style="color:var(--red);padding:0 4px;min-height:22px" title="Delete row">✕</button></td></tr>`).join('')}</tbody>
+        </table></div>`;
+      }
+      block.innerHTML=`
+        <div class="ndb-head">
+          <span style="font-size:14px">⊞</span>
+          <input class="ndb-title" value="${esc(state.title)}" title="Database Title"/>
+          <div class="ndb-views">
+            <button type="button" data-ndb-v="table" class="${state.view==='table'?'on':''}">Table</button>
+            ${selCol?`<button type="button" data-ndb-v="board" class="${state.view==='board'?'on':''}">Board</button>`:''}
+            <button type="button" data-ndb-v="cards" class="${state.view==='cards'?'on':''}">Cards</button>
+          </div>
+        </div>
+        <div class="ndb-bar">
+          <input class="inp" data-ndb-q placeholder="Filter rows…" value="${esc(filterQ)}" style="min-height:26px;font-size:11.5px;padding:2px 8px;width:130px"/>
+          <button type="button" class="btn btn-s btn-xs" data-ndb-addrow>+ Row</button>
+          <button type="button" class="btn btn-s btn-xs" data-ndb-addcol>+ Col</button>
+          <button type="button" class="btn btn-g btn-xs" data-ndb-csv style="margin-left:auto">CSV</button>
+          <button type="button" class="btn btn-g btn-xs" data-ndb-ods>ODS/Excel</button>
+        </div>
+        ${viewHtml}`;
+
+      block.querySelector('.ndb-title').oninput=e=>{state.title=e.target.value;saveState(true)};
+      block.querySelectorAll('[data-ndb-v]').forEach(b=>b.onclick=()=>{state.view=b.dataset.ndbV;saveState(true);render()});
+      const qEl=block.querySelector('[data-ndb-q]');
+      if(qEl)qEl.oninput=()=>{filterQ=qEl.value;render();const nq=block.querySelector('[data-ndb-q]');if(nq){nq.focus();nq.setSelectionRange(nq.value.length,nq.value.length)}};
+      block.querySelectorAll('[data-ndb-sort]').forEach(s=>s.onclick=()=>{const cid=s.dataset.ndbSort;state.sortDir=(state.sortCol===cid?-(state.sortDir||1):1);state.sortCol=cid;saveState(true);render()});
+      block.querySelectorAll('[data-ndb-in]').forEach(inp=>{
+        const[rid,cid]=inp.dataset.ndbIn.split(':');
+        inp.oninput=()=>{const r=state.rows.find(x=>x.id===rid);if(r){r[cid]=inp.value;saveState(true)}};
+      });
+      block.querySelectorAll('[data-ndb-chk]').forEach(chk=>{
+        const[rid,cid]=chk.dataset.ndbChk.split(':');
+        chk.onchange=()=>{const r=state.rows.find(x=>x.id===rid);if(r){r[cid]=chk.checked;saveState(true)}};
+      });
+      block.querySelectorAll('[data-ndb-sel]').forEach(sel=>{
+        const[rid,cid]=sel.dataset.ndbSel.split(':');
+        sel.onchange=()=>{const r=state.rows.find(x=>x.id===rid);if(r){r[cid]=sel.value;saveState(true);render()}};
+      });
+      block.querySelectorAll('[data-ndb-delrow]').forEach(b=>b.onclick=()=>{
+        state.rows=state.rows.filter(r=>r.id!==b.dataset.ndbDelrow);saveState(true);render();
+      });
+      block.querySelector('[data-ndb-addrow]').onclick=()=>{
+        const nr={id:uid('r')};
+        state.cols.forEach(c=>{nr[c.id]=c.type==='checkbox'?false:(c.type==='select'?(c.options?.[0]||'Todo'):'')});
+        state.rows.push(nr);saveState(true);render();
+      };
+      block.querySelector('[data-ndb-addcol]').onclick=e=>{
+        e.stopPropagation();
+        const pop=document.getElementById('inapp-pop');if(!pop)return;
+        pop.innerHTML=`<div style="width:220px;display:grid;gap:6px">
+          <div style="font-size:11.5px;font-weight:700;color:var(--text2)">Add Database Column</div>
+          <input class="ch-field" id="ndb-cn" placeholder="Column name…"/>
+          <select class="ch-field" id="ndb-ct"><option value="text">Text</option><option value="number">Number</option><option value="select">Status / Select</option><option value="date">Date</option><option value="checkbox">Checkbox</option><option value="person">Person</option></select>
+          <button type="button" class="btn btn-p btn-sm" id="ndb-cadd">Add Column</button>
+        </div>`;
+        const r=e.currentTarget.getBoundingClientRect();
+        pop.hidden=false;positionInlinePop(pop,r,236,155);
+        const cn=pop.querySelector('#ndb-cn');cn.focus();
+        pop.querySelector('#ndb-cadd').onclick=()=>{
+          const nm=cn.value.trim();if(!nm){toast('Enter column name');return}
+          const tp=pop.querySelector('#ndb-ct').value;
+          const col={id:uid('c'),name:nm,type:tp};
+          if(tp==='select')col.options=['Todo','In Progress','Done'];
+          state.cols.push(col);
+          state.rows.forEach(rw=>{rw[col.id]=tp==='checkbox'?false:(tp==='select'?'Todo':'')});
+          pop.hidden=true;saveState(true);render();
+        };
+      };
+      block.querySelector('[data-ndb-csv]').onclick=()=>{
+        const csv=[state.cols.map(c=>`"${String(c.name).replace(/"/g,'""')}"`).join(','),...rows.map(r=>state.cols.map(c=>`"${String(r[c.id]??'').replace(/"/g,'""')}"`).join(','))].join('\n');
+        const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+        const a=document.createElement('a');a.href=u;a.download=(state.title||'database').replace(/[^\w\-]+/g,'_')+'.csv';a.click();
+        setTimeout(()=>URL.revokeObjectURL(u),1000);toast('CSV exported');
+      };
+      block.querySelector('[data-ndb-ods]').onclick=()=>{
+        const tbl=document.createElement('table');
+        tbl.innerHTML=`<thead><tr>${state.cols.map(c=>`<th>${esc(c.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${state.cols.map(c=>`<td>${esc(String(r[c.id]??''))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+        exportTableToOds(tbl,state.title||'database');
+      };
+    };
+    render();
+  });
 }
 function wireTableKeyNav(ed,sched){
   if(ed._tblKeyWired)return;ed._tblKeyWired=true;
@@ -3380,6 +3829,7 @@ function wireTableKeyNav(ed,sched){
   });
 }
 function enhanceNoteTables(ed,sched){
+  enhanceNoteDatabaseBlocks(ed,sched);
   wireTableKeyNav(ed,sched);
   ed.querySelectorAll('table').forEach(tbl=>{
     if(tbl.dataset.normal==='1'){
@@ -4286,13 +4736,33 @@ function renderFlows(){
   ensureGlobalListeners();const root=document.getElementById('pane-flows');
   if(!S.project){root.innerHTML='<div style="padding:40px;text-align:center;color:var(--text2)">No project selected. <button type="button" class="btn btn-p btn-sm" id="fl-mk-proj">Create Project</button></div>';root.querySelector('#fl-mk-proj')?.addEventListener('click',openProjectManager);return}
   if(S.diagram?.viewport){flow.panX=S.diagram.viewport.panX??40;flow.panY=S.diagram.viewport.panY??40;flow.zoom=S.diagram.viewport.zoom??1}
-  const activeProjs=S.projects.filter(p=>(p.status||'active')==='active');
-  const notStartedProjs=S.projects.filter(p=>p.status==='not-started');
-  const isHiddenStatus=S.project&&!activeProjs.some(p=>p.id===S.project.id)&&!notStartedProjs.some(p=>p.id===S.project.id);
-  const projOpts=(isHiddenStatus?`<option value="${S.project.id}" selected disabled>${esc(S.project.code)} (${esc(S.project.status||'closed')})</option>`:'')
-    +(activeProjs.length?`<optgroup label="Active Projects">${activeProjs.map(p=>`<option value="${p.id}" ${p.id===S.project?.id?'selected':''}>${esc(p.code)} — ${esc(p.title)}</option>`).join('')}</optgroup>`:'')
-    +(notStartedProjs.length?`<optgroup label="Not Started Projects">${notStartedProjs.map(p=>`<option value="${p.id}" ${p.id===S.project?.id?'selected':''}>${esc(p.code)} — ${esc(p.title)}</option>`).join('')}</optgroup>`:'');
-  root.innerHTML=`<div class="fl-shell"><div class="fl-main"><div class="fl-host ${flow.hideChrome?'fl-chrome-hidden':''}">
+  const activeProjs=S.projects.filter(p=>(p.status||'active')==='active'||p.status==='not-started');
+  const scList=(S.settings.shortcuts||[]).slice(0,15);
+  const scItems=scList.map((sc,idx)=>{
+    if(typeof sc==='string'){const t=S.allTasks.find(x=>x.id===sc);return t?{idx,key:sc,label:t.title||'Untitled',icoName:t.isNote?'note':'checkSq',active:false,sc}:null}
+    const icoName=sc.objectType==='flow'?'flow':(sc.kind==='el-subtask'?'checkSq':'note');
+    return{idx,key:shortcutKey(sc),label:sc.label||'Pinned item',icoName,active:S.diagram?.id===sc.objectId,sc};
+  }).filter(Boolean);
+  root.innerHTML=`<div class="fl-shell">
+    <div class="sl-side-backdrop ${S.drawerOpen?'show':''}" id="fl-side-bd"></div>
+    <aside class="sl-side ${S.railPinned?'pinned':''} ${S.drawerOpen?'open':''}">
+      <div class="m3-split" id="fl-all-split" style="width:100%;margin-bottom:4px">
+        <button type="button" class="m3-split-main on" id="fl-all-flows-btn" title="All Flows by Project">${ico('flow',15)}<span class="sl-nav-txt">All Flows</span></button>
+        <span class="m3-split-sep"></span>
+        <button type="button" class="m3-split-more" id="fl-all-add" title="Add Flow, Note, or Project" aria-label="Add Flow, Note, or Project" style="padding:6px 10px">${ico('plus',14)}</button>
+      </div>
+      <div class="sl-sec sl-rail-hide"><span>Flows (${esc(S.project.code)})</span><span style="font-size:10px;color:var(--text3)">${(S.diagrams||[]).length}</span></div>
+      ${(S.diagrams||[]).length?(S.diagrams||[]).map(d=>`<div class="sl-nav-item sl-rail-hide ${S.diagram?.id===d.id?'on':''}" data-fl-sw="${d.id}" title="${esc(d.title||'Walkthrough')}">${ico('flow',14)}<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.title||'Walkthrough')}</span><button type="button" class="btn btn-g btn-sm" data-fl-ren="${d.id}" style="min-height:20px;padding:0 4px;font-size:11px;opacity:.7" title="Rename flow">✎</button></div>`).join(''):'<div class="sc-empty sl-rail-hide" style="padding:4px 10px;font-size:11px;color:var(--text3)">No flows yet — click +</div>'}
+      <div class="sl-sec sl-rail-hide"><span>Projects</span></div>
+      <button type="button" class="btn btn-s btn-sm sl-rail-hide" id="fl-my-projs" style="width:100%;justify-content:flex-start;margin-bottom:4px">${ico('layers',14)} My Projects</button>
+      ${activeProjs.slice(0,6).map(p=>`<div class="proj-card sl-rail-hide ${S.project?.id===p.id?'on':''}" data-fl-proj="${p.id}" title="${esc(p.code)} — ${esc(p.title)}">
+        <div class="proj-card-t">${esc(p.code)}</div>
+        <div class="proj-card-m"><span class="pill pill-b" style="padding:1px 6px;font-size:10px">${esc(projectLatestStage(p))}</span></div>
+      </div>`).join('')}
+      <div class="sl-sec sl-rail-hide" id="fl-sc-toggle" style="cursor:pointer" title="Collapse/Expand Shortcuts"><span style="display:inline-flex;align-items:center;gap:5px">${S.scCollapsed?'▸':'▾'} ${ico('star',13)} Shortcuts</span><span style="font-size:10px;color:var(--text3)">${scItems.length}/15</span></div>
+      ${S.scCollapsed?'':(scItems.length?scItems.map(it=>`<div class="sl-nav-item sl-rail-hide ${it.active?'on':''}" data-fl-sc-idx="${it.idx}" title="${esc(it.label)}">${ico(it.icoName,13)}<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(it.label)}</span><button type="button" class="btn btn-g btn-sm" data-fl-sc-rm="${esc(it.key)}" style="min-height:20px;padding:0 4px;font-size:11px;opacity:.6" title="Remove shortcut">✕</button></div>`).join(''):'<div class="sc-empty sl-rail-hide" style="padding:4px 10px;font-size:11px;color:var(--text3)">Pin objects or elements via Search</div>')}
+    </aside>
+    <div class="fl-main"><div class="fl-host ${flow.hideChrome?'fl-chrome-hidden':''}">
     <svg id="fl-svg" class="fl-svg ${flow.mode==='select'?'selmode':''}" style="${S.diagram?.bgColor?'background:'+esc(S.diagram.bgColor):''}"><defs>
       <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#D4CEC2"/></pattern>
       <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0,10 4,0 8" fill="#8B8E94"/></marker>
@@ -4304,12 +4774,6 @@ function renderFlows(){
     <path id="fl-temp" d="" fill="none" stroke="#2E8B8B" stroke-width="2" stroke-dasharray="5 4" style="display:none;pointer-events:none"/>
     <rect id="fl-marquee" x="0" y="0" width="0" height="0" fill="rgba(46,139,139,.1)" stroke="#2E8B8B" stroke-dasharray="4 3" style="display:none;pointer-events:none"/></g></svg>
     ${!S.diagram?`<div class="fl-empty"><div style="font-size:15px;font-weight:700;color:var(--text)">No flows in ${esc(S.project.code)} yet</div><div style="font-size:12.5px;color:var(--text3);max-width:340px">Projects start without a flow by default. Create a walkthrough flow or import one from Markdown when needed.</div><div style="display:flex;gap:8px;margin-top:4px"><button type="button" class="btn btn-p btn-sm" id="fl-empty-new">${ico('plus',14)} New Flow</button><button type="button" class="btn btn-s btn-sm" id="fl-empty-imp">${ico('upload',14)} Import MD</button></div></div>`:''}
-    <div class="fl-tl">
-      <select id="fl-proj-sel" title="Project">${projOpts}</select>
-      ${S.diagram?`<select id="fl-diag-sel" title="Switch walkthrough">${(S.diagrams||[]).map(d=>`<option value="${d.id}" ${d.id===S.diagram?.id?'selected':''}>${esc(d.title||'Walkthrough')}</option>`).join('')}</select>`:''}
-      <button type="button" class="btn btn-s btn-sm btn-ico" id="fl-diag-new" style="width:28px;height:28px;border-radius:999px" title="New Flow" aria-label="New Flow">${ico('plus',14)}</button>
-      ${S.diagram?`<button type="button" class="btn btn-g btn-sm" id="fl-diag-ren" title="Rename">${ico('note',13)}</button><button type="button" class="btn btn-g btn-sm" id="fl-find-btn" title="Find Node (Ctrl/Cmd+F)">${ico('search',13)}</button>`:''}
-    </div>
     <div class="fl-align" id="fl-align"><span style="font-size:11px;font-weight:700;color:var(--text2)">Align:</span><button type="button" class="btn btn-g btn-sm" data-al="left">Left</button><button type="button" class="btn btn-g btn-sm" data-al="center">Center</button><button type="button" class="btn btn-g btn-sm" data-al="top">Top</button><button type="button" class="btn btn-g btn-sm" data-al="distH">Distribute</button></div>
     ${flow.mode==='ink'?`<div class="fl-ink-bar" id="fl-ink-bar">
       <div class="seg-sw" style="padding:2px">
@@ -4361,13 +4825,32 @@ function renderFlows(){
   <aside class="fl-side" id="fl-side"><div class="drawer-h"><div id="fl-side-title">Inspector</div><button type="button" class="btn btn-g btn-ico" id="fl-side-close">✕</button></div><div class="drawer-b" id="fl-side-body"></div></aside>
   </div>`;
 
-  root.querySelector('#fl-proj-sel').onchange=async e=>{S.project=S.projects.find(p=>p.id===e.target.value)||S.project;S.diagram=null;await saveUI();await refreshFlow();await refreshSnapshots();renderFlows()};
-  root.querySelector('#fl-diag-sel')?.addEventListener('change',async e=>{await refreshFlow(e.target.value);await refreshSnapshots();await saveUI();renderFlows()});
   const createNewFlow=async()=>{const t=prompt('Walkthrough name','Walkthrough '+(S.diagrams.length+1));if(!t)return;const d={id:uid('flow'),projectId:S.project.id,title:t.trim(),locked:true,viewport:{panX:40,panY:40,zoom:1}};await dbPut('diagrams',d);await dbPut('layers',{id:uid('layer'),diagramId:d.id,projectId:S.project.id,name:'Main process',visible:true,order:0});await dbPut('layers',{id:uid('layer'),diagramId:d.id,projectId:S.project.id,name:'Ink / Sketch',visible:true,order:1,isInkLayer:true});await refreshFlow(d.id);await refreshSnapshots();await saveUI();renderFlows()};
-  root.querySelector('#fl-diag-new').onclick=createNewFlow;
+  root.querySelector('#fl-side-bd')?.addEventListener('click',()=>{S.drawerOpen=false;renderFlows()});
+  root.querySelector('#fl-all-flows-btn')?.addEventListener('click',()=>{S.drawerOpen=false;openAllFlowsModal()});
+  root.querySelector('#fl-all-add')?.addEventListener('click',e=>{
+    e.stopPropagation();
+    const pop=document.getElementById('inapp-pop');if(!pop)return;
+    pop.innerHTML=`<div style="display:grid;gap:4px;min-width:170px">
+      <button type="button" class="user-menu-item" id="fa-new-flow">${ico('flow',14)} Add Flow</button>
+      <button type="button" class="user-menu-item" id="fa-new-note">${ico('note',14)} Add Note</button>
+      <button type="button" class="user-menu-item" id="fa-new-proj">${ico('folder',14)} Add Project</button>
+    </div>`;
+    const r=e.currentTarget.getBoundingClientRect();
+    pop.hidden=false;pop.style.left=Math.min(window.innerWidth-190,Math.max(8,r.left))+'px';pop.style.top=Math.min(window.innerHeight-140,r.bottom+6)+'px';
+    pop.querySelector('#fa-new-flow').onclick=()=>{pop.hidden=true;S.drawerOpen=false;createNewFlow()};
+    pop.querySelector('#fa-new-note').onclick=async()=>{pop.hidden=true;S.drawerOpen=false;const t={id:uid('task'),projectId:S.project.id,title:'Untitled Note',author:S.settings.name||'User',isNote:true,richHtml:'',comments:[],fields:{status:'01. Todo',priority:'',dueDate:'',owner:'',tags:'',category:'Note',modified:now().replace('T',' ').slice(0,16)}};await dbPut('tasks',t);await refreshWorkspaceData();await jumpToAction(t)};
+    pop.querySelector('#fa-new-proj').onclick=()=>{pop.hidden=true;S.drawerOpen=false;openNewProjectCenterModal()};
+  });
+  root.querySelector('#fl-my-projs')?.addEventListener('click',()=>{S.drawerOpen=false;openProjectManager()});
+  root.querySelectorAll('[data-fl-proj]').forEach(el=>el.onclick=async()=>{S.project=S.projects.find(p=>p.id===el.dataset.flProj)||S.project;S.diagram=null;S.drawerOpen=false;await saveUI();await refreshFlow();await refreshSnapshots();renderFlows()});
+  root.querySelectorAll('[data-fl-sw]').forEach(el=>el.onclick=async e=>{if(e.target.closest('[data-fl-ren]'))return;S.drawerOpen=false;await refreshFlow(el.dataset.flSw);await refreshSnapshots();await saveUI();renderFlows()});
+  root.querySelectorAll('[data-fl-ren]').forEach(b=>b.onclick=async e=>{e.stopPropagation();const dg=(S.diagrams||[]).find(x=>x.id===b.dataset.flRen);if(!dg)return;if(dg.locked!==false){toast('Flow is locked — unlock to rename');return}const t=prompt('Rename walkthrough',dg.title);if(!t)return;dg.title=t.trim();await dbPut('diagrams',dg);await refreshFlow(dg.id);renderFlows()});
+  root.querySelector('#fl-sc-toggle')?.addEventListener('click',async()=>{S.scCollapsed=!S.scCollapsed;await saveUI();renderFlows()});
+  root.querySelectorAll('[data-fl-sc-idx]').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-fl-sc-rm]'))return;const sc=scList[+el.dataset.flScIdx];if(sc){S.drawerOpen=false;jumpToShortcut(sc)}});
+  root.querySelectorAll('[data-fl-sc-rm]').forEach(b=>b.onclick=e=>{e.stopPropagation();confirmAction('Remove Shortcut','Remove this pinned item from Shortcuts?',async()=>{S.settings.shortcuts=(S.settings.shortcuts||[]).filter(sc=>shortcutKey(sc)!==b.dataset.flScRm);await saveSettings();renderFlows();toast('Shortcut removed')},'Remove')});
   root.querySelector('#fl-empty-new')?.addEventListener('click',createNewFlow);
   root.querySelector('#fl-empty-imp')?.addEventListener('click',()=>root.querySelector('#fl-imp-md-in').click());
-  root.querySelector('#fl-diag-ren')?.addEventListener('click',async()=>{if(!S.diagram)return;if(S.diagram.locked!==false){toast('Flow is locked');return}const t=prompt('Rename walkthrough',S.diagram.title);if(!t)return;S.diagram.title=t.trim();await dbPut('diagrams',S.diagram);await refreshFlow(S.diagram.id);renderFlows()});
   root.querySelector('#fl-bg-btn')?.addEventListener('click',e=>{e.stopPropagation();if(!S.diagram)return;if(S.diagram.locked!==false){toast('Flow is locked — unlock to edit');return}openColorPopover(e.currentTarget,S.diagram.bgColor||'#F7F5F0',async col=>{S.diagram.bgColor=col==='transparent'?'':col;await dbPut('diagrams',S.diagram);renderFlows();toast('Flow background updated')})});
   root.querySelector('#fl-lock')?.addEventListener('click',async()=>{if(!S.diagram)return;S.diagram.locked=(S.diagram.locked===false);await dbPut('diagrams',S.diagram);renderFlows();toast(S.diagram.locked?'Flow locked':'Flow unlocked')});
   root.querySelector('#fl-m-pan').onclick=()=>{flow.mode='pan';renderFlows()};root.querySelector('#fl-m-sel').onclick=()=>{flow.mode='select';renderFlows()};
@@ -5478,7 +5961,7 @@ function needsBackupNudge(){
 function syncChrome(){
   document.querySelectorAll('[data-mod]').forEach(b=>b.classList.toggle('on',b.dataset.mod===S.module));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='pane-'+S.module));
-  document.getElementById('btn-mob-menu').style.display=(S.module==='workspace')?'':'none';
+  document.getElementById('btn-mob-menu').style.display=(S.module==='workspace'||S.module==='flows')?'':'none';
   const nc=document.getElementById('nav-comments');
   if(nc)nc.classList.toggle('on',!!S.commentsOpen);
   const prof=document.getElementById('top-profile');
@@ -5562,7 +6045,7 @@ document.addEventListener('click',e=>{
 });
 initChromeIcons();
 document.getElementById('btn-theme').onclick=async()=>{S.settings.theme=S.settings.theme==='dark'?'light':'dark';applyTheme(S.settings.theme);await saveSettings();syncChrome();if(S.module==='settings')renderSettings()};
-document.getElementById('btn-mob-menu').onclick=async()=>{if(isMobile()){S.drawerOpen=!S.drawerOpen}else{S.railPinned=!S.railPinned;await saveUI()}renderWorkspace()};
+document.getElementById('btn-mob-menu').onclick=async()=>{if(isMobile()){S.drawerOpen=!S.drawerOpen}else{S.railPinned=!S.railPinned;await saveUI()}if(S.module==='flows')renderFlows();else renderWorkspace()};
 document.getElementById('nav-comments').onclick=async()=>{
   S.commentsOpen=!S.commentsOpen;
   syncChrome();
