@@ -83,3 +83,11 @@ Then open `http://127.0.0.1:4173` in a modern browser. To install as a desktop/m
 - **100% Standard Web Platform**: Valid HTML5, CSS3, and ES2022+ JavaScript.
 - **Zero Commercial / Third-Party Libraries**: No external CDNs, frameworks, or `document.execCommand`.
 - **Offline-First**: All data persists locally in IndexedDB (`audithub_v3`) and assets are cached via `sw.js`.
+
+---
+
+## License
+
+Licensed under the **MIT License** — Copyright © 2026 **Mr H**.  
+> This is a personal utility built for my own workflow. It is provided as-is with no support or warranty. See [LICENSE](./LICENSE) for full terms.
+
